@@ -576,8 +576,8 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="buildTag" aria-label="Game version 20.3">v20.3</div>
-<dialog data-build="v20.3" id="name14" class="panel14"><form id="login14">
+<div id="buildTag" aria-label="Game version 20.3.1">v20.3.1</div>
+<dialog data-build="v20.3.1" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 20</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -4015,7 +4015,7 @@ function extract(r){
 
 const vehicleKinds=['buggy','heli'],isRide=b=>vehicleKinds.includes(b.type);
 let ride=null,velocity=0,lift=0,sendClock=0,motor=null;
-const tyre=mat('#202327',{roughness:1}),seat=mat('#633a20',{map:wood.map}),oxide=mat('#b2582d',{map:stone.map,roughness:.72}),rim=mat('#b9bbaf',{metalness:.43}),tail=mat('#ff4925',{emissive:'#d62506'});
+const tyre=mat('#202327',{roughness:1}),seat=mat('#633a20',{map:wood.map}),oxide=mat('#b2582d',{map:stone.map,roughness:.72}),rim=mat('#b9bbaf',{metalness:.43}),tail=mat('#ff4925',{emissive:'#d62506'});const steel29=gunFinish('oxide').clone();steel29.vertexColors=false;
 for(let i=0;i<animals.length;i++){
  let a=animals[i],g=a.obj,h=a.head;
  ellipsoid(h,0,-.061,-.546,.097,.068,.063,tyre);ellipsoid(g,0,1.14,.764,.095,.173,.1,linen).rotation.x=.64;
@@ -5683,7 +5683,7 @@ function catch29(){
 }
 
 const rig29={id:'central29',type:'jack29',x:0,z:0,y:height(0,0),oil:0},beam29=new T.Group(),pumpRod29=new T.Group(),links29=new Map();
-const steel29=gunFinish('oxide').clone();steel29.vertexColors=false;
+
 function yard29(){
  let g=group(0,rig29.y,0);rig29.obj=g;g.add(beam29,pumpRod29);beam29.position.y=5.1;
  part(g,stone,0,-.36,0,9,.9,4);
