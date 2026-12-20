@@ -590,9 +590,9 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="buildTag" aria-label="Game version 20.7">v20.7</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="buildTag" aria-label="Game version 20.7.1">v20.7.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v20.7" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v20.7.1" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 20</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -654,7 +654,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <section><b>02 &nbsp; Gather</b>Walk up to fallen sticks and tall grass. Tap Use to collect 2 sticks and 3 leaf fibres.</section>
 <section><b>03 &nbsp; Make an axe</b>Open Pack → Recipes. Choose rope, tap Fill from pack and Craft. Repeat for the wooden axe. Hold Strike by a tree.</section>
 <section><b>04 &nbsp; Make camp</b>Tap Assign slot, an item and a slot to equip it. Select the hammer and tap Build. Rotate the outline and tap Build again to place.</section></div>
-<p>Watch for parachutes. Open a landed crate with Use. Equip Cable for directions to the pumpjack. Wire it to both solar and wind within 32 m. Find every ingredient once to learn a recipe. You can spend items without forgetting them.</p><button id="go21">Got it &nbsp; →</button></dialog><dialog id="journal"><div class="panelhead"><h2>Recipe book</h2><button id="exitBook">Close ×</button></div><input id="bookSearch" type="search" placeholder="Search items, stations or ingredients"><div id="pages"></div></dialog><div id="mobile"><div hidden id="coach21"></div><div id="touchpad" aria-label="Move"><i id="nub"></i></div><div id="touchbuttons"><button id="touchhit">Strike</button><button id="touche">Use</button><button id="touchjump">Jump</button><button id="touchdown" hidden>Down</button><button id="touchAim">Aim</button><button id="touchR">Reload</button><button id="touchSneak">Crouch</button><button id="touchfood">Eat</button></div></div><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script><script type="module">
+<p>Drag a stack past the edge of your pack to drop it for five minutes. Use a campfire to add wood or relight it. Visit Old Mill, Sky Dish and Rail Camp for a survey reward. Watch for parachutes. Open a landed crate with Use. Equip Cable for directions to the pumpjack. Wire it to both solar and wind within 32 m. Find every ingredient once to learn a recipe. You can spend items without forgetting them.</p><button id="go21">Got it &nbsp; →</button></dialog><dialog id="journal"><div class="panelhead"><h2>Recipe book</h2><button id="exitBook">Close ×</button></div><input id="bookSearch" type="search" placeholder="Search items, stations or ingredients"><div id="pages"></div></dialog><div id="mobile"><div hidden id="coach21"></div><div id="touchpad" aria-label="Move"><i id="nub"></i></div><div id="touchbuttons"><button id="touchhit">Strike</button><button id="touche">Use</button><button id="touchjump">Jump</button><button id="touchdown" hidden>Down</button><button id="touchAim">Aim</button><button id="touchR">Reload</button><button id="touchSneak">Crouch</button><button id="touchfood">Eat</button></div></div><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script><script type="module">
 
 
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
@@ -2565,7 +2565,7 @@ function explore33(dt){
  for(let s of sites33){
   s.g.visible=!underground&&dist(s)<(touch?245:480);
   if(s.g.visible&&s.hub)s.hub.rotation.z+=dt*.32;
-  if(!underground&&dist(s)<12){
+  if(!underground&&player.hp>0&&dist(s)<12){
    let seen=exp.visits33??={};if(seen[s.id])continue;
    seen[s.id]=true;let n=sites33.filter(o=>seen[o.id]).length;
    if(n===3){gain14('wire',3);gain14('metal',2);updateUI()}
@@ -6309,7 +6309,7 @@ function makeMap30(){
   c.textAlign='center';c.font='bold 20px Georgia';c.fillStyle='#fff0ce';
   c.fillText('N O R T H B O U N D',384,36);c.fillText('↑ N',716,44);
   for(let [x,z,title] of [...sites33.map(s=>[s.x,s.z,s.title]),[-720,-480,'DARK FOREST'],[0,590,'FROST RIDGE'],[803,-250,'IRON BLUFFS'],[-480,-90,'WEST OIL'],[0,0,'CENTRAL OIL']]){
-   let u=384+x/3.75,v=384+z/3.75;c.fillStyle='#28251ecc';c.fillRect(u-63,v-29,126,26);c.fillStyle='#fff0ce';c.font='bold 16px sans-serif';c.fillText(title,u,v-10,121)
+   let u=384+x/3.75,v=384+z/3.75+(title==='RAIL CAMP'?42:0);c.fillStyle='#28251ecc';c.fillRect(u-63,v-29,126,26);c.fillStyle='#fff0ce';c.font='bold 16px sans-serif';c.fillText(title,u,v-10,121)
   }
   for(let s of sites33){c.fillStyle='#803727';c.fillRect(379+s.x/3.75,379+s.z/3.75,10,10)}c.fillStyle='#c13720';c.fillRect(376,379,16,16);c.fillRect(248,352,16,16);
   paper30=document.createElement('canvas');paper30.width=paper30.height=768;ink30=new T.CanvasTexture(paper30);ink30.colorSpace=T.SRGBColorSpace;refreshMap30()
