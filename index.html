@@ -576,9 +576,9 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="buildTag" aria-label="Game version 20.4">v20.4</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="buildTag" aria-label="Game version 20.4.1">v20.4.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v20.4" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v20.4.1" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 20</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -2988,9 +2988,9 @@ const trail13=[],smoke13=new T.MeshBasicMaterial({color:'#aaa799',transparent:tr
 function fly(dt){
 for(let j=trail13.length-1;j>=0;j--){let a=trail13[j];a.life-=dt*1.56;a.f.position.y+=dt;a.f.scale.setScalar(Math.max(0,Math.sin(a.life*3)*.33));if(a.life<=0){scene.remove(a.f);trail13.splice(j,1)}}
  for(let i=shots.length-1;i>=0;i--){
- let s=shots[i],p=s.g.position,stop=false;s.age+=dt;if(s.arrow){let f=s.g.getObjectByName('flight30');f.material.opacity=clamp(s.age*9,0,.8);s.g.scale.x=s.g.scale.y=1+Math.min(3,s.age*7)}
+ let s=shots[i],p=s.g.position,stop=false;s.age+=dt;if(s.arrow){let f=s.g.getObjectByName('flight30');f.material.opacity=clamp(s.age*12,0,.85);s.g.scale.x=s.g.scale.y=1+Math.min(3,s.age*7)}
  for(let j=0;j<10&&!stop;j++){
- s.v.y-=s.rocket?dt*.34:s.gun&&!s.arrow?0:dt*.981;p.addScaledVector(s.v,dt/10);
+ s.v.y-=s.rocket?dt*.34:s.gun&&!s.arrow?0:dt*.981;p.addScaledVector(s.v,dt/10*(s.arrow?.37+.63*sm30(s.age,0,.115):1));
  stop=p.y<=hereY(p.x,p.z)+.09||stoppedByWall(p)||s.age>6||walls.some(w=>Math.abs(p.x-w.x)<w.w/2&&Math.abs(p.z-w.z)<w.d/2&&p.y<height(w.x,w.z)+2.5);
 if(!stop)for(let [id,r] of remotePlayers)if(r.alive&&Math.abs(p.y-r.goal.y-.92)<.98&&Math.hypot(p.x-r.goal.x,p.z-r.goal.z)<.43){stop=true;if(!s.rocket)impact15(id,s.k);break}
  if(!trial30&&!stop)for(let a of animals)if(!a.dead&&Math.hypot(a.x-p.x,a.z-p.z)<.84&&Math.abs(p.y-height(a.x,a.z)-1.12)<.94){if(!s.rocket)strikeDeer(a,p,s);stop=true;break}
@@ -4356,7 +4356,7 @@ const alt=underground?30:height(player.x,player.z),nearFire=!underground&&fires.
 if(!ride){target=nearest();let hint=target?{tree:(labels[target.wood17]||'Tree')+' · Click to chop',rock:target.summit?labels[target.summit]+' · Pickaxe':target.mineral?labels[target.mineral]+' • Pickaxe':target.vein?'Copper vein • Pickaxe':'Rock • Pickaxe',berry:'Berries · F gather',deer:target.wolf?'Wolf • Throw or shoot':'Deer • Throw or shoot'}[target.type]:nearFire?'F cook · G eat':'';hint=corpse15()?"F • Loot fallen pack":discover()||hint||(shoreDist(player.x,player.z)<39?'F • Unsafe water · drinking hurts':'');ghost.visible=!!mode&&!paused;if(mode&&!paused){const d=new T.Vector3();camera.getWorldDirection(d);let distance=4;let x=Math.round((player.x+d.x*distance)/4)*4,z=Math.round((player.z+d.z*distance)/4)*4,y=height(x,z);if(['door','wall','roof'].includes(baseType(mode))){const f=builds.filter(b=>b.type==='foundation').sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(f&&Math.hypot(f.x-x,f.z-z)<6){if(baseType(mode)==='roof'){x=f.x;z=f.z}else if(Math.abs(Math.cos(rotation))>.5){x=f.x;z=f.z+(player.z<f.z?-2:2)}else{x=f.x+(player.x<f.x?-2:2);z=f.z}y=f.y+.3}}if(['door','wall','roof'].includes(baseType(mode))){const f=builds.find(b=>b.type==='foundation'&&Math.abs(b.x-x)<=2.2&&Math.abs(b.z-z)<=2.2);if(f){y=f.y+.3;if(baseType(mode)==='roof'){x=f.x;z=f.z}}}let free=!['foundation','wall','door','roof'].includes(baseType(mode))&&mode!=='lockDoor';
 if(free){x=player.x+d.x*3.1;z=player.z+d.z*3.1;y=height(x,z);for(const b of builds)if(b.type==='foundation'&&Math.abs(x-b.x)<2&&Math.abs(z-b.z)<2)y=Math.max(y,b.y+.27)}
 let valid=(!free||Math.hypot(x-player.x,z-player.z)>1.3&&!builds.some(b=>b.type!=='foundation'&&Math.hypot(b.x-x,b.z-z)<1.5))&&!builds.some(b=>b.type===mode&&Math.hypot(b.x-x,b.z-z)<.7&&Math.abs(b.rot-rotation)<.1);if(['door','wall','roof'].includes(mode)&&!builds.some(b=>b.type==='foundation'&&Math.hypot(b.x-x,b.z-z)<3))valid=false;if(mode==='foundation'&&Math.abs(height(x+2,z+2)-height(x-2,z-2))>2)valid=false;const shore=shoreDist(x,z);if(shore<34||['pump','dryer'].includes(mode)&&shore>42||nearby(x,z).some(r=>!removed.has(r.id)&&r.type!=='berry'&&Math.hypot(x-r.x,z-r.z)<r.rad+(free?.8:mode==='foundation'?2:.22)))valid=false;if(vehicleKinds.includes(mode)&&(wallAt(x,z)||!at(recipes[mode].at)||Math.abs(height(x-1,z)-height(x+1,z))>1.3))valid=false;
-placement=snap11(placeSpecial({x,y,z,valid,type:mode}),d);if(Math.abs(placement.x)<5&&Math.abs(placement.z)<2.7){placement.valid=false;placement.reason='Keep the pumpjack clear'}({x,y,z,valid}=placement);outline12(mode,x,y,z,valid&&canPay(recipes[mode]));hint=placement.reason|| (boat({type:mode})&&!valid?'Launch in deeper water':mode==='sentry'&&!valid?'Aim at a free wall':mode==='pier'&&!valid?'Build on the shore':['pump','dryer'].includes(mode)&&!valid?'Move to the shore':baseType(mode)==='foundation'?'Snap to edge · Q cancel':recipes[mode].name+' · '+Math.round(rotation*180/Math.PI)%360+'° · R rotate · Q cancel')}if(!mode&&hand.visible&&equipped==='wire'&&!underground)hint=guide29()||hint;if(!mode&&hand.visible&&bows29.includes(equipped)&&!hint)hint=(tick<release29?'Drawing…':(equipped==='bow29'?'Arrows · ':'Bolts · ')+(creative?'∞':inv[equipped==='bow29'?'arrow29':'bolt29']));if(!mode&&hand.visible&&equipped==='bow29')hint=draw30===null?'Hold to draw · '+inv.arrow29+' arrows':'Release · '+Math.round(sm30(tick-draw30,0,.68)*100)+'%';if(!mode&&equipped==='map30')hint=open30?'Fold map':'Read map';$('hint').textContent=controlText(hint);}else ghost.visible=false;
+placement=snap11(placeSpecial({x,y,z,valid,type:mode}),d);if(Math.abs(placement.x)<5&&Math.abs(placement.z)<2.7){placement.valid=false;placement.reason='Keep the pumpjack clear'}({x,y,z,valid}=placement);outline12(mode,x,y,z,valid&&canPay(recipes[mode]));hint=placement.reason|| (boat({type:mode})&&!valid?'Launch in deeper water':mode==='sentry'&&!valid?'Aim at a free wall':mode==='pier'&&!valid?'Build on the shore':['pump','dryer'].includes(mode)&&!valid?'Move to the shore':baseType(mode)==='foundation'?'Snap to edge · Q cancel':recipes[mode].name+' · '+Math.round(rotation*180/Math.PI)%360+'° · R rotate · Q cancel')}if(!mode&&hand.visible&&equipped==='wire'&&!underground)hint=guide29()||hint;if(!mode&&hand.visible&&bows29.includes(equipped)&&!hint)hint=(tick<release29?'Drawing…':(equipped==='bow29'?'Arrows · ':'Bolts · ')+(creative?'∞':inv[equipped==='bow29'?'arrow29':'bolt29']));if(!mode&&hand.visible&&equipped==='bow29')hint=draw30===null?'Hold to draw · '+inv.arrow29+' arrows':'Release · '+Math.round(sm30(tick-draw30,0,.68)*100)+'%';if(!mode&&equipped==='broken29')hint='Damaged pistol · repair at a workbench';if(!mode&&equipped==='map30')hint=open30?'Fold map':'Read map';$('hint').textContent=controlText(hint);}else ghost.visible=false;
 mobileButtons();
 for(const a of animals){
  if(a.dead)continue;if(a.wolf){stalk(a,dt,playSeconds);continue}
@@ -5597,13 +5597,29 @@ function dial29(list){
  x.restore();map29.needsUpdate=true
 }
 const melee29=['bent29','knife29','club29','blade29'];
-const bows29=['bow29','cross29'],interactive29=[...bows29,...melee29,'map30','compass29','rod29','wire'];
+const bows29=['bow29','cross29'],interactive29=[...bows29,...melee29,'broken29','map30','compass29','rod29','wire'];
 function ranged29(k){
  let g=new T.Group(),cross=k==='cross29',ammo=k==='bolt29'||k==='arrow29';
  if(cross||k==='bolt29'){
   if(!ammo){
-   part(g,wood,0,.03,-.19,.1,.104,.85);part(g,oxide,0,.092,-.23,.06,.021,.72);part(g,bark,0,-.076,.007,.063,.22,.11).rotation.x=.26;
+   part(g,wood,0,.03,-.246,.099,.098,.738);part(g,oxide,0,.092,-.23,.06,.021,.72);part(g,bark,0,-.076,.007,.063,.22,.11).rotation.x=.26;
    for(let j=0;j<4;j++)part(g,linen,0,.031,-.38-j*.022,.11,.11,.016);part(g,bark,0,-.025,-.34,.097,.12,.19);part(g,iron,0,.052,.04,.13,.11,.08);for(let s of [-1,1]){rod(g,oxide,[s*.05,.03,-.52],[s*.31,.07,-.52],.035);part(g,rim,s*.046,.135,-.19,.012,.02,.57);for(let i=0;i<4;i++)part(g,iron,s*.056,.03,-.1-i*.065,.012,.073,.018)}
+   rod(g,bark,[0,.034,.09],[0,.008,.253],.067,.057);
+   for(let j=0;j<7;j++){
+    let z=.102+j*.019,y=.034-j*.003;
+    rod(g,j===0||j===6?steel29:j===3?oxide:seat,[0,y,z],[0,y-.003,z+.02],.073-j*.001,.072-j*.001)
+   }
+   rod(g,iron,[0,.012,.233],[0,.008,.252],.065);
+   ellipsoid(g,0,.009,.252,.058,.06,.016,seat);
+   for(let s of [-1,1]){
+    ellipsoid(g,s*.028,.01,.267,.007,.007,.004,gold);
+    rod(g,steel29,[s*.05,.04,-.23],[s*.076,.115,-.04],.012);
+    part(g,bark,s*.058,.135,-.065,.017,.05,.024);
+    rod(g,iron,[s*.047,.12,-.57],[s*.047,.12,-.705],.009)
+   }
+   rod(g,iron,[-.047,.12,-.705],[.047,.12,-.705],.01);
+   part(g,gold,0,.147,-.565,.009,.045,.009);
+
   }
  }
  if(!ammo)for(let s of [-1,1]){
@@ -5623,7 +5639,7 @@ function shoot29(k,charge=1){
  if(underground)return toast('No shooting underground');
  if(tick<release29)return;if(!trial30&&!creative&&!inv[a])return toast('Need '+labels[a]);
  shot30=tick;if(!trial30&&!creative)inv[a]--;release29=tick+(cross?1.54:.82);
- let v=camera.getWorldDirection(new T.Vector3()),g=ranged29(a);scene.add(g);g.position.copy(camera.position).addScaledVector(v,.92).add(new T.Vector3(cross?.14:-.1,-.12,0).applyQuaternion(camera.quaternion));g.lookAt(g.position.clone().sub(v));let trail=rod(g,new T.MeshBasicMaterial({color:0xffdf8b,transparent:true,opacity:.65}),[0,0,.31],[0,0,1.32],.018,.002);trail.name="flight30";
+ let v=camera.getWorldDirection(new T.Vector3()),g=ranged29(a);scene.add(g);g.position.copy(camera.position).addScaledVector(v,.92).add(new T.Vector3(cross?.14:-.1,-.12,0).applyQuaternion(camera.quaternion));g.lookAt(g.position.clone().sub(v));let trail=rod(g,new T.MeshBasicMaterial({color:0xffdf8b,transparent:true,opacity:.65}),[0,0,.31],[0,0,2.14],.022,.003);trail.name="flight30";
  shots.push({k,g,arrow:true,gun:true,heavy:false,age:0,v:v.multiplyScalar(cross?73:23+charge*32)});if(trial30)return;swing=1;fx12('swing');updateUI()
 }
 function item29(k){if(k==='map30')return makeMap30();if(['mush30','pan30','soup30','pie30'].includes(k))return fungus30(k);if(melee29.includes(k)||k==='mend29')return edge30(k);
@@ -5669,7 +5685,7 @@ if(special30(equipped,dt))return;if(equipped==='compass29'){
  }
 }
 function use29(){
- let k=equipped;if(k==='map30'){open30=!open30;return}if(k==='bow29'){if(tick<release29||draw30!==null)return;if(!trial30&&!creative&&!inv.arrow29)return toast('Need arrows');draw30=tick;return}
+if(equipped==='broken29'){inspect30=tick;return} let k=equipped;if(k==='map30'){open30=!open30;return}if(k==='bow29'){if(tick<release29||draw30!==null)return;if(!trial30&&!creative&&!inv.arrow29)return toast('Need arrows');draw30=tick;return}
  if(k==='compass29'){
   if(!tag28)return toast('Join a clan first · Menu');
   raised29=!raised29;dial29([]);return
@@ -5930,7 +5946,7 @@ function airFrame29(dt){
   land29(d);broadcast({t:'land29',d});saveGame(false);toast('Supplies landed · '+region(d.x,d.z,h))
  }
 }
-let draw30=null,attack30=null,open30=false,raise30=0,shot30=-10,trial30=false;
+let inspect30=-5,draw30=null,attack30=null,open30=false,raise30=0,shot30=-10,trial30=false;
 function setHand30(arm,x,y,z,rx=0,ry=0,rz=0){
  arm.visible=true;arm.position.set(x,y,z).applyQuaternion(carry15.quaternion).multiplyScalar(carry15.scale.x).add(carry15.position);
  arm.rotation.set(rx,ry,rz,'YXZ')
@@ -5953,8 +5969,8 @@ function special30(k,dt){
   setHand30(rightArm,.486,-.23,0,-.16);setHand30(support,-.486,-.23,0,-.16);refreshMap30();return true
  }
  if(k==='broken29'){
-  m.position.set(.255,-.27,-.82);m.scale.setScalar(1.13);m.rotation.set(.08,.27,-.12);
-  setHand30(rightArm,0,-.055,0,-.12);return true
+  let turn=Math.sin(Math.PI*clamp((tick-inspect30)/1.85,0,1));m.position.set(.255-.12*turn,-.27+.12*turn,-.82);m.scale.setScalar(1.13);m.rotation.set(.08,.27+.85*turn,-.12+.35*turn);
+  setHand30(rightArm,0,-.055,0,-.12,.32*turn,.25*turn);return true
  }
  if(cross||bow){
   let t=tick-shot30,draw=draw30===null?0:sm30(tick-draw30,0,.68),snap=1-sm30(t,0,.085),pull=sm30(t,.33,1.04),reach=sm30(t,.11,.34)-sm30(t,1.08,1.49);
@@ -6105,7 +6121,7 @@ $('next30').onclick=()=>try30(trialIndex30+1);$('prev30').onclick=()=>try30(tria
 $('hit30').onpointerdown=e=>{
  e.currentTarget.setPointerCapture(e.pointerId);
  if(equipped==='map30'||bows29.includes(equipped)||melee29.includes(equipped))use29();
- else carry15.rotation.y+=.62
+ else if(equipped==='broken29')inspect30=tick;else carry15.rotation.y+=.62
 };
 $('hit30').onpointerup=loose30;
 
