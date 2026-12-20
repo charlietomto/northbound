@@ -539,7 +539,11 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 .touch #mobileTabs button,.touch #fillRecipe,.touch #pinMode,.touch #combine{min-height:42px}
 .touch #inventory .bag #filter21{overflow:auto;flex-wrap:nowrap;touch-action:pan-x}
 @media(max-height:500px){#coach21{top:45px;font-size:11px;width:42vw;padding:5px 8px}#guide21{padding:16px;max-height:93dvh}#guide21 div{gap:9px}}
+#buildTag{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:9999;display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #fff4d82e;border-radius:20px;background:#0b171acf;color:#ffefcd;font:600 12px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.04em;pointer-events:none;user-select:none}
+#buildTag::before{content:"";width:5px;height:5px;border-radius:50%;background:#dfbd82}
+@media(max-width:540px){#buildTag{font-size:11px;left:calc(7px + env(safe-area-inset-left,0px));padding:4px 6px}}
 </style></head><body>
+<div id="buildTag" aria-label="Game version 20.1">v20.1</div>
 <dialog id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 20</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
