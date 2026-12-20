@@ -576,9 +576,9 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="buildTag" aria-label="Game version 20.5">v20.5</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="buildTag" aria-label="Game version 20.6">v20.6</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v20.5" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v20.6" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 20</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -1012,6 +1012,12 @@ for(let i=0;i<2260;i++){
  let x=hash(i,381)*2160-1080,z=hash(i,-701)*2140-1070,y=height(x,z);
  if(shoreDist(x,z)<43||y>115||Math.hypot(x,z)<10)continue;
  let chance=hash(i,1204),special=(x>660||x< -450)&&y<50,ore=special&&chance<.078?(chance<.031?'ore':'copper'):null;
+ if(!ore&&y<50){
+  const biome=region(x,z,y);
+  const dry=['Iron bluffs','Red mesa','Dry grasslands','Juniper steppe','Copper heath'].includes(biome);
+  const rate=dry? .185:biome==='Rolling plains'? .095:0;
+  if(chance<rate)ore=hash(i,1703)<.4?'ore':'copper';
+ }
  let size=.74+.57*hash(i,312),r={x,z,id:'shelf29-'+i,type:'rock',summit:ore,hp:5,rad:.94*size,refs:[],obj:new T.Group()};resources.push(r);
  dummy.position.set(x,y+.22,z);dummy.scale.set(1.38*size,1.08*size,1.2*size);dummy.rotation.set(.16,x,.08);dummy.updateMatrix();instance('rocks',rockGeo,stone,dummy.matrix,r);
  if(ore)for(let j=0;j<7;j++){
