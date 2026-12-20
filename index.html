@@ -557,7 +557,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <div id="world"></div><div id="vignette"></div><div id="loading">NORTHBOUND <small>Surveying the valley…</small></div>
 <main id="menu" class="overlay">
 <div class="landmark"><svg width="60" height="60" viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="32" stroke-dasharray="1 3.19" stroke-width="4"/><circle cx="40" cy="40" r="26"/><path d="M17 53 40 14 63 53 40 39Z" fill="currentColor" stroke="none"/><path d="M31 49 40 64 49 49 40 53Z" fill="currentColor"/></svg><div>NORTHERN TERRITORIES<small>FIELD SEASON &nbsp; / &nbsp; 20</small></div></div>
-<button id="music13">Music · On</button><button id="steps12">Steps · Soft</button><button id="quality">Graphics · High</button><details id="credit14"><summary>Audio credits</summary>Signal to Noise, Intervention and The Things That Bind Us Here by <a href="https://www.scottbuckley.com.au/" target="_blank" rel="noopener">Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · playback fades. Fireplace Fire Crackling · SoundsForYou / Pixabay (excerpt).</details>
+<button id="music13">Music · On</button><button id="steps12">Steps · Soft</button><button id="quality">Graphics · High</button><details id="credit14"><summary>Audio credits</summary>Signal to Noise, Intervention and The Things That Bind Us Here by <a href="https://www.scottbuckley.com.au/" target="_blank" rel="noopener">Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · playback fades. Fireplace Fire Crackling · SoundsForYou / Pixabay (crossfaded loop).</details>
 <h1>NORTH<span>BOUND</span></h1>
 <p id="intro"><i>Signal Island</i>Cross the southern ridge. Find frost quartz. Forge AEGIS.</p>
 <div id="newgame" class="actions"><button id="player14">Call sign</button>
@@ -2888,31 +2888,107 @@ function clip13(k,v,rate=1,delay=0,start=0,len=0){
  let t=track13(k),m=t.paused?t:t.cloneNode();m.volume=clamp(v,0,1);m.preservesPitch=false;m.playbackRate=rate;m.currentTime=start;
  m.play().then(()=>{if(len){let f=setInterval(()=>{if(m.paused||m.currentTime>start+len){m.pause();clearInterval(f)}else if(m.currentTime>start+len-1)m.volume*=.8},80)}}).catch(()=>{})
 }
-function bed11(){
- if(soundBed.length){for(let m of soundBed)if(m.paused)m.play().catch(()=>{});score13();return}
- for(let k of ['birds','fire','car','heli']){
- let m=track13(k);m.loop=true;m.volume=0;soundBed.push(m);m.play().catch(()=>{})}
- for(let k of ['gun','wolf','boom','wood','ore','stone','hard','step','swing','door','snap'])track13(k);
- score13()
+// Audio is unlocked by a gesture. A silent channel owns no playing source.
+let mix25,score25,scoreGain25,scoreKey25='';
+const sources25={
+ hope:'https://www.scottbuckley.com.au/library/wp-content/uploads/2020/04/sb_signaltonoise.mp3',
+ woods:'https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_3_thethingsthatbindushere.mp3'
+};
+function mp325(url){
+ let file=url.slice(url.lastIndexOf('/')+1);
+ return url.replace('/commons/','/commons/transcoded/')+'/'+file+'.mp3'
 }
-function score13(){
+function quiet25(){return !started||!$('menu').hidden||roomClosed||document.hidden}
+function loop25(key){
+ let gain=mix25.createGain(),source=null,buffer=null,pending=false,next=0,level=0,speed=1;
+ gain.gain.value=0;gain.connect(mix25.destination);
+ async function load(){
+  pending=true;
+  try{
+   let url=recordings13[key];
+   if(key!=='fire'&&!new Audio().canPlayType('audio/ogg; codecs="vorbis"'))url=mp325(url);
+   let r=await fetch(url);if(!r.ok)throw Error('audio');
+   let buf=await mix25.decodeAudioData(await r.arrayBuffer());
+   if(key==='fire'){
+    // Overlap the last 180ms with the start, then loop past the overlap.
+    let fade=Math.min(Math.floor(buf.sampleRate*.18),Math.floor(buf.length/4));
+    for(let i=0;i<buf.numberOfChannels;i++){
+     let a=buf.getChannelData(i);
+     for(let j=0;j<fade;j++){
+      let k=a.length-fade+j,t=j/fade;
+      a[k]=a[k]*Math.cos(t*Math.PI/2)+a[j]*Math.sin(t*Math.PI/2)
+     }
+    }
+   }
+   buffer=buf;if(level&&!quiet25())play()
+  }catch{next=performance.now()+30000}finally{pending=false}
+ }
+ function play(){
+  if(!buffer){if(!pending&&performance.now()>next)load();return}
+  if(source)return;
+  source=mix25.createBufferSource();source.buffer=buffer;source.loop=true;
+  if(key==='fire')source.loopStart=Math.min(.18,buffer.duration/4);
+  source.playbackRate.value=speed;source.connect(gain);source.start(0,source.loopStart)
+ }
+ return {
+  get volume(){return level},
+  set volume(v){
+   v=quiet25()||!(v>.001)?0:Math.min(1,v);
+   if(v&&!source)play()
+   if(!v&&source){source.stop();source.disconnect();source=null}
+   if(v!==level)gain.gain.setTargetAtTime(v,mix25.currentTime,.075);
+   level=v
+  },
+  set playbackRate(v){speed=v;if(source)source.playbackRate.setTargetAtTime(v,mix25.currentTime,.08)}
+ }
+}
+function bed11(){
+ if(!mix25){
+  mix25=new (window.AudioContext||window.webkitAudioContext)();
+  for(let key of ['birds','fire','car','heli'])soundBed.push(loop25(key));
+  score25=new Audio();score25.loop=true;score25.crossOrigin='anonymous';score25.playsInline=true;
+  scoreGain25=mix25.createGain();scoreGain25.gain.value=0;
+  mix25.createMediaElementSource(score25).connect(scoreGain25).connect(mix25.destination)
+ }
+ if(mix25.state!=='running')mix25.resume().catch(()=>{});
+ score13(true)
+}
+let retry25=0,volume25=-1;
+function score13(gesture=false){
+ if(!score25)return;
  let main=!started||!$('menu').hidden,period=playSeconds%192;
- let level=main?.32:!underground&&period>4&&period<186?.216*Math.min(1,(period-4)/8,(186-period)/11):0;
- for(let k of ['hope','truth','woods']){
- let m=track13(k),want=music13&&k===(main?'hope':['hope','woods'][Math.floor(playSeconds/192)%2])?level:0;
- if(want&&m.paused){m.loop=true;m.volume=0;m.play().catch(()=>{})}
- m.volume=clamp(m.volume+(want-m.volume)*.105,0,1);
- if(!want&&m.volume<.002&&!m.paused)m.pause()
+ let level=!music13||document.hidden?0:main?.29:!underground&&period>4&&period<186?.19*Math.min(1,(period-4)/8,(186-period)/11):0;
+ let key=main?'hope':['hope','woods'][Math.floor(playSeconds/192)%2];
+ if(!level){score25.pause();scoreGain25.gain.cancelScheduledValues(mix25.currentTime);scoreGain25.gain.value=0;volume25=0;return}
+ if(key!==scoreKey25){
+  scoreKey25=key;retry25=0;
+  let urls=[mp325(recordings13[key]),recordings13[key],sources25[key]];
+  if(!score25.canPlayType('audio/ogg; codecs="vorbis"'))urls.splice(1,1);
+  score25.onerror=()=>{if(urls.length){score25.src=urls.shift();retry25=0;score13(true)}else retry25=Infinity};
+  score25.src=urls.shift()
+ }
+ if(level!==volume25){scoreGain25.gain.setTargetAtTime(level,mix25.currentTime,.24);volume25=level}
+ if(score25.paused&&(gesture||performance.now()>retry25)){
+  retry25=performance.now()+5000;score25.play().catch(()=>{})
  }
 }
 function musicButton13(){$('music13').textContent=music13?'Music · On':'Music · Off'}
-musicButton13();$('music13').onclick=()=>{music13=!music13;localStorage.setItem('nb-score',music13?'on':'off');musicButton13();score13()};
-for(let e of ['pointerdown','keydown'])document.addEventListener(e,bed11,{once:true});
-setInterval(()=>{if(!soundBed.length)return;score13();if(!started||role==='solo'&&!$('menu').hidden||roomClosed)for(let m of soundBed)m.volume=0},160);
+musicButton13();$('music13').onclick=()=>{music13=!music13;localStorage.setItem('nb-score',music13?'on':'off');musicButton13();bed11()};
+for(let e of ['pointerdown','touchend','keydown','click'])document.addEventListener(e,()=>{
+ if(!mix25||mix25.state!=='running'||music13&&score25?.paused)bed11()
+},{passive:true});
+function sync25(){
+ if(!mix25)return;
+ score13();if(quiet25())for(let m of soundBed)m.volume=0
+}
+document.addEventListener('visibilitychange',sync25);
+setInterval(sync25,160);
 function ambience11(){
  if(!soundBed.length)return;
- soundBed[0].volume=underground?0:.109*(1-scene.userData.night);
- soundBed[1].volume=underground?0:fires.reduce((v,f)=>Math.max(v,.49*Math.max(0,1-camera.position.distanceTo(f.g.position)/16)),0)
+ soundBed[0].volume=underground?0:.075*(1-scene.userData.night);
+ let near=13;
+ if(!underground&&!quiet25())for(let f of fires)if(f.g.parent&&f.g.visible)near=Math.min(near,camera.position.distanceTo(f.g.position));
+ soundBed[1].volume=.74*Math.pow(1-Math.max(0,near-2)/11,1.65)
 }
 function fx12(k,g=1){
  const r=.97+Math.random()*.06;
@@ -2922,7 +2998,7 @@ function fx12(k,g=1){
  clip13('boom',g*({gun:.28,magnum:.52,rifle:.57,launcher:.88,boom:1})[k],pitch*r,18);
  if(k!=='boom')clip13('gun',g*(underground?.37:.16),pitch*.91,underground?102:169);return}
  if(k==='wolf'){clip13('wolf',g,.96,0,0,7);return}
- clip13(({start:'car',swing:'swing',ore:'ore',wood:Math.random()<.5?'wood':'snap',stone:'stone',door:'door'})[k]||'hard',g*(k==='swing'?.12:.49),r)
+ if(k==='start')return;clip13(({swing:'swing',ore:'ore',wood:Math.random()<.5?'wood':'snap',stone:'stone',door:'door'})[k]||'hard',g*(k==='swing'?.12:.49),r)
 }
 function stepSound(){if(stepLevel12)clip13(underground?'hard':'step',stepLevel12*.084,.89+Math.random()*.18)}
 function burst(freq,len,volume){clip13(freq>600?'ore':freq>220?'hard':'stone',volume*.73,freq>1250?1.32:.83)}
@@ -2987,7 +3063,7 @@ function engineFrame12(dt){
  }
  if(!soundBed.length)return;
  for(let k of ['heli','car']){
- let m=tracks13[k],on=nearest&&(nearest.type==='heli')===(k==='heli');
+ let m=soundBed[k==="heli"?3:2],on=nearest&&(nearest.type==='heli')===(k==='heli');
  m.volume=!on?0:T.MathUtils.damp(m.volume,on?.38*(1-range/64)**2:0,9,dt);
  if(on)m.playbackRate=.91+Math.min(.78,Math.abs(nearest===ride?velocity:nearest.obj.userData.v||0)*(k==='heli'?.007:.027))
  }
