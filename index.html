@@ -590,7 +590,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.3.1">v21.3.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 22.0">v22.0</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
@@ -664,15 +664,15 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v21.3.1" id="name14" class="panel14"><form id="login14">
-<small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 21</small>
+<dialog data-build="v22.0" id="name14" class="panel14"><form id="login14">
+<small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 22</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
-<button class="primary">Sign in &nbsp; →</button><p>Saved in this browser. No password needed.</p><button type="button" id="test30">Try gear</button><button type="button" id="preview37">▷  Watch prologue</button>
+<button class="primary">Sign in &nbsp; →</button><p>Saved in this browser. No password needed.</p><button type="button" id="guest41">Guest · This tab</button><button type="button" id="test30">Try gear</button><button type="button" id="preview37">▷  Watch prologue</button>
 </form></dialog>
 <dialog id="comms14" class="panel14"><button id="back14" style="float:right">Done</button><small>NORTHBOUND &nbsp; / &nbsp; COMMS</small><h2>Voice & radio</h2>
-<p>Hold V to talk nearby (22 m). Equip Radio in your hotbar and hold B to transmit. Voice connects directly to other players.</p>
-<button id="listen14">Listen</button> <button id="mic14">Enable microphone</button>
+<p>V · Nearby voice up to 100 m. Equip Radio in your hotbar and hold B to transmit. Voice connects directly to other players.</p>
+<select id="mode41" aria-label="Voice mode"><option value="hold">V · Push to talk</option><option value="toggle">V · Toggle on / off</option></select> <button id="listen14">Listen</button> <button id="mic14">Enable microphone</button>
 <p id="msg14" role="status"></p><div id="freq14"><small>RADIO CHANNEL</small><select id="station14" aria-label="Radio channel"></select>
 <details><summary>My private channel</summary><input id="group14" maxlength="18" placeholder="Channel name" aria-label="Channel name"><button id="make14">Create & tune in</button>
 <p>Tick the players to invite. They can select this channel while you are online.</p><div id="members14"></div></details></div>
@@ -688,10 +688,10 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <label for="worldname">NEW WORLD</label>
 <div class="pair"><input id="worldname" placeholder="Name your world" maxlength="28" autocomplete="off"><button id="solo" class="primary">Create &nbsp; →</button></div>
 <div class="switch"><label><input type="radio" name="mode" checked><span>Survival</span></label><label><input type="radio" name="mode" id="creative"><span>Creative</span></label></div>
-<button id="join">Join with a room code &nbsp; ↗</button>
+<div id="ports41"></div><button id="join">Join with a room code &nbsp; ↗</button>
 <div id="joinbox" hidden class="pair"><input id="code" maxlength="6" placeholder="Room code"><button id="connect">Join</button></div>
 <div id="saved"></div></div>
-<div id="playmenu" hidden class="actions"><h2 id="worldtitle"></h2><div id="liveCount" hidden></div><button id="rejoin" class="primary" hidden>Reconnect →</button><button class="primary" id="resume">Return to the wild →</button><button id="how21" hidden>How to play</button><button id="full19">Fullscreen · Protect Ctrl+W</button><button id="share">Invite friends &nbsp; ↗</button><button hidden id="clans28">Clan & players</button><button id="openVoice14" hidden>Voice & radio · O</button><button id="leave">Save and leave</button></div>
+<div id="playmenu" hidden class="actions"><details><summary>Display settings</summary><label><input id="trails41" type="checkbox" checked> Event feed</label> <label><input id="motion41" type="checkbox" checked> Menu motion</label></details><h2 id="worldtitle"></h2><div id="liveCount" hidden></div><button id="rejoin" class="primary" hidden>Reconnect →</button><button class="primary" id="resume">Return to the wild →</button><button id="how21" hidden>How to play</button><button id="full19">Fullscreen · Protect Ctrl+W</button><button id="share">Invite friends &nbsp; ↗</button><button hidden id="clans28">Clan & players</button><button id="openVoice14" hidden>Voice & radio · O</button><button id="leave">Save and leave</button></div>
 <div id="netmsg" aria-live="polite"></div><div id="version">NORTHBOUND &nbsp; / &nbsp; SIGNAL ISLAND</div>
 <div id="tips">Drag the stick to move. Swipe to look. Tap Use to interact.</div><footer>WASD move &nbsp; · &nbsp; F interact &nbsp; · &nbsp; E pack &nbsp; · &nbsp; Click to use</footer></main>
 <dialog id="deleteDialog"><small>DELETE LOCAL SAVE</small><h2 id="deleteName"></h2><p>This world and its inventory will be permanently removed from this device.</p><button id="cancelDelete">Cancel</button> <button id="confirmDelete">Delete world</button></dialog>
@@ -700,7 +700,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <div id="hud" hidden><button id="call29" hidden>Whistle · H</button><div id="returns19" hidden></div><button hidden id="ping19">◈ Scan · X</button><header><b>NORTHBOUND</b><div id="biome">PINE VALLEY</div><button id="bagbutton">Pack <kbd>E</kbd></button><button id="pause">Menu <kbd>Esc</kbd></button></header><div id="compass">W &nbsp;&nbsp; NW &nbsp;&nbsp; <b>N</b> &nbsp;&nbsp; NE &nbsp;&nbsp; E</div><aside id="quest"><small></small><strong id="objective"></strong><span id="progress"></span></aside><div id="room"></div><div id="course" hidden><span id="bearing">➤</span><b id="distance"></b></div><div id="optic" hidden></div><div id="ammoHud" hidden></div><div id="cross"><i></i><i></i><i></i><i></i></div><div id="hint"></div><div id="toast" aria-live="polite"></div><div id="status"><label title="Health" style="--vital:#ff8d80"><svg class="vital" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M12 21S2 15 2 8.7C2 3.2 8.5 1 12 6c3.5-5 10-2.8 10 2.7C22 15 12 21 12 21Z"/></svg><strong>Health</strong><meter aria-label="Health" id="health" min="0" max="100" value="100"></meter><span id="hpv">100</span></label><label title="Food" style="--vital:#c7e584"><svg class="vital" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M7.5 12.3C6.5 9.2 9.5 3.5 14 2.6C19.5 1.4 23 6.1 21 11c-1.6 4-6.5 6-9.4 5L8 19.6a2.25 2.25 0 1 1-4.3-.1 2.3 2.3 0 1 1 .6-4.5ZM12 8a.95.95 0 1 0 1.9 0 .95.95 0 1 0-1.9 0Z"/></svg><strong>Food</strong><meter aria-label="Food" id="hunger" min="0" max="100" value="100"></meter><span id="foodv">100</span></label><label title="Water" style="--vital:#80dcf5"><svg class="vital" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M12 1C9 6.2 4.5 10.3 4.5 14.5a7.5 7.5 0 0 0 15 0C19.5 10.3 15 6.2 12 1ZM8.1 13.5c1.7 0 .2 3.1 3.8 4.4a.85.85 0 1 1-.7 1.55C8 18.3 6.4 13.8 8.1 13.5Z"/></svg><strong>Water</strong><meter aria-label="Water" id="thirst" min="0" max="100" value="100"></meter><span id="thirstv">100</span></label><label title="Heat" style="--vital:#ffb354"><svg class="vital" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" d="M13 1C15 9 2 9 5 17C3 16 3 14 3 13c-1 6 4 9 7 9-4-5 1-6 2-11 0 4 7 6 2 11 8-1 9-10 5-15 0 2-1 3-2 4 1-4-1-8-4-10Z"/></svg><strong>Heat</strong><meter aria-label="Heat" id="warmth" min="0" max="100" value="100"></meter><span id="warmv">100</span></label></div><div id="gain"></div><div id="hotbar"></div><div id="help">WASD move &nbsp; · &nbsp; Shift sprint &nbsp; · &nbsp; Space jump &nbsp; · &nbsp; F use &nbsp; · &nbsp; E pack &nbsp; · &nbsp; G eat</div><div id="time"></div></div>
 
 <section id="inventory" class="panel" hidden>
-<div class="panelhead"><div><small id="stationTag"></small><h2 id="stationName"></h2></div><div><button id="openBook">Recipe book</button><button id="save">Save</button> <button id="closeinv">Close &nbsp; ×</button></div></div>
+<div class="panelhead"><div><small id="stationTag"></small><h2 id="stationName"></h2></div><div><button id="tune41" hidden>Upgrade</button><button id="openBook">Recipe book</button><button id="save">Save</button> <button id="closeinv">Close &nbsp; ×</button></div></div>
 <button id="feed33" hidden></button><div id="quality20" hidden></div><div id="rank"></div><progress id="level" max="160"></progress>
 <div id="quick"><button id="pinMode">Assign slot</button><div id="belt"></div></div>
 <div id="mobileTabs"><button data-pane-btn="pack">Pack</button><button data-pane-btn="recipes">Recipes</button><button data-pane-btn="make">Craft</button></div>
@@ -716,7 +716,31 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <div id="notice" role="status"></div></div>
 <div class="catalog"><small>RECIPES</small><div id="tabs"></div><div id="recipes"></div></div>
 </div><p id="guideText"></p></section>
-<div id="death" class="overlay" hidden><h2>Lost to the wild</h2><p>Your buildings remain. Start again at camp.</p><button id="respawn" class="primary">Return to camp</button></div>
+<style>
+#ports41{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}
+#ports41 button{display:grid;gap:3px;padding:10px 12px;border:1px solid #cce4e32b;background:linear-gradient(115deg,#203537eb,#142225d9);border-radius:13px;font:700 14px system-ui;color:#fff;text-align:left}
+#ports41 small{font:600 10px system-ui;letter-spacing:1px;color:#8edaca}
+#ports41 button:last-child{background:linear-gradient(115deg,#773f26,#43281d)}
+#ports41 button:last-child small{color:#ffd096}
+#menu button,#inventory button,#comms14 button{transition:transform .16s,background-color .2s,box-shadow .16s}
+@media(hover:hover){#ports41 button:hover,#inventory button:enabled:hover,#menu button:enabled:hover{box-shadow:inset 0 0 0 1px #ffcf82aa,0 5px 16px #0003;transform:translateY(-2px)}}
+#newgame:has(#ports41){max-height:83dvh;overflow-y:auto;scrollbar-width:thin;padding:4px 8px}
+#scar41,#ring41{position:fixed;inset:0;pointer-events:none;z-index:16;opacity:0;background:radial-gradient(ellipse,#72000000 36%,#ad080899 85%,#d11111ed)}
+#ring41{background:radial-gradient(ellipse,#18245508 35%,#5869eebb);transition:opacity .4s}
+#tape41,#match41,#kill41,#events41,#say41{position:fixed;z-index:18;color:#fff;text-shadow:0 2px 4px #000;font:600 13px system-ui;pointer-events:none}
+#tape41,#match41,#kill41{top:3%;left:50%;transform:translateX(-50%);text-align:center}
+#tape41{width:min(310px,56vw);height:19px;background:repeating-linear-gradient(90deg,#fffa 0 1px,transparent 1px 5%) top/100% 6px no-repeat;border-top:1px solid #fff5}
+#tape41 b{position:absolute;background:#ff5145;width:9px;height:9px;border-radius:50%;box-shadow:0 0 10px red;top:-5px}
+#match41{top:8%;background:#102126d9;border:1px solid #fff3;border-radius:20px;padding:6px 14px;max-width:85vw}
+#kill41{top:34%;font-size:21px;color:#ffc489}
+#events41{top:18%;left:2%;max-width:min(360px,55vw)}
+#events41 div{padding:5px 10px;margin:3px 0;width:fit-content;background:#0a1c20d9;border-left:2px solid #eabb78;overflow-wrap:anywhere}
+#say41{pointer-events:auto;left:2%;top:12%;border-radius:24px;padding:5px 12px;background:#102328bb}
+#chat41{background:#102126;color:white;border:1px solid #fff4;border-radius:15px;padding:18px;width:min(410px,90vw)}
+#log41{max-height:32vh;overflow:auto;overflow-wrap:anywhere;font:14px/1.6 system-ui}
+#chat41 input{width:72%}#mode41{color:#fff;background:#254048;border:0;border-radius:10px;padding:9px}
+@media(max-height:640px){#newgame:has(#ports41){max-height:74dvh}#ports41 button{padding:6px}#match41{top:11%;font-size:11px}}
+</style><div id="scar41"></div><div id="ring41"></div><div hidden id="tape41"></div><div hidden id="match41"></div><div id="kill41"></div><div id="events41"></div><button hidden id="say41">Chat · T</button><dialog id="chat41"><form id="form41"><button type="button" style="float:right" id="close41">×</button><b>Island radio · Server chat</b><div id="log41"></div><input id="line41" placeholder="Message everyone" maxlength="110" autocomplete="off"><button>Send</button></form></dialog><style>.still41 button{transition:none!important;transform:none!important}#desk41{max-height:76vh;overflow:auto}#options41{display:grid;gap:6px}#options41 button{text-align:left;padding:13px;border-radius:10px;background:#233e41}#options41 button:disabled{opacity:.55}</style><dialog id="desk41" class="panel14"><button id="done41" style="float:right">Done</button><h2 id="work41"></h2><p id="desc41"></p><div id="options41"></div></dialog><div id="death" class="overlay" hidden><h2>Lost to the wild</h2><p>Your buildings remain. Start again at camp.</p><button id="respawn" class="primary">Return to camp</button></div>
 <dialog id="meal" class="field11"><small>PROVISIONS</small><h2 id="dish"></h2><button id="bite" class="primary">Eat</button> <button id="addTray">Use in recipe</button> <button onclick="this.parentNode.close()">Back</button></dialog>
 <dialog id="forgePlan" class="field11"><div class="panelhead"><h2>Construction</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><small>HAMMER   /   Select a piece · Edges snap automatically</small><nav id="buildTabs21"></nav><div id="structures"></div></dialog>
 <div id="unlock11" hidden><canvas width="152" height="152" id="reward"></canvas><div><small>NEW RECIPE</small><strong id="learned"></strong><small>See recipe book</small></div></div>
@@ -1294,6 +1318,17 @@ return {T,mainland,lakes,waterMat,isles,region,nearby,shoreDist,rand,height,scen
 const $=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const pending=JSON.parse(sessionStorage.getItem('northbound-next')||'null');
 sessionStorage.removeItem('northbound-next');
+
+// Public islands use a deterministic PeerJS room. The first active browser owns the simulation.
+const ports41=[
+ ['Northwatch','PvP',410571],['Iron Coast','PvP',410629],['Willow Bay','Peaceful · PvE',410973],['Last Tide','Quick Match · 12 min',410865]
+];
+let port41=pending?.public41,open41=!!ports41[port41],rush41=port41===3,peace41=port41===2;
+let round41=0,ended41=false,over41=0,down41=false,prev41=100,hurt41=0,trigger41=false,last41=0,clock41=0;
+const room41=()=>({island:true,name:ports41[port41][0],code:'public41-'+port41,uid:'b071a041-4321-4000-8000-00000000000'+port41,seed:mapSeed,creative:false});
+const costs41=new Map(),guns41={},prints41=[],restock41={},styles41={},labs41={archive41:'Survey desk',lathe41:'Precision lathe',loom41:'Outfitter',mill41:'Timber mill'};
+const sound41=k=>guns41[k]?.sound||k;
+
 const mapSeed=pending?.seed??(crypto.getRandomValues(new Uint32Array(1))[0]||1);
 const cr40=/CrOS/i.test(navigator.userAgent)||navigator.userAgentData?.platform==='Chrome OS';
 const lite40=cr40||new URLSearchParams(location.search).get('lite')==='1';
@@ -1661,7 +1696,7 @@ for(let side of [-1,1]){
  for(let j=0;j<5;j++)twig(x-2+j,z-4-Math.sin(j),'camp'+i+'-'+j)
 }
 for(let [i,[x,z]] of isles.entries()){let o=pickup('chest',x,z,'isle'+i,group(x,height(x,z),z));storageModel(o);part(o,bark,2,1.8,0,.11,4,.11);part(o,rust,2.52,3.35,0,1.05,.51,.04)}
-function station(g,k){if(['press29','solar29','still29'].includes(k))return station29(g,k);if(Object.hasOwn(decor18,k))return furnish18(g,k);if(work15(g,k))return;if(boat({type:k}))return nautical(g,k);if(coastModel(g,k))return;if(isRide({type:k})){vehicle(g,k);return}if(outdoor.includes(k))return outdoorModel(g,k);if(shops[k])return detailedShop(g,k);
+function station(g,k){if(labs41[k]||styles41[k])return station41(g,k);if(['press29','solar29','still29'].includes(k))return station29(g,k);if(Object.hasOwn(decor18,k))return furnish18(g,k);if(work15(g,k))return;if(boat({type:k}))return nautical(g,k);if(coastModel(g,k))return;if(isRide({type:k})){vehicle(g,k);return}if(outdoor.includes(k))return outdoorModel(g,k);if(shops[k])return detailedShop(g,k);
  if(machines.includes(k)){machine(g,k);return}if(k==='kiln'){for(let i=0;i<5;i++){let o=mesh(new T.CylinderGeometry(.76-i*.1,.85-i*.1,.38,12),stone,g);o.position.y=.17+i*.37}
  rod(g,iron,[0,1.8,0],[0,2.42,0],.25);for(let s of [-1,1])part(g,new T.MeshBasicMaterial({color:'#ff853a'}),0,.46,s*.75,.6,.44,.12);return}
  if(k==='beacon'){for(let s of [-1,1])rod(g,bark,[s*.6,0,0],[0,3,0],.13);part(g,rust,0,2.8,0,.8,.45,.8);return}
@@ -1681,7 +1716,7 @@ function local(){if(underground)return cache36();let aimed=builds.filter(b=>(!Ob
  for(let b of builds)if(!Object.hasOwn(decor18,b.type)&&!['foundation','wall','roof'].includes(b.type))consider(b);
  return best}
 function at(k){if(k==='fire'&&stationOpen?.type==='fire')return lit33(stationOpen)&&dist(stationOpen)<4;return !k||!underground&&builds.some(b=>b.type===k&&lit33(b)&&dist(b)<4)}
-function useLocal(){
+function useLocal(){let table=local();if(table?.type==='archive41'){desk41(table);return true}
  let o=local();if(!o||o.type==='door')return false;if(useCoast(o))return true;if(outdoor.includes(o.type)){specialUse(o);return true}if(shops[o.type]){openShop(o);return true}if(o.type==='mush30'){let got=gain14('mush30',3,o);remove(o.id);broadcast({t:'remove',id:o.id});syncInventory();if(got)toast('3 mushrooms · cook by a fire');return true}
 if(o.type==='fiber'){let got=gain14('fiber',3,o);remove(o.id);if(!o.personal)broadcast({t:'remove',id:o.id});if(got)toast('+3 leaf fibre · craft rope');updateUI();return true}
  if(isRide(o)){board(o);return true}if(machines.includes(o.type)){control(o);return true}
@@ -1793,7 +1828,7 @@ Object.assign(levels,{armory:60,gun:75,magnum:135});
 Object.assign(details,{bench:'Build a pickaxe or hone your axe here.',smith:'Wind cable and assemble mechanisms for advanced gear.',rack:'Turn hides into boots, jackets and thermal linings.',kiln:'Burn wood or sticks to smelt iron ore. Six seconds per ingot.',armory:'A dedicated bench for sidearms and ammunition.',gun:'Quick handling. Fires one round per shot.',magnum:'Heavy recoil. Twice the damage per round.',ammo:'For the Ranger pistol.',fire:'Stand near the fire to warm up. Press F to cook.'});
 const shops={bench:['Joinery','Hand tools','#f8c580'],rack:['Hidework','Tailoring','#d3de93'],smith:['Machining','Components','#7fd9db'],forge:['Tempering','Tool upgrades','#ff9869'],armory:['Assembly','Weapons','#f9b072'],garage:['Motor pool','Vehicles','#b3c5fc'],fire:['Hearth','Cooking','#ffaf59'],kiln:['Smelting','Iron casting','#ff914e']};
 let stationOpen=null,shop='',pistolType='gun',crafting=null,creative=false;
-function openShop(b){if(!b)return;
+function openShop(b){if(b?.type==='archive41')return desk41(b);if(!b)return;
  if(!shops[b.type])return;
  toggleInv(true,b)
 }
@@ -1803,7 +1838,7 @@ function equipment(){
 function available(){
  return (shop?Object.keys(book).filter(k=>book[k].at===shop&&!locked(k)):categories[page].filter(k=>fieldOK(k))).sort(order21)
 }
-function recipeMenu(){
+function recipeMenu(){$('tune41').hidden=shop!=='bench';
  const data=shops[shop]||['Outfitting','Field kit','#f7bd78'];
  $('inventory').dataset.shop=shop||'field';$('inventory').style.setProperty('--ink',data[2]);$('inventory').classList.toggle('looting',!!openContainer);
  $('stationName').textContent=shop?titleOf(shop):creative?'Creative kit':'Field pack';
@@ -1932,7 +1967,7 @@ recipes.sentry.cost={sentryKit:1};
 Object.assign(details,{hammer:'Equip and click to open Construction.',mallet:'Unlocks canopy, dock and palisade.',chisel:'Unlocks stone floors, walls and slate roofs.',rivet:'Unlocks armored gates and wall mounts.',lockKit:'Install on your own door using a hammer.',sentryKit:'Mount on a wall using a hammer.'});
 for(let [feat,items] of Object.entries({chop:'hammer packSpear tent chestBox hatchet pick mallet',hunt:'coat liner boots bed ration',mine:'chisel cistern',smelt:'steelPick wire core rivet wind filter pump lamp',core:'engine buggy ammo gun',steelPick:'alloy',alloy:'cobaltPick magnum rifle turbo',engine:'heli launchBoat',gun:'mag scope dot sentryKit',mallet:'barricade pier awning',rivet:'armorDoor',chisel:'stoneFloor stoneRoof stoneWall'}))for(let k of items.split(' '))goals[k]=['Learn '+feat,feat];
 const fieldOK=k=>book[k]&&!book[k].at&&!locked(k)&&(!recipes[k]||k==='fire'||k==='bed');
-function missing(k){
+function missing(k){if(exp.print41?.[k]||rush41&&k!=='compass29')return '';
 if(k==='compass29')return exp.joined29||tag28?'':'Join a clan'; if(creative)return '';
  let r=book[k];if(!r)return '';
  return Object.keys(r.cost).filter(key=>!exp.seen21?.[key]).map(titleOf).join(', ')
@@ -2204,7 +2239,7 @@ function bindSlot(k,i){
  const old=exp.belt.indexOf(k);if(old!==-1)exp.belt[old]=exp.belt[i];
  exp.belt[i]=k;drawBelt();saveGame(false);sound(493,.09)
 }
-function containerItems(o){if(o.loot36)return containers[o.id]??={...o.loot36};
+function containerItems(o){return containers[o.id]??supplies41(o)}function original41(o){if(o.loot36)return containers[o.id]??={...o.loot36};
  if(o.id.startsWith('trip33-'))return containers[o.id]??={...sites33.find(s=>s.id===o.id)?.loot};return containers[o.id]??=o.type==='chest'?(o.id.startsWith('watch29-')?(o.id==='watch29-2'?{rifle:1,longRound:4,parts:3}:o.id==='watch29-1'?{cross29:1,bolt29:6,parts:3}:{gun:1,ammo:5,parts:2}):o.id==='cache8'?{gun:1,ammo:7,parts:4}:o.id==='cache3'?{bow29:1,arrow29:8,hide:1}:o.id==='cache5'?{broken29:1,ammo:4,parts:4}:o.id.startsWith('isle')?{parts:3,berries:3,bandage:1,wire:2}:({0:{parts:2,wood:4,rope:1},1:{metal:1,wire:2,berries:3},2:{parts:3,bandage:1},3:{wood:4,stone:5,rope:2}}[Number(o.id.replace(/\D/g,''))%4]||{stick:1})):{}
 }
 function validChest(id){return bodies15.get(id)||finds.find(f=>f.type==='chest'&&f.id===id)||builds.find(b=>b.type==='chestBox'&&b.id===id)}
@@ -2235,7 +2270,7 @@ function changeChest(id,k,n){
  if(!o||!Object.hasOwn(labels,k)||!Number.isSafeInteger(n)||Math.abs(n)>99999||!n||n<0&&['chest','body'].includes(o.type))return 0;
  let stash=containerItems(o);n=Math.min(n,stash[k]||0);
  if(!n)return 0;
- stash[k]=(stash[k]||0)-n;
+ stash[k]=(stash[k]||0)-n;if(o.type==='chest'&&!id.startsWith('air29-'))restock41[id]??=Date.now()+(rush41?80000:420000);
  if(role==='host')broadcast({t:'boxState',id,stash});
  if(openContainer===o)drawContainer();return n
 }
@@ -2374,7 +2409,7 @@ bagView14(avatar13.pack,bagTier14());$('bagName14').textContent=['No bag','Trail
 
 
 
-const ammo12=k=>({gun:'ammo',magnum:'heavyRound',rifle:'longRound',launcher:'rocket'})[k]||'ammo';
+const ammo12=k=>['h','a'].includes(guns41[k]?.kind)?'longRound':({gun:'ammo',magnum:'heavyRound',rifle:'longRound',launcher:'rocket'})[k]||'ammo';
 labels.ammo='Ranger rounds';
 for(let [k,n,cost,count] of [['heavyRound','Ridge rounds',{metal:3,parts:2},5],['longRound','Summit rounds',{metal:4,copper:2},5],['launcher','Boreal launcher',{alloy:4,core:4,metal:14,wire:6},1],['rocket','Aurora rocket',{alloy:1,core:1,metal:5,parts:5},1]]){
  labels[k]=n;inv[k]=0;crafts[k]={cost,n:count,at:'armory'};goals[k]=goals[k==='heavyRound'?'magnum':'rifle']
@@ -3544,7 +3579,7 @@ function note(msg){$('notice').textContent=msg;clearTimeout(note.t);note.t=setTi
 const pickHead=rod(tool,stone,[0,.21,-.37],[0,.32,.18],.014,.071),pistol=new T.Group();hand.add(pistol);
 let loadX=0,loadY=0,weaponBody=null,rifleTemplate=null,raiseSight=0;
 Object.assign(glyphs,{bearing37:'M25 7A18 18 0 1 1 24.9 7M25 1V12M25 38V49M1 25H11M39 25H49M25 13L31 30L25 25L19 30Z',map30:'M4 10L18 5L32 10L46 5V40L32 45L18 40L4 45ZM18 5V40M32 10V45',mush30:'M4 26Q7 4 25 4Q43 4 46 26ZM21 26L16 44H34L29 26',pan30:'M5 20H45Q40 44 25 44Q10 44 5 20ZM16 15L19 6M28 15L32 6'});glyphs.soup30=glyphs.pie30=glyphs.pan30;
-function weaponModel(k){let g=rawWeapon29(k);if(k!=='gun'){g.traverse(o=>{if(o.isMesh&&o.material===iron)o.material=steel29});for(let i=0;i<5;i++){let z=-.51-i*.028;rod(g,i===1||i===4?oxide:linen,[0,.116,z],[0,.116,z-.025],k==='launcher'?.105:.065)}}return g} function rawWeapon29(k){
+function weaponModel(k){if(guns41[k])return model41(k);let g=rawWeapon29(k);if(k!=='gun'){g.traverse(o=>{if(o.isMesh&&o.material===iron)o.material=steel29});for(let i=0;i<5;i++){let z=-.51-i*.028;rod(g,i===1||i===4?oxide:linen,[0,.116,z],[0,.116,z-.025],k==='launcher'?.105:.065)}}return g} function rawWeapon29(k){
  if(k==='launcher'){if(!weaponModel.launcher)weaponModel.launcher=boreal12();return weaponModel.launcher.clone()}if(k!=='rifle')return sidearmModel(k,!!inv.dot,!!inv.mag);
  if(!rifleTemplate){
  const pistol=new T.Group();
@@ -3579,7 +3614,7 @@ rifleTemplate=pistol
 function mountWeapon(k){
  if(weaponBody)pistol.remove(weaponBody);
  weaponBody=weaponModel(k);if(k==="launcher"){weaponBody.scale.setScalar(.79);weaponBody.position.z=-.064;}pistol.add(weaponBody);pistol.userData.style=k;
- muzzle.position.set(0,.12,k==='launcher'?-.961:k==='rifle'?-1.31:-.472);
+ muzzle.position.set(0,.12,guns41[k]?-guns41[k].len:k==='launcher'?-.961:k==='rifle'?-1.31:-.472);
  flashTime=0;muzzle.visible=false;flare.intensity=0;raiseSight=0
 }
 for(let i=0;i<9;i++){
@@ -3602,7 +3637,7 @@ carry15.visible=false;hand.visible=i>=0&&!!inv[gear[i]];tool.visible=i>=0&&i<3;p
 pistol.position.set(.26,-.266,-.77);poseGrip(i);
  if(i===2){tool.rotation.set(-.28,.46,.17,'YXZ');tool.position.set(.332,-.043,-1.03);poseGrip(i);support.position.copy(tool.position).add(new T.Vector3(0,-.173,0).applyQuaternion(tool.quaternion));support.rotation.set(.21,-.22,.16)}
  if(i===3&&pistolType!=='rifle'){rightArm.position.z+=.014;support.position.add(new T.Vector3(-.011,-.008,-.06));support.rotation.set(.16,.18,-.22)}
- if(i===3&&pistolType==='rifle'){support.position.copy(pistol.position).add(new T.Vector3(-.03,.026,-.49));support.rotation.set(.15,-.21,.04)}
+ if(i===3&&(pistolType==='rifle'||guns41[pistolType]?.len>.65)){support.position.copy(pistol.position).add(new T.Vector3(-.03,.026,-.49));support.rotation.set(.15,-.21,.04)}
  if(i===4){hammerModel.position.copy(tool.position);hammerModel.rotation.copy(tool.rotation)}
 
 
@@ -3613,7 +3648,7 @@ function launch(){
  const gun=selected===3;
  if(underground)return toast('Use your pickaxe in the mine');if(!inv[gear[selected]])return;
  if(reloadTime)return;if(gun&&(creative||inv[ammo12(pistolType)])&&(!creative||pistolType==='launcher')&&magState(pistolType)===0)return reloadWeapon();if(gun&&!creative&&!inv[ammo12(pistolType)])return toast('Need '+labels[ammo12(pistolType)]);
- if(!creative)inv[gun?ammo12(pistolType):'pike']--;if(gun){if(!creative||pistolType==='launcher')exp.clips[pistolType]=magState(pistolType)-1;flashTime=.088;shotKick=pistolType==='launcher'?1.93:pistolType==="rifle"?1.5:1;fx12(pistolType);broadcast({t:'shot12',k:pistolType});bounce.intensity=1.6}let v=camera.getWorldDirection(new T.Vector3()),p=camera.position.clone().addScaledVector(v,.8);
+ if(!creative)inv[gun?ammo12(pistolType):'pike']--;if(gun){if(!creative||pistolType==='launcher')exp.clips[pistolType]=magState(pistolType)-1;flashTime=.088;shotKick=pistolType==='launcher'?1.93:pistolType==="rifle"?1.5:1;fx12(sound41(pistolType));broadcast({t:'shot12',k:pistolType});bounce.intensity=1.6}let v=camera.getWorldDirection(new T.Vector3()),p=camera.position.clone().addScaledVector(v,.8);
  let g=group(p.x,p.y-(gun?0:.1),p.z);
  if(!gun){rod(g,wood,[0,0,.84],[0,0,-.7],.033);rod(g,wood,[0,0,-.7],[0,0,-1],.047,.001);tool.visible=false}
  else part(g,gold,0,0,0,.025,.025,.2);
@@ -3782,7 +3817,7 @@ function addBuild(b,preview=false){if(retired29.includes(b.type))return;if(isRid
 function build(){if(!placement||approved!==mode||needsPlan(mode))return;const r=recipes[mode];if(performance.now()-lastAction<250)return;lastAction=performance.now();if(!canPay(r)){toast('You need '+costText(r));return}if(!at(r.at)){toast('Place near your garage');return}if(site37&&Math.abs(placement.x-site37.b.x)<8&&Math.abs(placement.z-site37.b.z)<11){placement.valid=false;placement.reason='Keep the entrance clear'}else if(Math.abs(placement.x-sites33[1].x)<10&&Math.abs(placement.z-sites33[1].z)<12||high36()){placement.valid=false;placement.reason='Keep the service platform clear'}else if(pad31(placement))return toast('Keep the pumpjack clear');if(!placement.valid){toast(placement.reason||'Aim at an open building slot');return}fx12('wood');pay(r);earn(8);let b={...placement,id:(peer?.id||'solo')+'-'+Date.now()+'-'+buildId++,type:baseType(mode),variant:mode,rot:rotation};delete b.valid;delete b.reason;b.owner=exp.owner;if(mode==="lockDoor"){attachLock(b);return}addBuild(b);if(outdoor.includes(mode))exp.collect[b.id]=playSeconds;broadcast({t:'build',b});toast(r.name+' built');mode=null;approved="";equip(inv.hammer?'hammer':'axe');saveGame(false);}
 function nearest(){if(high36()||climb36)return null;let result=null,best=5;const dir=new T.Vector3();camera.getWorldDirection(dir);for(const r of zoneRocks(player.x,player.z)){if(removed.has(r.id))continue;let d=Math.hypot(r.x-player.x,r.z-player.z);let dx=r.x-player.x,dz=r.z-player.z;if(d<best&&(dx*dir.x+dz*dir.z)/Math.max(d,.01)>.60){result=r;best=d}}if(underground)return result;for(const a of animals){if(a.dead)continue;let d=Math.hypot(a.x-player.x,a.z-player.z);if(d<best&&((a.x-player.x)*dir.x+(a.z-player.z)*dir.z)/Math.max(d,.01)>.65){result={...a,type:'deer',source:a};best=d}}return result}
 let target=null;
-function action(){if(film37||climb36)return;if(!started||paused||player.hp<=0||windup>0)return;if(!touch&&document.pointerLockElement!==renderer.domElement){lock();return}if(sleeping)return interact();if(seat12&&selected!==3)return toast("Select a firearm");if(ride&&!seat12||reloadTime)return;if(!mode&&corpse15()&&(!hand.visible||camera.getWorldDirection(new T.Vector3()).y<-.18))return showContainer(corpse15());if(!mode&&hand.visible&&inv[equipped]&&interactive29.includes(equipped))return use29();if(!mode&&usePinned())return;if(!mode&&selected===4&&hand.visible){if(performance.now()-lastAction>680&&melee15()){lastAction=performance.now();return}buildMenu();return}if(mode){build();return}if(performance.now()-lastAction<(selected===3?(pistolType==="rifle"?840:pistolType==="magnum"?540:260):selected===0?(ax20[equipped]?.[5]||785):selected===2?930:450))return;lastAction=performance.now();if(hand.visible&&(selected===1||selected===3)){if(selected===1){windup=.74;throwAge=0;swing=0}else launch();return}if(hand.visible&&melee15())return;if(!hand.visible){interact();return}swing=1;fx12('swing');if(!target){return}let r=target;if(removed.has(r.id))return;const actual=r.source||r;if(r.type==='deer'){if(selected!==1){toast('Hunt with a spear');return}actual.hp--;actual.angle+=Math.PI;if(actual.hp<=0){actual.dead=true;scene.remove(actual.obj);gain14('raw',3,actual);gain14('hide',1,actual);broadcast({t:'remove',id:r.id});toast('+3 raw meat · +1 hide');updateUI()}}else{if(r.type==='berry'){let got=gain14('berries',4,target);if(got)autoPin('berries');remove(r.id);broadcast({t:'remove',id:r.id});if(got)toast('+4 berries')}else{if(r.type==='rock'){if(selected!==2)return toast('Equip your pickaxe');if(!extract(r))return;achieve("mine")}else if(selected!==0)return toast('Equip your axe');let hp20=r.hp;r.hp-=r.type==="tree"?power20(equipped):r.type==="rock"&&equipped==='cobaltPick'?2:1;success();r.hit=true;hitParticles(r);fx12(r.type==='tree'?'wood':r.mineral||r.vein||r.summit?'ore':'stone');if(r.type==='tree'){if(r.hp<=0){achieve("chop");gain14("fiber",5,r);harvest17(r)}let n=Math.min(hp20,power20(equipped))+(r.hp<=0?4:0);if(gain14('wood',n,r))toast('+'+n+' wood')}earn(r.mineral?4:1);if(r.hp<=0){earn(4);remove(r.id);broadcast({t:'remove',id:r.id})}}updateUI()}}
+function action(){if(film37||climb36)return;if(!started||paused||player.hp<=0||windup>0)return;if(!touch&&document.pointerLockElement!==renderer.domElement){lock();return}if(sleeping)return interact();if(seat12&&selected!==3)return toast("Select a firearm");if(ride&&!seat12||reloadTime)return;if(!mode&&corpse15()&&(!hand.visible||camera.getWorldDirection(new T.Vector3()).y<-.18))return showContainer(corpse15());if(!mode&&hand.visible&&inv[equipped]&&interactive29.includes(equipped))return use29();if(!mode&&usePinned())return;if(!mode&&selected===4&&hand.visible){if(performance.now()-lastAction>680&&melee15()){lastAction=performance.now();return}buildMenu();return}if(mode){build();return}if(performance.now()-lastAction<(selected===3?(guns41[pistolType]?.rate|| (pistolType==="rifle"?840:pistolType==="magnum"?540:260)):selected===0?(ax20[equipped]?.[5]||785):selected===2?930:450))return;lastAction=performance.now();if(hand.visible&&(selected===1||selected===3)){if(selected===1){windup=.74;throwAge=0;swing=0}else launch();return}if(hand.visible&&melee15())return;if(!hand.visible){interact();return}swing=1;fx12('swing');if(!target){return}let r=target;if(removed.has(r.id))return;const actual=r.source||r;if(r.type==='deer'){if(selected!==1){toast('Hunt with a spear');return}actual.hp--;actual.angle+=Math.PI;if(actual.hp<=0){actual.dead=true;scene.remove(actual.obj);gain14('raw',3,actual);gain14('hide',1,actual);broadcast({t:'remove',id:r.id});toast('+3 raw meat · +1 hide');updateUI()}}else{if(r.type==='berry'){let got=gain14('berries',4,target);if(got)autoPin('berries');remove(r.id);broadcast({t:'remove',id:r.id});if(got)toast('+4 berries')}else{if(r.type==='rock'){if(selected!==2)return toast('Equip your pickaxe');if(!extract(r))return;achieve("mine")}else if(selected!==0)return toast('Equip your axe');let hp20=r.hp;r.hp-=r.type==="tree"?power20(equipped):r.type==="rock"&&equipped==='cobaltPick'?2:1;success();r.hit=true;hitParticles(r);fx12(r.type==='tree'?'wood':r.mineral||r.vein||r.summit?'ore':'stone');if(r.type==='tree'){if(r.hp<=0){achieve("chop");gain14("fiber",5,r);harvest17(r)}let n=Math.min(hp20,power20(equipped))+(r.hp<=0?4:0);if(gain14('wood',n,r))toast('+'+n+' wood')}earn(r.mineral?4:1);if(r.hp<=0){earn(4);remove(r.id);broadcast({t:'remove',id:r.id})}}updateUI()}}
 function remove(id){if(removed.has(id))return;removed.add(id);const r=finds.find(f=>f.id===id)||resources.find(r=>r.id===id)||animals.find(r=>r.id===id);if(r){if(started&&dist(r)<65&&r.refs&&r.type!=="berry")collapse(r);if(r.mineral){r.obj.visible=false;r.reopen=playSeconds+720}else showResource(r,false);if('dead'in r)r.dead=true}}
 function interact(){if(film37||!started||paused||player.hp<=0)return;if(do37())return;if(climb36||ladder36())return grab36(ladder36());if(!near33()&&cache36())return showContainer(cache36());if((air34||landing34)&&player.y>floor33(player.x,player.z)+4.8)return toast('Descend to interact');if(!ride&&!sleeping&&near33())return collect33(near33());if(!ride&&!sleeping&&corpse15())return showContainer(corpse15());if(sleeping){player.x=sleeping.x;player.z=sleeping.z;player.y=sleeping.y+1.8;player.pitch=0;sleeping=null;equip(equipped);toast('Ready to travel');return}if(ride)return leaveRide();if(underground){if(player.z-underground.z<4)changeMine(null);else toast('Go back to the cave mouth');return}if(portal())return changeMine(portal());if((!builds.includes(local())||producer29(local())&&gap29(player,closest31(player))<3.5)&&actionRig29())return;if(signalAction())return;if(useLocal())return;let door=local()?.type==='door'?local():builds.find(b=>b.type==='door'&&Math.hypot(b.x-player.x,b.z-player.z)<3);if(door){if(door.locked&&door.owner!==exp.owner)return toast('Locked');fx12("door");door.obj.userData.open=!door.obj.userData.open;door.obj.userData.door.rotation.y=door.obj.userData.open?Math.PI*.52:0;broadcast({t:'door',id:door.id,open:door.obj.userData.open});toast(door.obj.userData.open?'Door opened':'Door closed');return;}let f=fires.find(f=>f.g.position.distanceTo(new T.Vector3(player.x,height(player.x,player.z),player.z))<4);if(f){openShop(builds.find(b=>b.obj===f.g))}else if(target?.type==='berry'){let got=gain14('berries',4,target);if(got)autoPin('berries');remove(target.id);broadcast({t:'remove',id:target.id});updateUI();if(got)toast('+4 berries')}else if(shoreDist(player.x,player.z)<39){player.hp=god29?100:Math.max(0,player.hp-8);player.thirst=Math.max(0,player.thirst-12);toast('Unsafe water · −8 health · −12 hydration');updateUI()} }
 function eat(){if(!started||paused||!hungry16())return;if(['berries','meat','ration','pan30','pie30','soup30'].includes(equipped)&&inv[equipped])return feed(equipped);if(inv.meat>0){inv.meat--;player.hunger=clamp(player.hunger+40,0,100);player.hp=clamp(player.hp+15,0,100);toast('Steak · +40 food')}else if(inv.berries>0){inv.berries--;player.hunger=clamp(player.hunger+12,0,100);toast('Berries · +12 food')}else toast('No food. Gather berries or hunt deer.');updateUI()}
@@ -4015,8 +4050,8 @@ const particles=[];const chipGeo=new T.BoxGeometry(.074,.042,.032);
 function hitParticles(r){for(let i=0;i<19;i++){let o=mesh(chipGeo,r.type==='tree'?wood:stone);o.scale.setScalar(1+rand()*2);o.rotation.set(rand()*6,rand()*6,rand()*6);o.position.set(r.x+(rand()-.5)*.8,hereY(r.x,r.z)+1+rand(),r.z+(rand()-.5)*.8);particles.push({o,v:new T.Vector3((rand()-.5)*3,rand()*3,(rand()-.5)*3),life:.7})}}
 function updateParticles(dt){for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.v.y-=9*dt;p.o.position.addScaledVector(p.v,dt);p.o.rotation.x+=dt*4;if(p.life<=0){scene.remove(p.o);particles.splice(i,1)}}}
 
-function snapshot(){return {piles33:[...piles33.values()].map(v=>v.p),supply29:saveAir29(),rig29:rigState31(rig29),west31:rigState31(west31),fallen:[...bodies15.values()].map(o=>o.body),renew:resources.filter(r=>r.reopen).map(r=>[r.id,r.reopen]),containers,builds:builds.map(({obj,...b})=>({...b,open:!!obj.userData.open})),hits:resources.filter(r=>r.hit&&!removed.has(r.id)).map(r=>[r.id,r.hp]),removed:[...removed],animals:animals.map(a=>({id:a.id,x:a.x,z:a.z,hp:a.hp,dead:a.dead,angle:a.angle}))}}
-function applyWorld(s){for(let id of piles33.keys())clear33(id);for(let p of s.piles33||[])place33(p,true);containers=s.containers||{};restoreRig31(rig29,s.rig29);restoreRig31(west31,s.west31);restoreAir29(s.supply29);for(let o of s.fallen||[])install15(o,containers[o.id]||{},true);for(const b of builds)scene.remove(b.obj);builds.length=0;fires.length=0;for(const r of resources)if(removed.has(r.id))r.mineral?r.obj.visible=true:showResource(r,true);removed.clear();for(let r of resources)if(r.clear36)removed.add(r.id);for(const id of s.removed||[])remove(id);for(let [id,t] of s.renew||[]){let r=resources.find(v=>v.mineral&&v.id===id);if(r)r.reopen=t}for(let [id,hp] of s.hits||[]){const r=resources.find(o=>o.id===id);if(r&&hp>0){r.hp=hp;r.hit=true}}for(const b of s.builds||[])addBuild(b);for(const a of s.animals||[]){const local=animals.find(x=>x.id===a.id);if(local){Object.assign(local,a);if(local.dead)scene.remove(local.obj)}}}
+function snapshot(){return {regrow41:restock41,piles33:[...piles33.values()].map(v=>v.p),supply29:saveAir29(),rig29:rigState31(rig29),west31:rigState31(west31),fallen:[...bodies15.values()].map(o=>o.body),renew:resources.filter(r=>r.reopen).map(r=>[r.id,r.reopen]),containers,builds:builds.map(({obj,...b})=>({...b,open:!!obj.userData.open})),hits:resources.filter(r=>r.hit&&!removed.has(r.id)).map(r=>[r.id,r.hp]),removed:[...removed],animals:animals.map(a=>({id:a.id,x:a.x,z:a.z,hp:a.hp,dead:a.dead,angle:a.angle}))}}
+function applyWorld(s){Object.assign(restock41,s.regrow41||{});for(let id of piles33.keys())clear33(id);for(let p of s.piles33||[])place33(p,true);containers=s.containers||{};restoreRig31(rig29,s.rig29);restoreRig31(west31,s.west31);restoreAir29(s.supply29);for(let o of s.fallen||[])install15(o,containers[o.id]||{},true);for(const b of builds)scene.remove(b.obj);builds.length=0;fires.length=0;for(const r of resources)if(removed.has(r.id))r.mineral?r.obj.visible=true:showResource(r,true);removed.clear();for(let r of resources)if(r.clear36)removed.add(r.id);for(const id of s.removed||[])remove(id);for(let [id,t] of s.renew||[]){let r=resources.find(v=>v.mineral&&v.id===id);if(r)r.reopen=t}for(let [id,hp] of s.hits||[]){const r=resources.find(o=>o.id===id);if(r&&hp>0){r.hp=hp;r.hit=true}}for(const b of s.builds||[])addBuild(b);for(const a of s.animals||[]){const local=animals.find(x=>x.id===a.id);if(local){Object.assign(local,a);if(local.dead)scene.remove(local.obj)}}}
 let active=null,sessionId='',joining=false;
 player.thirst=100;
 const readSave=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
@@ -4026,17 +4061,17 @@ function newWorld(name){return {name,island,seed:mapSeed,creative:$('creative').
 if(!localStorage.getItem('nb4-index')&&readSave('northbound-wild3',null)){
  try{const old=newWorld('Pine valley • Classic');old.seed=0;old.creative=false;localStorage.setItem('nb4-own-'+old.uid,localStorage.getItem('northbound-wild3'));worlds.push(old);localStorage.setItem('nb4-index',JSON.stringify(worlds))}catch{}
 }
-const sk=()=> 'nb4-'+(role==='guest'?'visit-':'own-')+active.uid;
+const sk=()=>open41?'nb41-'+active.uid:'nb4-'+(role==='guest'?'visit-':'own-')+active.uid;
 function saveGame(notify=true){
- if(!active||!started||roomClosed)return;
+ if(!active||!started||roomClosed||rush41)return;
  try{
- localStorage.setItem(sk(),JSON.stringify({season:12,lampOn,exp,pistolType,xp,playSeconds,hunts,shaft:underground?.idx,world:role==='guest'?undefined:snapshot(),inv,player:{gallery36:high36(),x:player.x,z:player.z,hp:player.hp,hunger:player.hunger,warm:player.warm,thirst:player.thirst,yaw:player.yaw},coat}));
+ localStorage.setItem(sk(),JSON.stringify({season:12,lampOn,exp,pistolType,xp,playSeconds,hunts,shaft:underground?.idx,world:role==='guest'&& !open41?undefined:snapshot(),inv,player:{gallery36:high36(),x:player.x,z:player.z,hp:player.hp,hunger:player.hunger,warm:player.warm,thirst:player.thirst,yaw:player.yaw},coat}));
  if(notify){toast('Saved • '+active.name);note('Saved on this device.')}
  }catch{toast('Save failed. Check free space.');$('netmsg').textContent='Local save failed.'}
 }
 function loadSave(){
- const s=readSave(sk(),null);
- fresh37=!s;if(!s&&(!island||active.creative))spawn15(role==='guest'?anchor28:null);anchor28=null;if(s){lampOn=!!s.lampOn;Object.assign(exp,s.exp||{});pistolType=sidearms.includes(s.pistolType)?s.pistolType:'gun';xp=s.xp??(s.inv?.metal?40:s.inv?.pick?25:0);playSeconds=s.playSeconds||0;hunts=s.hunts||0;if(role!=='guest'&&s.world){
+ const s=rush41?null:readSave(sk(),null);
+ fresh37=!s&&!open41;if(!s&&(open41||!island||active.creative))spawn15(role==='guest'?anchor28:null);anchor28=null;if(s){lampOn=!!s.lampOn;Object.assign(exp,s.exp||{});pistolType=sidearms.includes(s.pistolType)?s.pistolType:'gun';xp=s.xp??(s.inv?.metal?40:s.inv?.pick?25:0);playSeconds=s.playSeconds||0;hunts=s.hunts||0;if(role!=='guest'&&s.world&&!(open41&&pending?.recover)){
  if(!s.season){
  const base=s.world.builds,prior=base.map(b=>({...b}));
  for(let [i,b] of base.entries())if(!isRide(b)&&b.type!=='pier'){
@@ -4057,7 +4092,7 @@ function enter(w){stop34();document.activeElement?.blur();
  active=w;creative=!!w.creative&&role!=='guest';sessionId=w.code;prefs28();loadSave();if(tag28)exp.joined29=true;if(role==='guest'&&exp.normal29){for(let k in inv)if(!['oil29','can34','fuel29'].includes(k))inv[k]=exp.normal29[k]||0;delete exp.normal29}if(!exp.tanks31){if(w.creative&&inv.fuel29>=999)inv.fuel29=0;exp.tanks31=true;delete exp.fuelTime29}if(inv.magnum)inv.gun+=inv.magnum;if(inv.heavyRound)inv.ammo+=inv.heavyRound;for(let k of retired29)inv[k]=0;if(!fresh37&&!underground&&height(player.x,player.z)<-3.8)spawn15();if(creative){for(let k of ['wood','stone','ore','stick','metal','parts','copper','alloy','berries','raw','hide','cobalt','wire','pike','ammo'])inv[k]=Math.max(999,inv[k]);inv.axe=inv.pick=inv.hammer=1;for(let k of ['axe','pick','hammer','pike'])autoPin(k)}for(let k of ['mallet','chisel','rivet','engine','steelPick','alloy'])if(inv[k])exp.feats[k]=1;exp.step=0;if(creative){for(let k of Object.keys(inv))if(!retired29.includes(k)&&k!=='oil29'&&k!=='can34'&&k!=='fuel29'&&(k!=='compass29'||tag28))inv[k]=Math.max(inv[k]||0,crafts[k]&&!crafts[k].n||sidearms.includes(k)?1:999);for(let k of ['gun','launcher'])autoPin(k)}exp.worn??={};start(false);init37();replenish16();for(let p of exp.ground14||[])if(p.n&&Object.hasOwn(inv,p.k))dropStack14(p.k,p.n);delete exp.ground14;saveGame(false);if(!film37)teach21();
  $('room').textContent=w.name+'  /  '+(role==='guest'?'GUEST':'PRIVATE');$('share').hidden=role==='guest';$('worldtitle').textContent=w.name;
  $('newgame').hidden=true;$('playmenu').hidden=false;$('intro').hidden=true;$('netmsg').textContent='';
-if(!film37)titleCard(creative?(touch?'CREATIVE · TAP FLY':'CREATIVE · Z TO FLY'):'THE LAST SIGNAL');}
+if(open41)ready41();if(!film37)titleCard(creative?(touch?'CREATIVE · TAP FLY':'CREATIVE · Z TO FLY'):'THE LAST SIGNAL');}
 function pauseWorld(){if(film37)return;releaseControls();
  if(crafting||flyTime||!$('ending').hidden||!started||player.hp<=0)return;if(motor)motor.frequency.value=0;paused=true;$('worldtitle').textContent=active.name+(role==='solo'?'  /  Paused':'  /  Live · World running');document.exitPointerLock?.();$('inventory').hidden=true;$('menu').hidden=false;saveGame(false);
 }
@@ -4128,13 +4163,13 @@ stop14();
  try{prev?.destroy()}catch{}
  lastRoster='';latestRoster=[];joining=false;$('liveCount').hidden=true
 }
-function failJoin(reason){
+function failJoin(reason){if(open41&&!started){if(rush41)for(let [r,c] of costs41)r.cost=c;open41=rush41=peace41=false;$('ports41').inert=false;}
  if(started&&role==='guest'){leftWorld();return}
  shutdownRoom();role='solo';$('solo').disabled=$('connect').disabled=$('saved').inert=$('share').disabled=false;
  $('share').textContent='Invite friends  ↗';$('netmsg').textContent=reason;
  if(active){$('room').textContent=active.name+'  /  PRIVATE';toast(reason)}
 }
-function leftWorld(){
+function leftWorld(){if(open41&&!ended41&&!roomClosed&&!leavingRoom)return migrate41();
  if(roomClosed||leavingRoom||!started)return;
  saveGame(false);roomClosed=true;$('log37').close();$('receiver37').close();shutdownRoom();releaseControls();
  crafting=null;openContainer=null;if($('journal').open)$('journal').close();
@@ -4152,7 +4187,7 @@ function loadHostMap(seed,islandFlag){
 $('rejoin').onclick=()=>switchMap({seed:mapSeed,island,guest:sessionId});
 $('leave').onclick=()=>{saveGame(false);broadcast({t:'bye'});shutdownRoom();leaving19=true;location.reload()};
 window.addEventListener('pagehide',e=>{saveGame(false);if(!e.persisted){broadcast({t:'bye'});shutdownRoom()}});
-function online(host){
+function online(host){if(open41)$('ports41').inert=true;
  if(peer||joining||roomClosed)return;
  if(!window.Peer)return $('netmsg').textContent='Could not load online play. Reload the page.';
  leavingRoom=false;joining=true;$('connect').disabled=$('solo').disabled=$('saved').inert=true;
@@ -4165,7 +4200,7 @@ link.on("call",receive14);
  link.on('open',()=>{
   if(peer!==link||!joining)return;
   if(host){
-   clearTimeout(joinTimer);joining=false;tellRoom();$('share').textContent='CODE   '+sessionId;$('share').disabled=true;
+   clearTimeout(joinTimer);joining=false;claim41();tellRoom();$('share').textContent='CODE   '+sessionId;$('share').disabled=true;
    $('netmsg').textContent='Friends can join with this code while you play.';saveGame(false)
   }else{
    try{wire(link.connect(code,{reliable:true,metadata:{seed:mapSeed,island}}))}
@@ -4175,7 +4210,8 @@ link.on("call",receive14);
  link.on('connection',c=>{if(peer===link&&host&&joiningPeers.size<12)wire(c);else c.close()});
  link.on('error',e=>{
   if(peer!==link)return;
-  if(joining||link.destroyed)failJoin(e.type==='unavailable-id'?'Room code busy. Try again shortly.':'Check the code and make sure the host is playing.')
+  if(open41&&joining&&host&&e.type==='unavailable-id')return join41();
+ if(joining||link.destroyed)failJoin(e.type==='unavailable-id'?'Room code busy. Try again shortly.':'Check the code and make sure the host is playing.')
  });
  link.on('close',()=>{if(peer===link)failJoin('Room closed. Invite your friends again.')});
  link.on('disconnected',()=>{if(peer===link&&!link.destroyed&&!joining)setTimeout(()=>{if(peer===link&&link.disconnected&&!link.destroyed)try{link.reconnect()}catch{}},1600)})
@@ -4183,7 +4219,7 @@ link.on("call",receive14);
 function sendWorld(c){
  const m=c.metadata;
  if(m&&(m.seed!==mapSeed||m.island!==island)){sendPacket(c,{t:'map',seed:mapSeed,island});return}
- if(conns.length>=7&&!conns.some(x=>x.peer===c.peer)){sendPacket(c,{t:'full'});return}
+ if(rush41&&round41&&Date.now()>round41+60000){sendPacket(c,{t:'late41'});return}if(conns.length>=7&&!conns.some(x=>x.peer===c.peer)){sendPacket(c,{t:'full'});return}
  sendPacket(c,{t:'world',landing28:!underground&&!ride&&player.hp>0?{x:player.x,z:player.z}:null,s:snapshot(),island,seed:mapSeed,creative,name:active.name,uid:active.uid});
  c.offered=true
 }
@@ -4216,7 +4252,7 @@ function handlePacket(d,c){
  const server=role==='host';
  if(d.t==='bye')return dropPeer(c);
  if(d.t==='pulse')return;
- if(!server&&d.t==='full')return failJoin('This room is full.');
+ if(!server&&d.t==='late41')return failJoin('Match in progress. Try again after this round.');if(!server&&d.t==='full')return failJoin('This room is full.');
  if(!c.ready){
   if(server){if(d.t==='ready')admit(c,d.owner);return}
   if(!Number.isInteger(d.seed)||d.seed<0||d.seed>4294967295)return;
@@ -4224,10 +4260,10 @@ function handlePacket(d,c){
   if(d.t==='world')return receiveWorld(d,c);
   return
  }
-if(d.t==='slide35')return caveEvent35(d,c,server);if(typeof d.t==='string'&&d.t.endsWith('33'))return packet33(d,c,server);if(typeof d.t==='string'&&d.t.endsWith('29'))return packets29(d,c,server);if(['hit15','combat15','fall15','body15'].includes(d.t))return packet15(d,c,server);
+if(['feed41','round41','say41'].includes(d.t))return packets41(d,c,server);if(d.t==='slide35')return caveEvent35(d,c,server);if(typeof d.t==='string'&&d.t.endsWith('33'))return packet33(d,c,server);if(typeof d.t==='string'&&d.t.endsWith('29'))return packets29(d,c,server);if(['hit15','combat15','fall15','body15'].includes(d.t))return packet15(d,c,server);
  if(['seat12','chair12'].includes(d.t))return packet12(d,c,server);
  if(d.t==='boom12'&&Array.isArray(d.p)&&d.p.length===3&&d.p.every(Number.isFinite)){blast12(new T.Vector3(...d.p),false);if(server)broadcast(d,c);return}
- if(d.t==='shot12'&&sidearms.includes(d.k)){let id=server?c.peer:d.sender,r=remotePlayers.get(id);if(r&&r.goal.distanceTo(camera.position)<145)fx12(d.k,Math.min(.7,12/(1+r.goal.distanceTo(camera.position))));if(server)broadcast({...d,sender:id},c);return}
+ if(d.t==='shot12'&&sidearms.includes(d.k)){let id=server?c.peer:d.sender,r=remotePlayers.get(id);if(r)shot41(r,d.k);if(server)broadcast({...d,sender:id},c);return}
  if(d.t==='roster'){
   if(!server&&Array.isArray(d.ids)&&d.ids.length<=8&&d.ids.every(cleanId)&&d.ids.includes(peer.id))roomCount([...new Set(d.ids)]);
   return
@@ -4267,7 +4303,7 @@ function pollPeers(now){
 }
 setInterval(()=>pollPeers(performance.now()),2000);
 
-function respawn(){stop34();exp.step=0;pistolType="gun";if(ride)leaveRide(true);if(underground)changeMine(null);Object.assign(player,{x:0,z:0,y:height(0,0)+1.8,thirst:100,hp:100,hunger:85,warm:100,vy:0});Object.assign(inv,blank());coat=false;spawn15();homeSpawn();replenish16();equip("");for(let i=0;i<6;i++)twig(player.x+i-3,player.z+2,'return'+Date.now()+i);$('death').hidden=true;paused=false;lock();updateUI()}
+function respawn(){if(rush41)return;down41=false;prev41=100;stop34();exp.step=0;pistolType="gun";if(ride)leaveRide(true);if(underground)changeMine(null);Object.assign(player,{x:0,z:0,y:height(0,0)+1.8,thirst:100,hp:100,hunger:85,warm:100,vy:0});Object.assign(inv,blank());coat=false;spawn15();homeSpawn();replenish16();equip("");for(let i=0;i<6;i++)twig(player.x+i-3,player.z+2,'return'+Date.now()+i);$('death').hidden=true;paused=false;lock();updateUI()}
 // Online co-op: host relays state and changes over WebRTC data channels.
 let peer=null,role='solo',conns=[],remotePlayers=new Map(),networkClock=0,lastWorld=0;
 
@@ -4415,15 +4451,15 @@ function guardFX(b,p){
  let u=b.obj.userData;u.mount.lookAt(new T.Vector3(...p));u.mount.rotateY(Math.PI);u.flare.visible=true;u.end=tick+.09;
  if(dist(b)<32)burst(290,.19,.37)
 }
-function takeHit(){
+function takeHit(){if(peace41)return;
  if(god29||player.hp<=0)return;
  player.hp=Math.max(0,player.hp-34*(1-defense(1)));$('film').animate([{backgroundColor:'#db593483'},{backgroundColor:'transparent'}],{duration:380});toast('Sentry fire  •  Take cover');
- if(player.hp<=0&&peer){climb36=null;$('log37').close();$('receiver37').close();return fall15(player.yaw)}if(player.hp<=0){climb36=null;if(ride)leaveRide(true);sleeping=null;crafting=null;$('assembly').hidden=true;$('inventory').hidden=$('menu').hidden=true;if($('journal').open)$('journal').close();openContainer=null;shop='';$('death').hidden=false;exp.step=0;document.exitPointerLock?.();saveGame(false)}
+ if(player.hp<=0){climb36=null;$('log37').close();$('receiver37').close();return fall15(player.yaw)}if(player.hp<=0){climb36=null;if(ride)leaveRide(true);sleeping=null;crafting=null;$('assembly').hidden=true;$('inventory').hidden=$('menu').hidden=true;if($('journal').open)$('journal').close();openContainer=null;shop='';$('death').hidden=false;exp.step=0;document.exitPointerLock?.();saveGame(false)}
 }
 function guardFrame(dt){
  for(let b of builds)if(b.type==='sentry'){
  let u=b.obj.userData;if(tick>u.end)u.flare.visible=false;
- if(b.off||role==='guest'||u.ready>tick)continue;
+ if(peace41||b.off||role==='guest'||u.ready>tick)continue;
  u.ready=tick+.22;
  let targets=[{owner:exp.owner,id:peer?.id,p:new T.Vector3(player.x,player.y-.65,player.z),alive:player.hp>0}];
  for(let [id,r] of remotePlayers)targets.push({owner:r.owner,id,p:r.goal.clone().add(new T.Vector3(0,1.16,0)),alive:r.alive});
@@ -4830,9 +4866,9 @@ ellipsoid(g,0,.62,1.21,.13,.145,.263,silver11).rotation.x=.74;
 function stalk(a,dt,t){
  let d=dist(a);a.obj.visible=!underground&&d<138;let prey=!ride&&!underground&&player.hp>0&&Math.abs(player.y-height(player.x,player.z))<9?player:null,range=prey?d:1000;
  for(let r of remotePlayers.values()){let n=distWolf(r.goal,a);if(r.alive&&n<range&&Math.abs(r.goal.y-height(a.x,a.z))<9){prey=r.goal;range=n}}
- const chase=range<(a.pack>=10?58:32)&&prey&&(a.pack>=10||height(prey.x,prey.z)>19),pack=animals.filter(b=>b.wolf&&!b.dead&&b.pack===a.pack);
+ const chase=range<(a.bear?33:a.pack>=10?58:32)&&prey&&(a.pack>=10||height(prey.x,prey.z)>19),pack=animals.filter(b=>b.wolf&&!b.dead&&b.pack===a.pack);
  const phase=(t+2*a.pack)%(pack.length*3.6),lead=pack[Math.floor(phase/3.6)]===a,beat=phase%3.6;
- if(!underground&&d<32&&t-lastCall13>18){lastCall13=t;fx12('wolf',.74);toast('Wolves nearby')}
+ if(!underground&&d<32&&t-lastCall13>18){lastCall13=t;if(!a.bear)fx12('wolf',.74);toast(a.bear?'Bear nearby':'Wolves nearby')}
  if(role!=='guest'){
  let tx=a.home.x+5*Math.sin(t*.19+a.order),tz=a.home.z+5*Math.cos(t*.17+a.order),speed=1.14;
  a.rush=false;
@@ -4854,7 +4890,7 @@ function stalk(a,dt,t){
  if(chase){let n=Math.hypot(nx-prey.x,nz-prey.z);if(n<1.39){nx=prey.x+1.39*(nx-prey.x)/(n||1);nz=prey.z+1.39*(nz-prey.z)/(n||1);a.retreat=t+1.4}}
  if(!tower36(nx,nz,height(nx,nz)+.7)&&!wallAt(nx,nz)&&!builds.some(b=>['wall','door'].includes(b.type)&&Math.hypot(nx-b.x,nz-b.z)<1.9)){a.x=nx;a.z=nz}else a.angle+=.48
  }else a.rush=!!a.goal?.rush;
- if(!god29&&!ride&&!underground&&a.rush&&d<2&&Math.abs(player.y-height(a.x,a.z))<3.4&&t>(a.bite||0)){a.bite=t+2.7;a.retreat=t+1.65;player.hp=Math.max(0,player.hp-17*(1-defense(1)));toast('Wolf bite');burst(180,.61,.52)}
+ if(!god29&&!ride&&!underground&&a.rush&&d<2&&Math.abs(player.y-height(a.x,a.z))<3.4&&t>(a.bite||0)){a.bite=t+2.7;a.retreat=t+1.65;player.hp=Math.max(0,player.hp-(a.bear?34:17)*(1-defense(1)));toast(a.bear?'Bear strike':'Wolf bite');burst(180,.61,.52)}
  let gait=Math.min(1,(a.speed||0)*.32);
  a.obj.position.set(a.x,height(a.x,a.z)+gait*.068*Math.abs(Math.sin(t*9)),a.z);a.obj.rotation.y=a.angle+Math.PI;a.head.rotation.x=.066*Math.sin(t*5)+(a.alert&&t-a.alert<1.4?.46:0);
  a.legs.forEach((l,i)=>l.rotation.x=gait*Math.sin(t*9+(i===0||i===3?0:3.14))*.52)
@@ -5025,16 +5061,16 @@ if(spin)g.rotation.x+=clamp((velocity-(u.prev29??velocity))/Math.max(dt,.001),-1
  }else if(spin){u.rotor.rotation.y+=dt*31;u.tail.rotation.x+=dt*39;g.rotation.x=-speed*.008;g.rotation.z=(u.steer||0)*.26}
 }
 function fuel31(b){return Number.isFinite(b.tank31)?clamp(b.tank31,0,1):0}
-function fill31(b){
+function fill31(b){if(creative)return true;
  if(fuel31(b)>0)return true;
  if(!(inv.fuel29>=1))return false;
  inv.fuel29--;b.tank31=1;let packed=gain14('can34',1);syncInventory();if(packed)toast('Tank full · Empty can returned');return true
 }
-function burn31(b,dt){
+function burn31(b,dt){if(creative)return false;
  b.tank31=Math.max(0,fuel31(b)-dt/(b.type==='heli'?40:60));
  return !b.tank31&&!fill31(b)
 }
-function gauge31(b){return 'Tank '+Math.ceil(fuel31(b)*100)+'% · '+(inv.fuel29||0)+' full cans'}
+function gauge31(b){if(creative)return 'Unlimited fuel';return 'Tank '+Math.ceil(fuel31(b)*100)+'% · '+(inv.fuel29||0)+' full cans'}
 
 function sendRide(end=false){if(ride&&peer){let {id,x,y,z,rot}=ride;broadcast({t:'drive',id,x,y,z,rot,tank31:fuel31(ride),v:velocity,end})}}
 function receiveRide(d,c){
@@ -5163,8 +5199,8 @@ if(selected===-1&&!inv[equipped])hand.visible=false;
 
 
 
-rockfall35(dt);if(!god29&&!underground&&!ride&&fires.some(f=>f.b?.type==='fire'&&lit33(f.b)&&dist(f.b)<.79&&Math.abs(player.y-1.8-f.b.y)<.78)){player.hp=Math.max(0,player.hp-18*dt);if(Math.floor(elapsed)!==Math.floor(elapsed-dt))toast('Burning · Step away!')}const alt=underground?30:height(player.x,player.z),nearFire=!underground&&fires.some(f=>lit33(f.b)&&Math.hypot(f.g.position.x-player.x,f.g.position.z-player.z)<7);player.hunger=clamp(player.hunger-dt*(keys.ShiftLeft?.119:.078),0,100);winter(dt,elapsed,alt,nearFire||!!sleeping||!underground&&builds.some(b=>(b.type==='hearth18'?dist(b)<5:['tent','awning','bed'].includes(b.type)&&dist(b)<1.85)));if(player.thirst<=0||player.hunger<=0||player.warm<=0)player.hp=god29?100:Math.max(0,player.hp-dt*(player.warm<=0?2.45:1.3));else if(player.hunger>65&&nearFire)player.hp=clamp(player.hp+dt*.5,0,100);if(player.hp<=0){climb36=null;$('log37').close();$('receiver37').close();if(ride)leaveRide(true);for(let id of ['meal','forgePlan','journal'])if($(id).open)$(id).close();crafting=null;$('inventory').hidden=$('menu').hidden=true;$('death').hidden=false;exp.step=0;document.exitPointerLock?.();saveGame(false)}
-if(!ride){target=nearest();let hint=target?{tree:(labels[target.wood17]||'Tree')+' · Click to chop',rock:target.summit?labels[target.summit]+' · Pickaxe':target.mineral?labels[target.mineral]+' • Pickaxe':target.vein?'Copper vein • Pickaxe':'Rock • Pickaxe',berry:'Berries · F gather',deer:target.wolf?'Wolf • Throw or shoot':'Deer • Throw or shoot'}[target.type]:nearFire?'F cook · G eat':'';let ground33=near33();hint=ground33?'F • Take '+labels[ground33.k]+' ×'+ground33.n:corpse15()?"F • Loot fallen pack":discover()||hint||(shoreDist(player.x,player.z)<39?'F • Unsafe water · drinking hurts':'');ghost.visible=!!mode&&!paused;if(mode&&!paused){const d=new T.Vector3();camera.getWorldDirection(d);let distance=4;let x=Math.round((player.x+d.x*distance)/4)*4,z=Math.round((player.z+d.z*distance)/4)*4,y=height(x,z);if(['door','wall','roof'].includes(baseType(mode))){const f=builds.filter(b=>b.type==='foundation').sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(f&&Math.hypot(f.x-x,f.z-z)<6){if(baseType(mode)==='roof'){x=f.x;z=f.z}else if(Math.abs(Math.cos(rotation))>.5){x=f.x;z=f.z+(player.z<f.z?-2:2)}else{x=f.x+(player.x<f.x?-2:2);z=f.z}y=f.y+.3}}if(['door','wall','roof'].includes(baseType(mode))){const f=builds.find(b=>b.type==='foundation'&&Math.abs(b.x-x)<=2.2&&Math.abs(b.z-z)<=2.2);if(f){y=f.y+.3;if(baseType(mode)==='roof'){x=f.x;z=f.z}}}let free=!['foundation','wall','door','roof'].includes(baseType(mode))&&mode!=='lockDoor';
+rockfall35(dt);if(!god29&&!underground&&!ride&&fires.some(f=>f.b?.type==='fire'&&lit33(f.b)&&dist(f.b)<.79&&Math.abs(player.y-1.8-f.b.y)<.78)){player.hp=Math.max(0,player.hp-18*dt);if(Math.floor(elapsed)!==Math.floor(elapsed-dt))toast('Burning · Step away!')}const alt=underground?30:height(player.x,player.z),nearFire=!underground&&fires.some(f=>lit33(f.b)&&Math.hypot(f.g.position.x-player.x,f.g.position.z-player.z)<7);player.hunger=clamp(player.hunger-dt*(keys.ShiftLeft?.119:.078),0,100);winter(dt,elapsed,alt,nearFire||!!sleeping||!underground&&builds.some(b=>(b.type==='hearth18'?dist(b)<5:['tent','awning','bed'].includes(b.type)&&dist(b)<1.85)));if(player.thirst<=0||player.hunger<=0||player.warm<=0)player.hp=god29?100:Math.max(0,player.hp-dt*(player.warm<=0?2.45:1.3));else if(player.hunger>65&&nearFire)player.hp=clamp(player.hp+dt*.5,0,100);if(player.hp<=0)return fall15(player.yaw);
+if(!ride){target=nearest();let hint=target?{tree:(labels[target.wood17]||'Tree')+' · Click to chop',rock:target.summit?labels[target.summit]+' · Pickaxe':target.mineral?labels[target.mineral]+' • Pickaxe':target.vein?'Copper vein • Pickaxe':'Rock • Pickaxe',berry:'Berries · F gather',deer:target.source?.bear?'Bear • Keep distance':target.wolf?'Wolf • Throw or shoot':'Deer • Throw or shoot'}[target.type]:nearFire?'F cook · G eat':'';let ground33=near33();hint=ground33?'F • Take '+labels[ground33.k]+' ×'+ground33.n:corpse15()?"F • Loot fallen pack":discover()||hint||(shoreDist(player.x,player.z)<39?'F • Unsafe water · drinking hurts':'');ghost.visible=!!mode&&!paused;if(mode&&!paused){const d=new T.Vector3();camera.getWorldDirection(d);let distance=4;let x=Math.round((player.x+d.x*distance)/4)*4,z=Math.round((player.z+d.z*distance)/4)*4,y=height(x,z);if(['door','wall','roof'].includes(baseType(mode))){const f=builds.filter(b=>b.type==='foundation').sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(f&&Math.hypot(f.x-x,f.z-z)<6){if(baseType(mode)==='roof'){x=f.x;z=f.z}else if(Math.abs(Math.cos(rotation))>.5){x=f.x;z=f.z+(player.z<f.z?-2:2)}else{x=f.x+(player.x<f.x?-2:2);z=f.z}y=f.y+.3}}if(['door','wall','roof'].includes(baseType(mode))){const f=builds.find(b=>b.type==='foundation'&&Math.abs(b.x-x)<=2.2&&Math.abs(b.z-z)<=2.2);if(f){y=f.y+.3;if(baseType(mode)==='roof'){x=f.x;z=f.z}}}let free=!['foundation','wall','door','roof'].includes(baseType(mode))&&mode!=='lockDoor';
 if(free){x=player.x+d.x*3.1;z=player.z+d.z*3.1;y=height(x,z);for(const b of builds)if(b.type==='foundation'&&Math.abs(x-b.x)<2&&Math.abs(z-b.z)<2)y=Math.max(y,b.y+.27)}
 let valid=(!free||Math.hypot(x-player.x,z-player.z)>1.3&&!builds.some(b=>b.type!=='foundation'&&Math.hypot(b.x-x,b.z-z)<1.5))&&!builds.some(b=>b.type===mode&&Math.hypot(b.x-x,b.z-z)<.7&&Math.abs(b.rot-rotation)<.1);if(['door','wall','roof'].includes(mode)&&!builds.some(b=>b.type==='foundation'&&Math.hypot(b.x-x,b.z-z)<3))valid=false;if(mode==='foundation'&&Math.abs(height(x+2,z+2)-height(x-2,z-2))>2)valid=false;const shore=shoreDist(x,z);if(shore<34||['pump','dryer'].includes(mode)&&shore>42||nearby(x,z).some(r=>!removed.has(r.id)&&r.type!=='berry'&&Math.hypot(x-r.x,z-r.z)<r.rad+(free?.8:mode==='foundation'?2:.22)))valid=false;if(vehicleKinds.includes(mode)&&(wallAt(x,z)||!at(recipes[mode].at)||Math.abs(height(x-1,z)-height(x+1,z))>1.3))valid=false;
 placement=snap11(placeSpecial({x,y,z,valid,type:mode}),d);if(pad31(placement)){placement.valid=false;placement.reason='Keep the pumpjack clear'}({x,y,z,valid}=placement);outline12(mode,x,y,z,valid&&canPay(recipes[mode]));hint=placement.reason|| (boat({type:mode})&&!valid?'Launch in deeper water':mode==='sentry'&&!valid?'Aim at a free wall':mode==='pier'&&!valid?'Build on the shore':['pump','dryer'].includes(mode)&&!valid?'Move to the shore':baseType(mode)==='foundation'?'Snap to edge · Q cancel':recipes[mode].name+' · '+Math.round(rotation*180/Math.PI)%360+'° · R rotate · Q cancel')}if(!mode&&hand.visible&&equipped==='wire'&&!underground)hint=guide29()||hint;if(!mode&&hand.visible&&bows29.includes(equipped)&&!hint)hint=(tick<release29?'Drawing…':(equipped==='bow29'?'Arrows · ':'Bolts · ')+(creative?'∞':inv[equipped==='bow29'?'arrow29':'bolt29']));if(!mode&&hand.visible&&equipped==='bow29')hint=draw30===null?'Hold to draw · '+inv.arrow29+' arrows':'Release · '+Math.round(sm30(tick-draw30,0,.68)*100)+'%';if(!mode&&equipped==='broken29')hint='Damaged pistol · repair at a workbench';if(!mode&&equipped==='map30')hint=open30?'Fold map':'Read map';if(!mode&&!ground33&&!corpse15()&&(underground||climb36||Math.abs(player.x-sites33[1].x)<18&&(high36()||ladder36()||!local())))hint=info36()||hint;if(!mode){
@@ -5223,8 +5259,8 @@ $('quality').onclick=()=>{quality11=(quality11+1)%3;graphics11()};
 const pad=$('touchpad'),stickNub=$('nub'),stickVec={x:0,z:0};
 let padPointer=null,lookPointer=null,lastTouch=null,heldAction=null,armedPin=null;
 function resetPad(){padPointer=null;stickVec.x=stickVec.z=0;stickNub.style.transform='translate(0,0)';pad.classList.remove('moving')}
-function releaseControls(){draw30=null;
-silence14();
+function releaseControls(){trigger41=false;draw30=null;
+if(tx14!=='near'||$('mode41').value!=='toggle')silence14();
  resetPad();heldAction=null;lookPointer=null;aim=false;
  for(const k in keys)keys[k]=false;
  if(drag){drag.g.remove();drag=null}
@@ -5614,7 +5650,7 @@ function extraGun(h,k,preview=false){
  }}
  if(inv.mag)part(d,dark,0,-.166,.021,.09,.078,.115);
 }
-function capacity(k){return k==="launcher"?1:(k==='rifle'?5:k==='magnum'?6:9)+(inv.mag?6:0)}
+function capacity(k){if(guns41[k])return guns41[k].mag+(inv.mag?4:0)+2*(exp.tune41?.[k]||0);return k==="launcher"?1:(k==='rifle'?5:k==='magnum'?6:9)+(inv.mag?6:0)}
 function magState(k){return exp.clips[k]??=capacity(k)}
 function reloadWeapon(){
  if(paused||!hand.visible||selected!==3||reloadTime)return;
@@ -5627,7 +5663,7 @@ function gunFrame(dt){
  muzzle.scale.setScalar(.32+flashTime*10);flare.intensity=flashTime*92;
  shotKick*=Math.exp(-dt*12);
  const ready=!mode&&selected===3&&hand.visible&&(!ride||seat12);
- const zoom=ready&&aim&&['rifle','launcher'].includes(pistolType)&&!reloadTime;
+ const zoom=ready&&aim&&(['rifle','launcher'].includes(pistolType)||guns41[pistolType]?.kind==='h')&&!reloadTime;
  rightArm.visible=!zoom;support.visible=!zoom&&[1,2,3].includes(selected);pistol.visible=!zoom&&selected===3;$('optic').hidden=!zoom;$('cross').hidden=!!zoom;$('ammoHud').hidden=!ready;
  if(ready){
  $('ammoHud').textContent=creative&&pistolType!=='launcher'?'∞':reloadTime?'RELOADING':Math.min(inv[ammo12(pistolType)],magState(pistolType))+'  /  '+inv[ammo12(pistolType)]+(touch?'':'   •   R');
@@ -5640,7 +5676,7 @@ function gunFrame(dt){
  
  reloadTime=Math.max(0,reloadTime-dt);if(!reloadTime){exp.clips[pistolType]=capacity(pistolType);burst(840,.11,.27);drawBelt()}
  }
- camera.rotation.x+=shotKick*.026;camera.rotation.z+=shotKick*.005
+ camera.rotation.x+=shotKick*.026*(1-.15*(exp.tune41?.[pistolType]||0));camera.rotation.z+=shotKick*.005
  }
 }
 function throwFrame(dt){
@@ -5696,13 +5732,13 @@ function stepBodies(dt){
  for(let {foot,l} of b.feet){let p=b.body.worldToLocal(foot.p.clone()).sub(l.position).normalize();l.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),p)}
  }
 }
-function huntCredit(a){hunts++;achieve('hunt');earn(28);let meat14=gain14('raw',3,a),hide14=gain14('hide',1,a);if(meat14&&hide14)toast('Hunt • 3 raw meat and 1 hide');updateUI();saveGame(false)}
+function huntCredit(a){if(a?.bear)gain14('fur41',2,a);hunts++;achieve('hunt');earn(28);let meat14=gain14('raw',3,a),hide14=gain14('hide',1,a);if(meat14&&hide14)toast('Hunt • 3 raw meat and 1 hide');updateUI();saveGame(false)}
 function resolveHit(a,p,v,heavy,sender){
  if(a.dead)return;
- if(!heavy&&a.hp>1){a.hp--;if(a.wolf)a.retreat=playSeconds+3.4;a.angle+=Math.PI;if(!sender)toast('Hit  •  Track the animal');broadcast({t:'wound',id:a.id});return}
+ if((!heavy||a.bear&&a.hp>2)&&a.hp>1){a.hp-=a.bear&&heavy?2:1;if(a.wolf)a.retreat=playSeconds+3.4;a.angle+=Math.PI;if(!sender)toast('Hit  •  Track the animal');broadcast({t:'wound',id:a.id});return}
  if(!fell(a,p,v))return;
  broadcast({t:'fall',id:a.id,p:p.toArray(),v:v.toArray()});
- if(sender)sendPacket(sender,{t:'venison',x:a.x,z:a.z});else huntCredit(a)
+ if(sender)sendPacket(sender,{t:'venison',x:a.x,z:a.z,bear:a.bear});else huntCredit(a)
 }
 function strikeDeer(a,p,s){
  success();const heavy=s.heavy||!s.gun||p.y-height(a.x,a.z)>1.65;
@@ -6015,13 +6051,13 @@ function winter(dt,t,h,warming){
  $('time').innerHTML=(creative?'CREATIVE':warming?'WARMING UP':Math.round(14-Math.max(0,(underground?.y??h)-32)*.24-scene.userData.night*20)+'°C  /  '+(player.warm<28?'FREEZING':lake?'SOAKED':'OUTSIDE'))+'<br><small>'+(scene.userData.night>.5?'NIGHT':'DAY')+'   /   '+Math.floor(playSeconds/60)+' MIN'+(h>48&&!underground?' · '+Math.round(h)+' M':'')+'</small>';
  $('biome').textContent=underground?'IRON HOLLOW':outside.toUpperCase()
 }
-function startPending(){
+function startPending(){if(open41)return begin41();
  if(pending?.uid){let w=worlds.find(x=>x.uid===pending.uid);if(w)startLocal(w)}
  else if(pending?.guest){sessionId=pending.guest;online(false)}
 }
 
 const clean14=s=>typeof s==='string'?s.replace(/[<>\u0000-\u001f\u202a-\u202e]/g,'').trim().slice(0,18):'';
-let playerName14=clean14(localStorage.getItem('nb-name14')),listening14=false,mic14=null,tx14='',channel14='fm1',group14='',epoch14=0;
+let playerName14=clean14(sessionStorage.getItem('guest41')||localStorage.getItem('nb-name14')),listening14=false,mic14=null,tx14='',channel14='fm1',group14='',epoch14=0;
 const invited14=new Set(),incoming14=new Map(),outgoing14=new Map();
 function profile14(){
  if(playerName14.length<2){$('name14').showModal();return}
@@ -6031,7 +6067,7 @@ $('player14').onclick=()=>{$('nick14').value=playerName14;$('name14').showModal(
 $('name14').oncancel=e=>{if(playerName14.length<2)e.preventDefault()};
 $('login14').onsubmit=e=>{
  e.preventDefault();let n=clean14($('nick14').value);if(n.length<2)return $('nick14').focus();
- let first=playerName14.length<2;playerName14=n;localStorage.setItem('nb-name14',n);$('name14').close();
+ let first=playerName14.length<2;playerName14=n;sessionStorage.removeItem('guest41');localStorage.setItem('nb-name14',n);$('name14').close();
  if(first)profile14();else $('player14').textContent='Call sign · '+n+'  ↗'
 };
 function voiceState14(){return {voice:{name:playerName14,tag28,mine28:!!underground,listen:listening14,ch:inv.radio?channel14:'',group:inv.radio?group14:'',members:[...invited14],talk:tx14}}}
@@ -6046,7 +6082,7 @@ function member14(ch,id){
 }
 function reach14(id,kind){
  let r=fresh14(id);if(!r?.alive||!r.voice.listen||!peer||player.hp<=0)return 0;
- if(kind==='near')return clamp((22-Math.hypot(player.x-r.goal.x,player.z-r.goal.z,player.y-r.goal.y-1.8))/15,0,1);
+ if(kind==='near')return clamp((100-Math.hypot(player.x-r.goal.x,player.z-r.goal.z,player.y-r.goal.y-1.8))/92,0,1);
  return kind==='radio'&&inv.radio&&channel14&&r.voice.ch===channel14&&member14(channel14,id)&&member14(channel14,peer.id)?.95:0
 }
 function cut14(map,id){
@@ -6085,7 +6121,7 @@ function stop14(){
 function pulse14(){
  $('openVoice14').hidden=!peer;
  if(!peer||!listening14)return;
- if(tx14==='radio'&&(!inv.radio||equipped!=='radio')||paused||document.hidden||player.hp<=0) silence14();
+ if(tx14==='radio'&&(!inv.radio||equipped!=='radio')||paused&&$('mode41').value!=='toggle'||document.hidden||player.hp<=0) silence14();
  if(channel14&&!member14(channel14,peer.id)){channel14='';silence14()}
  for(let [id,c] of outgoing14){
  if(!fresh14(id)?.voice.listen||performance.now()-c.since>11000&&["failed","closed","disconnected","new"].includes(c.call.peerConnection?.connectionState)){cut14(outgoing14,id);continue}
@@ -6163,11 +6199,11 @@ function talk14(kind){
  tx14=kind;pulse14();$('tx14').textContent=kind==='near'?'● Nearby':'● '+$('station14').selectedOptions[0]?.textContent;$('tx14').hidden=false
 }
 window.addEventListener('keydown',e=>{if(e.repeat||e.target.matches?.('input,select,textarea'))return;
- if(e.code==='KeyO')voiceMenu14();if(e.code==='KeyB'||e.code==='KeyV')talk14(e.code==='KeyB'?'radio':'near')});
-window.addEventListener('keyup',e=>{if(['KeyV','KeyB'].includes(e.code))silence14()});
+ if(e.code==='KeyO')voiceMenu14();if(e.code==='KeyV'&&$('mode41').value==='toggle'&&tx14==='near')return silence14();if(e.code==='KeyB'||e.code==='KeyV')talk14(e.code==='KeyB'?'radio':'near')});
+window.addEventListener('keyup',e=>{if(e.code==='KeyB'||e.code==='KeyV'&&$('mode41').value!=='toggle')silence14()});
 for(let k of ['near','radio']){
- let b=$(k+'14');b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);talk14(k)};
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=silence14
+ let b=$(k+'14');b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(k==='near'&&$('mode41').value==='toggle'&&tx14==='near')silence14();else talk14(k)};
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{if(k!=='near'||$('mode41').value!=='toggle')silence14()}
 }
 window.addEventListener('blur',silence14);window.addEventListener('pagehide',stop14);
 setInterval(pulse14,90);setInterval(panel14,750);
@@ -6188,39 +6224,49 @@ function melee15(){
  }
  if(!victim)return false;impact15(victim,k==='axe'&&inv.hatchet?'hatchet':k);swing=1;fx12('swing');return true
 }
-function combat15(d,c){
+function combat15(d,c){if(peace41||ended41||rush41&&(!round41||Date.now()<round41))return;
  if(!peer)return;
  if(role==='host'){
  let a=c?remotePlayers.get(c.peer):null,b=d.victim===peer.id?null:remotePlayers.get(d.victim);if(d.victim===peer.id?god29:conns.find(l=>l.peer===d.victim)?.god29)return;
  if(!Object.hasOwn(damage15,d.k)||c&&!a?.alive||d.victim!==peer.id&&!b?.alive||d.victim===(c?.peer||peer.id))return;
  let origin=new T.Vector3(player.x,player.y-1.8,player.z),u=(a?.goal||origin).clone(),v=(b?.goal||origin).clone();
- let dist=u.distanceTo(v),ranged=['bow29','cross29','gun','magnum','rifle','launcher','pike'].includes(d.k);
- if(dist>(ranged?260:3.5)||c&&performance.now()-c.attack15<(d.k==='cross29'?1050:d.k==='bow29'?620:ranged?155:385))return;
+ let dist=u.distanceTo(v),ranged=sidearms.includes(d.k)||['bow29','cross29','gun','magnum','rifle','launcher','pike'].includes(d.k);
+ if(dist>(ranged?260:3.5)||c&&performance.now()-c.attack15<(d.k==='cross29'?1050:d.k==='bow29'?620:ranged?Math.min(155,(guns41[d.k]?.rate||190)*.78):385))return;
  u.y+=1.2;v.y+=1.2;
  for(let i=0;i<dist;i+=.17){let p=u.clone().lerp(v,i/dist);if(stoppedByWall(p)||p.y<height(p.x,p.z)&&p.y>-65)return}
  if(c)c.attack15=performance.now();
- d={t:'hit15',victim:d.victim,k:d.k,angle:Math.atan2(v.x-u.x,v.z-u.z)};blood29(v);broadcast({t:'blood29',p:v.toArray()});
+ if(b){b.assail41=c?.peer||peer.id;b.when41=Date.now()}d={t:'hit15',killer:c?.peer||peer.id,victim:d.victim,k:d.k,angle:Math.atan2(v.x-u.x,v.z-u.z)};blood29(v);broadcast({t:'blood29',p:v.toArray()});
  if(b){let link=conns.find(l=>l.peer===d.victim);if(link)sendPacket(link,d);return}
  }
  if(god29||d.victim!==peer.id||player.hp<=0||!Object.hasOwn(damage15,d.k))return;
  player.hp=Math.max(0,player.hp-damage15[d.k]*(1-defense(1)));
  $('film').animate([{backgroundColor:'#ae302577'},{backgroundColor:'transparent'}],{duration:370});
- toast('Hit · '+labels[d.k]);if(!player.hp)fall15(d.angle)
+ toast('Hit · '+labels[d.k]);if(!player.hp)fall15(d.angle,'',d.killer)
 }
-function fall15(angle){$('log37').close();$('receiver37').close();
- let body={id:'body-'+newId(),name:playerName14,angle,x:player.x,y:hereY(player.x,player.z),z:player.z};
+function fall15(angle,cause='',killer=''){
+ if(down41||ended41)return;
+ down41=true;climb36=null;player.hp=0;trigger41=false;
+ if(!cause&&!killer)cause=player.warm<3?'froze to death':player.hunger<2?'starved':player.thirst<2?'died of thirst':'fell in the wild';
+ $('death').querySelector('p').textContent=rush41?'Eliminated · Waiting for the next round':'Recover your pack within five minutes.';
+ $('respawn').hidden=rush41;
+ $('death').animate([{opacity:0},{opacity:0,offset:.46},{opacity:1}],{duration:1350});
+ hit41();$('log37').close();$('receiver37').close();
+ let body={id:'body-'+newId(),name:playerName14,angle,x:player.x,y:player.y-1.8,z:player.z,cause,killer};
  let loot=Object.fromEntries(Object.entries(inv).filter(([k,n])=>n>0));
- if(role==='host')post15(body,loot);else broadcast({t:'fall15',body,loot});
+ if(role!=='guest')post15(body,loot);else broadcast({t:'fall15',body,loot});
  for(let k in inv)inv[k]=0;exp.worn={};coat=false;silence14();
  if(ride)leaveRide(true);sleeping=crafting=openContainer=null;shop='';mode=null;hand.visible=false;
  for(let el of document.querySelectorAll('dialog[open]'))el.close();
  $('assembly').hidden=$('inventory').hidden=$('menu').hidden=true;$('death').hidden=false;document.exitPointerLock?.();saveGame(false)
 }
 function post15(body,loot){
+ body.until41=Date.now()+300000;
+ let attacker=body.killer===peer?.id?playerName14:clean14(remotePlayers.get(body.killer)?.voice?.name);
+ announce41(attacker?attacker+' eliminated '+body.name:body.name+' '+(body.cause||'fell in the wild'),body.killer,body.name);
  install15(body,loot);broadcast({t:'body15',body,loot});saveGame(false)
 }
 function install15(body,loot,settled=false){
- if(!body||!body.id?.startsWith?.('body-')||bodies15.has(body.id)||![body.x,body.y,body.z,body.angle].every(Number.isFinite))return;
+ if(body)body.until41??=Date.now()+300000;if(body?.until41<Date.now())return;if(!body||!body.id?.startsWith?.('body-')||bodies15.has(body.id)||![body.x,body.y,body.z,body.angle].every(Number.isFinite))return;
  let g=group(body.x,body.y,body.z),limbs=[],rig=ranger11(g,body.id,limbs);
  g.rotation.order='YXZ';g.rotation.y=body.angle;rig.pack.visible=!!(loot.sling||loot.ruck);
  let o={...body,tilt:settled?1.57:0,omega:2.1,joints:limbs.map((_,j)=>({q:0,v:(j%2?3:1.55)+Math.sin(body.angle+j)})),type:'body',obj:g,rig,limbs,time:settled?2:0,body};containers[o.id]=loot;bodies15.set(o.id,o)
@@ -6252,9 +6298,12 @@ function packet15(d,c,server){
  if(server&&d.t==='combat15'||!server&&d.t==='hit15')return combat15(d,c);
  if(!server&&d.t==='body15')return install15(d.body,d.loot);
  if(server&&d.t==='fall15'){
- let r=remotePlayers.get(c.peer);if(!r?.alive||!d.body||!d.loot||!Number.isFinite(d.body.angle))return;
+ let r=remotePlayers.get(c.peer);if(!r||c.out41||Date.now()-c.fallTime41<1300||!d.body||!d.loot||!Number.isFinite(d.body.angle))return;
  let loot=Object.fromEntries(Object.entries(d.loot).filter(([k,n])=>Object.hasOwn(inv,k)&&Number.isSafeInteger(n)&&n>0&&n<=99999));
  let body={id:'body-'+newId(),x:r.goal.x,y:r.goal.y,z:r.goal.z,angle:d.body.angle,name:clean14(r.voice?.name)};
+ c.fallTime41=Date.now();if(rush41)c.out41=true;
+ if(d.body.killer&&r.assail41===d.body.killer&&Date.now()-r.when41<4000)body.killer=r.assail41;
+ body.cause=['froze to death','lost in the storm','starved','died of thirst'].includes(d.body.cause)?d.body.cause:'fell in the wild';
  r.alive=r.g.visible=false;post15(body,loot)
  }
 }
@@ -6719,7 +6768,7 @@ function packets29(d,c,server){
 function blood29(p){
  if(camera.position.distanceTo(p)>60)return;
  let g=new T.Group();g.position.copy(p);scene.add(g);
- for(let i=0;i<6;i++)ellipsoid(g,(Math.random()-.5)*.4,Math.random()*.32,(Math.random()-.5)*.32,.018,.028,.018,red29);
+ for(let i=0;i<17;i++)ellipsoid(g,(Math.random()-.5)*.68,Math.random()*.32,(Math.random()-.5)*.32,.033,.046,.033,red29);
  let time=performance.now();function drift(){let t=(performance.now()-time)/340;if(t>=1){scene.remove(g);g.children.forEach(o=>o.geometry.dispose());return}g.position.y=p.y-.4*t*t;g.scale.setScalar(1-t*.7);requestAnimationFrame(drift)}drift()
 }
 const red29=mat('#883934');
@@ -6766,7 +6815,7 @@ function land29(d){
  let g=cache29||case29(d);g.visible=true;g.rotation.set(0,0,0);g.position.set(d.x,height(d.x,d.z),d.z);
  pickup('chest',d.x,d.z,d.id,g);landed29.push({id:d.id,x:d.x,z:d.z});cache29=null;
  if(d.loot){
-  containers[d.id]={...d.loot};
+  line41('Air supply · Crate landed');containers[d.id]={...d.loot};
   let m=group(d.x,height(d.x,d.z),d.z);flareAir29={g:m,id:d.id,time:0};
   for(let j=0;j<10;j++){let p=ellipsoid(m,0,2,0,1,1,1,new T.MeshBasicMaterial({color:j%2?'#eb5925':'#b8371c',transparent:true,opacity:.35,depthWrite:false}));p.castShadow=false}
  }
@@ -6785,7 +6834,7 @@ function startAir29(){
   if(i>=84){x=Math.random()*1100-550;z=Math.random()*660-560}
   let y=height(x,z);
   if(y>32||shoreDist(x,z)<52||Math.hypot(x,z)<14||nearby(x,z).some(b=>Math.hypot(b.x-x,b.z-z)<4)||builds.some(b=>gap29(b,{x,z})<8)||walls.some(b=>gap29(b,{x,z})<10))continue;
-  route29={id:'air29-'+Date.now(),x,z,time:0,loot:roll29()};delay29=300+Math.random()*180;
+  route29={id:'air29-'+Date.now(),x,z,time:0,loot:roll29()};delay29=rush41?78:300+Math.random()*180;
   toast('Supply flight · '+region(x,z,y));broadcast({t:'flight29',d:route29});return
  }
  delay29=12
@@ -6981,7 +7030,7 @@ function try30(n){
   $('look30').textContent=k==='sky35'?'Sky Dish · 72 m':'Deep mine · Amber trail';
   $('hit30').textContent='Change view';return
  }
- equipped=k;hold15(k);if(k==='map30')open30=true;
+ if(guns41[k]){pistolType=k;select(3);hand.visible=true;$('look30').textContent=labels[k];$('hit30').textContent='Test fire';return}equipped=k;hold15(k);if(k==='map30')open30=true;
  $('look30').textContent=labels[k];$('hit30').textContent=k==='bow29'?'Hold to draw':k==='cross29'?'Shoot':melee29.includes(k)?'Swing':k==='map30'?'Fold / open':'Inspect';
 }
 function begin30(){
@@ -6996,7 +7045,7 @@ $('exit30').onclick=()=>{
 $('next30').onclick=()=>try30(trialIndex30+1);$('prev30').onclick=()=>try30(trialIndex30-1);
 $('hit30').onpointerdown=e=>{
  e.currentTarget.setPointerCapture(e.pointerId);
- if(view35){angle35++;if(view35==='sky35')$('look30').textContent=['Sky Dish · 72 m','Elevation mount','Reflector truss','North ladder · F to climb','Gallery · North view'][angle35%5];return}if(equipped==='map30'||bows29.includes(equipped)||melee29.includes(equipped))use29();
+ if(guns41[equipped]){flashTime=.088;shotKick=1;fx12(sound41(equipped));return}if(view35){angle35++;if(view35==='sky35')$('look30').textContent=['Sky Dish · 72 m','Elevation mount','Reflector truss','North ladder · F to climb','Gallery · North view'][angle35%5];return}if(equipped==='map30'||bows29.includes(equipped)||melee29.includes(equipped))use29();
  else if(equipped==='broken29')inspect30=tick;else carry15.rotation.y+=.62
 };
 $('hit30').onpointerup=loose30;
@@ -7435,7 +7484,357 @@ window.addEventListener('keydown',e=>{
 if(!island)$('preview37').hidden=$('tour37').hidden=true;
 excursions33();mineLoot36();scatter30();
 yard29();field36();dial29([]);
-hand.visible=false;player.y=height(player.x,player.z)+1.8;updateUI();$('loading').hidden=true;function frame(){requestAnimationFrame(frame);let real21=clock.getDelta();scale21(real21);let dt=Math.min(real21,.05);if(!(started&&role==='solo'&&!$('menu').hidden))tick+=dt;update(dt,tick);if(trial30){hand.visible=!view35;fly(dt)}gearPose29(dt);notice30();drawItem(dt);if(lite40?(!started||film37||!paused||performance.now()-paint21>125):(!touch||film37||started&&!paused||performance.now()-paint21>95)){paint21=performance.now();
+
+function go41(i,recover=false){switchMap({seed:ports41[i][2],island:true,public41:i,recover})}
+function begin41(){
+ sessionId=room41().code;
+ $('netmsg').textContent='Opening '+room41().name+'…';
+ online(true)
+}
+function claim41(){
+ if(!open41||started)return;
+ let cache=sessionStorage.getItem('carry41-'+port41);sessionStorage.removeItem('carry41-'+port41);
+ if(pending.recover&&cache)try{let state=JSON.parse(cache);if(state.until>Date.now()){round41=state.round;applyWorld(state.world)}}catch{}
+ enter(room41());$('share').hidden=true
+}
+function join41(){
+ shutdownRoom();role='solo';setTimeout(()=>{if(!started)online(false)},260)
+}
+function migrate41(){
+ if(roomClosed||leavingRoom)return;
+ try{sessionStorage.setItem('carry41-'+port41,JSON.stringify({world:snapshot(),round:round41,until:Date.now()+90000}))}catch{}
+ saveGame(false);roomClosed=true;shutdownRoom();releaseControls();toast('Host left · reconnecting…');
+ setTimeout(()=>go41(port41,true),1200+Math.random()*1800)
+}
+function ready41(){
+ $('share').hidden=true;$('room').textContent=active.name+' · '+ports41[port41][1];
+ if(rush41){
+  $('death').insertAdjacentHTML('beforeend','<button id="exitMatch41">Leave match</button>');$('exitMatch41').onclick=()=>$('leave').click();spawn15();Object.assign(inv,{stick:6,wood:18,stone:10,rope:5,berries:5,bandage:2,axe:1,pick:1,hammer:1,sling:1,gun:1,ammo:24});
+  for(let k of ['axe','pick','hammer','gun','bandage'])autoPin(k);
+  equip('gun');updateUI();delay29=38;
+ }
+ line41('Welcome to '+active.name+' · '+ports41[port41][1]+' · T chat / O voice')
+}
+function line41(msg){
+ const el=document.createElement('div');el.textContent=msg;
+ $('log41').append(el);if($('log41').children.length>45)$('log41').firstChild.remove();
+ $('log41').scrollTop=$('log41').scrollHeight;
+ let brief=el.cloneNode(true);$('events41').append(brief);if($('events41').children.length>4)$('events41').firstChild.remove();
+ setTimeout(()=>brief.remove(),6400)
+}
+function announce41(msg,killer='',victim=''){
+ const e={t:'feed41',msg,killer,victim};feed41(e);broadcast(e)
+}
+function feed41(d){
+ if(typeof d.msg!=='string')return;line41(d.msg.slice(0,160));
+ if(d.killer&&peer?.id===d.killer){
+  let k=$('kill41');k.textContent='✦   Eliminated  '+clean14(d.victim);
+  k.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0',offset:.16},{opacity:1,offset:.71},{opacity:0}],{duration:2450,fill:'forwards'})
+ }
+}
+function chat41(){
+ if(!started||!peer||paused||film37||document.querySelector('dialog[open]'))return;
+ releaseControls();trigger41=false;paused=true;document.exitPointerLock?.();$('chat41').showModal();$('line41').focus()
+}
+function packets41(d,c,server){
+ if(d.t==='say41'&&server&&typeof d.msg==='string'&&!(Date.now()-c.chat41<900)){
+  c.chat41=Date.now();announce41((clean14(remotePlayers.get(c.peer)?.voice?.name)||'Ranger')+'   ·   '+d.msg.slice(0,110))
+ }
+ if(server)return;
+ if(d.t==='feed41')feed41(d);
+ if(d.t==='round41'&&rush41&&Number.isFinite(d.age)){round41=d.age===-999999?0:Date.now()-d.age;if(d.end)end41(d.end)}
+}
+function end41(message){
+ if(ended41)return;ended41=true;trigger41=false;$('match41').hidden=false;$('match41').textContent=String(message).slice(0,90)+' · Next round in 10s';
+ $('death').hidden=true;line41($('match41').textContent);god29=true;
+ if(role==='host')broadcast({t:'round41',age:Date.now()-round41,end:message});
+ setTimeout(()=>{if(!roomClosed){shutdownRoom();go41(3)}},10000)
+}
+function storm41(){
+ if(!rush41||ended41)return;
+ let now=Date.now(),host=role==='host',link=conns.filter(c=>c.ready&&c.open);
+ if(host&&!round41&&link.length)round41=now+20000;
+ let age=round41?now-round41:0;
+ if(host&&now-clock41>1300){clock41=now;broadcast({t:'round41',age:round41?age:-999999})}
+ let ui=$('match41');ui.hidden=false;
+ if(!round41||age<0){ui.textContent=!round41?'Last Tide · Waiting for a rival':'Storm starts in '+Math.ceil(-age/1000)+'s';return}
+ let t=Math.min(1,age/720000),radius=920*(1-t)**1.35;
+ let d=Math.hypot(player.x,player.z),outside=d>radius;
+ let a=Math.atan2(-player.x,player.z)+player.yaw;
+ let dir=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(a*4/Math.PI)+8)%8];
+ let secs=Math.ceil((1-t)*720);
+ ui.textContent=(outside?'STORM  ':'Safe  ')+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+'  ·  '+dir+'  '+Math.round(d)+' m to centre  ·  Ring '+Math.round(radius)+' m';
+ $('ring41').style.opacity=outside?1:0;
+ if(!storm41.mesh){
+  let m=storm41.mesh=new T.Mesh(new T.CylinderGeometry(1,1,700,72,1,true),new T.MeshBasicMaterial({color:'#6775ff',transparent:true,opacity:.27,side:T.DoubleSide,depthWrite:false,fog:false}));
+  scene.add(m);m.position.y=265
+ }
+ storm41.mesh.scale.set(radius,1,radius);
+ if(host&&age>4000){
+  let survivors=link.filter(c=>!c.out41).map(c=>clean14(remotePlayers.get(c.peer)?.voice?.name)||'Ranger');
+  if(!down41)survivors.push(playerName14);
+  if(survivors.length<=1||t===1)end41(survivors.length===1?survivors[0]+' wins Last Tide':'Storm closed · Draw')
+ }
+ if(outside&&!ended41&&!down41&&now>(storm41.next||0)){storm41.next=now+1000;player.hp=Math.max(0,player.hp-(3+15*t*t));if(!player.hp)fall15(player.yaw,'lost in the storm')}
+}
+function hit41(){
+ let el=$('scar41');el.getAnimations().forEach(x=>x.cancel());el.animate([{opacity:.95},{opacity:.44,offset:.38},{opacity:0}],{duration:780})
+}
+let ping41=null;
+function shot41(r,k){
+ let d=r.goal.distanceTo(camera.position);if(d>520)return;
+ let vol=.87/(1+(d/65)**1.65),kind=sound41(k);
+ fx12(kind,vol);if(d>55)setTimeout(()=>clip13('gun',vol*.38,.76),150+d*.35);
+ ping41={x:r.goal.x,z:r.goal.z,until:performance.now()+2400}
+}
+function frame41(dt){
+ if(!started||film37||roomClosed)return;
+ let now=performance.now();storm41();
+ if(player.hp<prev41&&now>hurt41){hit41();hurt41=now+430}
+ prev41=player.hp;
+ if(!down41&&player.hp<=0)fall15(player.yaw);
+ $('say41').hidden=!peer||paused||down41;
+ let bar=$('tape41');bar.hidden=!ping41||now>ping41.until||paused||down41;
+ if(!bar.hidden){
+  let a=Math.atan2(ping41.x-player.x,player.z-ping41.z)+player.yaw;
+  bar.firstChild.style.left=(50+48*Math.atan2(Math.sin(a),Math.cos(a))/Math.PI)+'%';
+  bar.style.opacity=Math.min(1,(ping41.until-now)/500)
+ }
+ if(trigger41&&guns41[equipped]?.auto&&selected===3&&!paused&&player.hp>0&&!reloadTime&&inv[ammo12(equipped)])action();
+ if(now-last41>1000){
+  last41=now;
+  for(let [id,o] of bodies15)if(Date.now()>=o.body.until41){scene.remove(o.obj);bodies15.delete(id);delete containers[id];if(openContainer===o)toggleInv(false)}
+  if(role!=='guest')for(let [id,until] of Object.entries(restock41))if(Date.now()>=until){
+   delete restock41[id];let o=validChest(id);if(o?.type!=='chest')continue;
+   delete containers[id];let stash=containerItems(o);broadcast({t:'boxState',id,stash});if(openContainer===o)drawContainer()
+  }
+ }
+}
+function initGear41(){
+ const item=(k,name,path)=>{labels[k]=name;inv[k]??=0;glyphs[k]=path||glyphs.parts};
+ const build=(k,name,cost)=>{recipes[k]=book[k]={name,cost,slot:2};glyphs[k]=glyphs.bench};
+ const craft=(k,name,at,cost,path)=>{item(k,name,path);book[k]=crafts[k]={cost,at}};
+ for(let [k,name] of Object.entries(labs41))build(k,name,k==='archive41'?{wood:6,parts:2,fiber:3}:k==='lathe41'?{metal:6,wire:2,core:1}:k==='mill41'?{wood:10,metal:3,rope:2}:{hide:3,wood:8,rope:2});
+ builds21.find(a=>a[0]==='Stations')[1]+=' '+Object.keys(labs41).join(' ');
+ craft('steel41','Tempered billet','forge',{metal:3,wood:3,copper:1},glyphs.metal);
+ craft('coil41','Induction coil','smith',{wire:3,copper:3,parts:1},glyphs.wire);
+ craft('resin41','Pine resin','bench',{fiber:4,wood:3},glyphs.berries);
+ craft('plate41','Composite plate','lathe41',{steel41:2,resin41:2,cobalt:1},glyphs.metal);
+ craft('lens41','Optical glass','lathe41',{quartz:2,copper:2,parts:2},glyphs.scope);
+ craft('servo41','Servo module','lathe41',{core:1,coil41:2,steel41:1},glyphs.core);
+ craft('canvas41','Waxed canvas','loom41',{fiber:8,rope:1,resin41:1},glyphs.hide);
+ craft('bear41','Expedition mantle','loom41',{fur41:2,canvas41:2,hide:5},glyphs.coat);
+ protection.bear41=[.39,.12];item('fur41','Bear pelt',glyphs.hide);
+ craft('board41','Laminated timber','mill41',{wood:6,resin41:1},glyphs.wood);
+ craft('brace41','Steel brace','mill41',{board41:1,steel41:1},glyphs.metal);
+ for(let [key,add] of Object.entries({heli:{servo41:2,plate41:2,brace41:2},car:{servo41:1,brace41:2},aegis:{plate41:3,servo41:1,lens41:1},launcher:{plate41:1,coil41:2},sentryKit:{servo41:1},scope:{lens41:1}}))if(book[key])Object.assign(book[key].cost,add);
+ const gunData=[
+ ['junk41','Tin Finch',25,6,330,.32,'p',0,{metal:3,parts:2,wood:1}],
+ ['gun','Rust Kestrel',37,10,255,.43,'p',1,{barrel29:1,metal:2,hide:1}],
+ ['hawk41','Black Hawk',51,12,285,.51,'p',2,{frame29:1,barrel29:1,steel41:2,core:1}],
+ ['ash41','Ash automatic',22,18,162,.78,'a',0,{barrel29:1,metal:5,wood:4,parts:4}],
+ ['tide41','Tidebreaker',28,25,142,.93,'a',1,{barrel29:1,frame29:1,steel41:2,coil41:1}],
+ ['arc41','Arctic AR',35,30,125,1.04,'a',2,{barrel29:2,plate41:1,servo41:1,lens41:1}],
+ ['stag41','Stag hunter',63,4,750,1.14,'h',0,{barrel29:1,metal:4,oakBoards:1,hide:1}],
+ ['long41','Highland hunter',88,6,880,1.32,'h',2,{barrel29:2,steel41:3,lens41:1,frame29:1}],
+ ['rat41','Rivet SMG',15,22,105,.54,'s',0,{metal:5,parts:5,wire:2,wood:2}],
+ ['lynx41','Lynx SMG',19,32,89,.63,'s',2,{barrel29:1,core:1,coil41:1,steel41:1}]
+ ];
+ for(let [key,name,dmg,mag,rate,len,kind,tier,cost] of gunData){
+  guns41[key]={dmg,mag,rate,len,kind,tier,auto:kind==='s'||kind==='a',sound:kind==='h'||kind==='a'?'rifle':tier===2?'magnum':'gun'};
+  craft(key,name,'armory',cost,kind==='p'?glyphs.gun:glyphs.rifle);damage15[key]=dmg;
+  if(!sidearms.includes(key))sidearms.push(key);
+  details[key]=dmg+' damage · '+mag+' rounds · '+(guns41[key].auto?'Hold to fire':'Single fire');
+ }
+ // Mill collections are sorted by finish rather than filling the main build list.
+ for(let [n,color,matKey] of [['Cedar','#9f5131','pineBoards'],['Frost','#a6babb','birchBoards'],['Oak','#885938','oakBoards'],['Charcoal','#353941','darkBeam'],['Moss','#48664e','fiber'],['Marine','#38647b','copper']]){
+  let list=[];
+  for(let base of ['couch','easyChair','longTable','teaTable','chair18','stool18','side18','shelf18','divider18','rug18','plant18','vase18','logPile','planter18']){
+   if(!decor18[base]||!Object.hasOwn(inv,matKey))continue;
+   let key='style'+n+base;styles41[key]=[base,color];
+   build(key,n+' '+decor18[base][0],{...decor18[base][1],board41:1,[matKey]:2});list.push(key)
+  }
+  if(list.length)builds21.push([n,list.join(' ')])
+ }
+ for(let [k,r] of Object.entries(book)){
+  if(rush41){costs41.set(r,r.cost);r.cost=Object.fromEntries(Object.entries(r.cost).map(([m,n])=>[m,Math.max(1,Math.ceil(n*.4))]))}
+  if(!r.cost||retired29.includes(k)||styles41[k]||k==='compass29'||k==='archive41')continue;
+  const key='bp41_'+k;
+  item(key,titleOf(k)+' · Blueprint','M9 5H35L42 12V45H9ZM34 5V14H42M16 21H34V34H16ZM25 21V34');
+  details[key]='Study at the Survey desk.';prints41.push(k)
+ }
+ for(let [id,r] of Object.entries(book))for(let k of Object.keys(r.cost)){
+  if(!depends21.has(k))depends21.set(k,[]);
+  let a=depends21.get(k);if(a.add)a.add(id);else if(!a.includes(id))a.push(id)
+ }
+}
+function station41(g,k){
+ if(styles41[k]){
+  let [base,color]=styles41[k];furnish18(g,base);
+  let surface=mat(color,{roughness:.83,map:wood.map});
+  let i=0;g.traverse(o=>{if(o.isMesh&&i++%3!==2)o.material=surface});return
+ }
+ let accent=mat(({archive41:'#3b8087',mill41:'#a76628',lathe41:'#317060',loom41:'#6e485b'})[k]);
+ const P=(m,...a)=>part(g,m,...a);
+ for(let x of [-.78,.78])for(let z of [-.39,.39])P(iron,x,.46,z,.09,.92,.09);
+ P(wood,0,.92,0,1.96,.14,1.08);P(accent,0,.52,-.32,1.56,.54,.24);
+ for(let x of [-.63,0,.63]){P(accent,x,.78,.08,.56,.14,.67);P(gold,x,.78,.431,.2,.04,.05)}
+ if(k==='archive41'){
+  P(cream,-.16,1.005,0,1.15,.025,.78);
+  for(let i=0;i<7;i++)P(ink41,-.35,1.021,-.27+i*.074,.65,.005,.009);
+  for(let j=0;j<4;j++)rod(g,j%2?linen:accent,[.64,1.05+j*.07,-.32],[.64,1.05+j*.07,.3],.055);
+  rod(g,iron,[-.84,1,-.38],[-.65,1.62,-.28],.022);P(gold,-.61,1.6,-.26,.27,.12,.19)
+ }else if(k==='loom41'){
+  for(let x of [-.69,.69])P(wood,x,1.41,0,.08,.86,.12);
+  for(let y of [1.1,1.8])rod(g,wood,[-.8,y,0],[.8,y,0],.059);
+  for(let i=0;i<21;i++)P(i%4?linen:accent,-.5+i*.05,1.45,0,.039,.71,.036)
+ }else if(k==='lathe41'){
+  P(accent,-.58,1.25,0,.51,.55,.72);P(accent,.68,1.18,0,.26,.38,.54);
+  rod(g,iron,[-.37,1.32,0],[.53,1.32,0],.069);
+  for(let i=0;i<6;i++)rod(g,i%2?steel29:gold,[-.34+i*.046,1.32,0],[-.30+i*.046,1.32,0],.154);
+  P(rust,-.57,1.54,.19,.09,.07,.08)
+ }else{
+  for(let i=0;i<6;i++)P(i%2?wood:bark,0,1.03+.086*i,-.28,1.64,.08,.27);
+  let saw=mesh(new T.CylinderGeometry(.28,.28,.03,32),iron,g);saw.position.set(.2,1.04,.21);saw.rotation.x=1.57;
+  P(accent,.2,1.28,.21,.38,.09,.1)
+ }
+}
+const ink41=mat('#25414b');
+function model41(k){
+ let {kind,tier,len}=guns41[k],g=new T.Group(),slide=new T.Group(),mag=new T.Group();
+ slide.name='slide';mag.name='magazine';g.add(slide,mag);
+ let pistol=kind==='p',smg=kind==='s',hunt=kind==='h',raw=!tier;
+ let finish=[oxide,steel29,ink41][tier],trim=[wood,rust,iron][tier],grip=raw?wood:tier===1?linen:dark;
+ const P=(m,x,y,z,w,h,d,parent=g)=>part(parent,m,x,y,z,w,h,d);
+ const R=(m,a,b,r)=>rod(g,m,[0,.12,a],[0,.12,b],r);
+ P(grip,0,-.045,.012,.087,.243,.104).rotation.x=-.19;
+ P(finish,0,.061,-.088,.103,.071,.32);
+ P(finish,0,.125,pistol?.058-len*.5:-.123,.111,.098,pistol?len-.024:.395,slide);
+ P(iron,0,-.004,-.154,.025,.114,.021);P(iron,0,-.053,-.104,.025,.016,.111);
+ P(gold,0,-.001,-.088,.018,.062,.019).rotation.x=-.29;
+ let mz=pistol?.012:smg?-.158:-.212;
+ P(trim,0,pistol?-.091:-.094,mz,.072,pistol?.23:smg?.4:hunt?.16:.29,.09,mag).rotation.x=smg?.18:-.1;
+ P(dark,0,pistol?-.212:smg?-.292:hunt?-.179:-.24,mz,.087,.03,.105,mag);
+ for(let i=0;i<4+tier;i++)P(trim,0,.125,.02-i*.016,.115,.071,.006,slide);
+ for(let i=0;i<4;i++)P(raw?linen:dark,0,-.017-i*.038,.017+i*.006,.092,.019,.106);
+ R(iron,-.21,-len,.037);R(finish,-len+.06,-len-.012,.048);R(dark,-len-.014,-len-.016,.028);
+ for(let a of [-1,1]){
+  P(iron,a*.039,.19,.036,.018,.031,.042,slide);
+  P(trim,a*.055,.08,-.107,.011,.033,raw?.11:.18)
+ }
+ P(gold,0,.18,-len+.073,.015,.037,.036);
+ if(!pistol){
+  P(hunt?wood:finish,0,.079,.23,.09,.099,.36);P(grip,0,.02,.37,.11,.21,.16).rotation.x=-.17;
+  P(dark,0,.02,.459,.113,.208,.02);
+  P(hunt||raw?wood:finish,0,.073,-len*.52,.112,.129,len*.43);
+  for(let i=0;i<7;i++)P(i%2?trim:dark,0,.078,-len*(.37+.048*i),.119,.133,.012);
+  if(hunt){rod(g,iron,[0,.136,-.06],[.102,.161,-.04],.015);ellipsoid(g,.11,.16,-.04,.026,.026,.026,iron)}
+  if(smg)P(grip,0,-.04,-.32,.074,.15,.082)
+ }
+ if(hunt||tier===2||inv.dot){
+  P(iron,0,.197,-.14,.074,.05,.13);rod(g,dark,[0,.236,-.06],[0,.236,hunt?-.44:-.19],hunt?.056:.041);
+  rod(g,amber,[0,.236,-.058],[0,.236,-.054],.029)
+ }
+ if(tier===1)for(let i=0;i<6;i++)P(oxide,.055,.113,-.1-i*.03,.005,.026,.017);
+ if(tier===2)P(steel29,0,.016,-.181,.072,.062,.11);
+ for(let i=0;i<(exp.tune41?.[k]||0);i++)R(i===2?gold:cream,-len+.089+i*.022,-len+.1+i*.022,.045);
+ return g
+}
+
+function forest41(){
+ let trees=resources.filter(o=>o.type==='tree'&&height(o.x,o.z)<35&&shoreDist(o.x,o.z)>52),darkTrees=trees.filter(o=>region(o.x,o.z,height(o.x,o.z))==='Dark Forest'),spots=[];
+ const fur=mat('#573822',{map:stone.map}),nose=mat('#9e744f'),black=mat('#29211c');
+ for(let i=0;i<1800&&spots.length<(rush41?225:113);i++){
+  let list=spots.length<5&&darkTrees.length?darkTrees:trees,r=list[(i*1193+47)%list.length];if(!r)continue;
+  let x=r.x+2.7,z=r.z+1.9,y=height(x,z);
+  if(nearby(x,z).some(o=>Math.hypot(x-o.x,z-o.z)<1.9)||spots.some(o=>Math.hypot(o.x-x,o.z-z)<(spots.length<20?50:30))||Math.abs(height(x+1,z)-y)>1.2)continue;
+  let j=spots.length;spots.push({x,z});
+  if(j<20){
+   if(j>=12){
+    let a=animals.find(a=>a.id==='wolf'+(j-5));if(a){Object.assign(a,{pack:41+j,home:{x,z},x,z});a.obj.position.set(x,y,z)}continue
+   }
+   let g=group(x,y,z),head=new T.Group(),legs=[];head.position.set(0,1.26,-.87);g.add(head);
+   ellipsoid(g,0,1,.09,.59,.65,1.06,fur);ellipsoid(g,0,1.29,-.45,.56,.58,.55,fur);
+   ellipsoid(head,0,0,0,.395,.394,.43,fur);ellipsoid(head,0,-.116,-.36,.228,.186,.24,nose);ellipsoid(head,0,-.075,-.554,.144,.085,.084,black);
+   for(let a of [-1,1]){
+    ellipsoid(head,a*.253,.302,-.06,.105,.133,.096,fur);ellipsoid(head,a*.15,.051,-.389,.039,.037,.039,black);
+    for(let b of [-1,1]){
+     let l=new T.Group();l.position.set(a*.34,.93,b*.57);g.add(l);legs.push(l);
+     ellipsoid(l,0,-.3,0,.222,.54,.238,fur);ellipsoid(l,0,-.79,-.08,.194,.152,.313,black)
+    }
+   }
+   g.scale.setScalar(j<5?1.18:1);
+   animals.push({id:'bear41-'+j,bear:true,wolf:true,pack:70+j,order:j,home:{x,z},x,z,obj:g,hp:7,head,legs,angle:0,dead:false})
+  }else{
+   let id='forest41-'+j,g=pickup('chest',x,z,id,group(x,y,z));storageModel(g);
+   let o=finds.at(-1);o.label36=j%3?'Forester’s cache':'Abandoned camp';o.loot36=[{rope:2,hide:2,bandage:1},{parts:3,copper:2,resin41:2},{metal:2,wire:2,berries:5},{wood:6,fiber:5,canvas41:1}][j%4];
+   if(j%3===0){
+    rod(g,bark,[-2,.19,-1.3],[1.6,.19,-1.3],.22);
+    for(let a of [-1,1])part(g,linen,1.92+a*.48,.62,0,.07,1.73,2.13).rotation.z=a*.7;
+    rod(g,wood,[1.92,1.27,-1.3],[1.92,1.27,1.3],.044)
+   }
+  }
+ }
+}
+function supplies41(o){
+ let bag=original41(o);
+ if(o.type!=='chest'||o.id.startsWith('air29-'))return bag;
+ let n=Array.from(o.id).reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,mapSeed);
+ if(n%3===0||o.label36||o.id.startsWith('trip33-')){
+  let key=n%17===0?'heli':prints41[n%prints41.length];if(book[key])bag['bp41_'+key]=1
+ }
+ if(rush41){let k=Object.keys(guns41)[n%8];bag[k]=1;bag[ammo12(k)]=32;bag.bandage=2;bag.metal=4}
+ return bag
+}
+function desk41(o){
+ const archive=o.type==='archive41',el=$('desk41');
+ if(!el.open){releaseControls();paused=true;document.exitPointerLock?.();el.showModal()}
+ let list=$('options41');list.replaceChildren();$('work41').textContent=archive?'Survey desk':'Workbench · Tuning';
+ $('desc41').textContent=archive?'Study a blueprint to learn the recipe. You still need materials.':'Each tier adds magazine space and reduces recoil. Applies to this model in this world.';
+ for(let k of archive?prints41:Object.keys(guns41)){
+  let n=exp.tune41?.[k]||0;
+  if(archive?!inv['bp41_'+k]:!inv[k])continue;
+  let cost=archive?{['bp41_'+k]:1}:[{metal:3,parts:2},{steel41:2,coil41:1},{plate41:1,servo41:1}][n];
+  let b=document.createElement('button');b.textContent=titleOf(k)+'  ·  '+(archive?exp.print41?.[k]?'Studied':'Learn':cost?'Mk '+(n+2)+'   '+Object.entries(cost).map(([v,q])=>q+' '+labels[v]).join(' + '):'Max tier');
+  b.disabled=archive?!!exp.print41?.[k]:!cost||!canPay({cost});
+  b.onclick=()=>{
+   if(!el.open||dist(o)>4||!canPay({cost}))return;
+   if(archive){inv['bp41_'+k]--; (exp.print41??={})[k]=true;toast('Learned · '+titleOf(k))}
+   else{pay({cost});(exp.tune41??={})[k]=n+1;models.delete(k);if(equipped===k)mountWeapon(k);toast(titleOf(k)+' · Upgraded')}
+   syncInventory();desk41(o)
+  };list.append(b)
+ }
+ if(!list.children.length)list.textContent=archive?'Find plans in forest caches and outposts.':'Bring a sidearm, automatic or hunting rifle.'
+}
+function init41(){
+ initGear41();forest41();rack30.push(...Object.keys(guns41));
+ $('guest41').onclick=()=>{playerName14='Guest '+Math.floor(1000+Math.random()*9000);sessionStorage.setItem('guest41',playerName14);$('name14').close();profile14()};
+
+ $('tape41').innerHTML='<b></b>';
+ for(let [i,[name,tag]] of ports41.entries()){
+  let b=document.createElement('button');b.innerHTML='<small>'+tag+'</small>'+name;b.onclick=()=>{if(!joining&&!started)go41(i)};$('ports41').append(b)
+ }
+ $('close41').onclick=()=>$('chat41').close();$('say41').onclick=chat41;
+ $('form41').onsubmit=e=>{
+  e.preventDefault();let msg=$('line41').value.trim().slice(0,110);
+  if(msg){if(role==='host')announce41(playerName14+'   ·   '+msg);else broadcast({t:'say41',msg})}
+  $('line41').value='';$('chat41').close()
+ };
+ for(let id of ['chat41','desk41'])$(id).onclose=()=>{if(!down41&&started&&!roomClosed&&$('menu').hidden&&$('inventory').hidden){paused=false;lock()}};
+ $('done41').onclick=()=>$('desk41').close();
+ $('tune41').onclick=()=>{let b=stationOpen;if(b?.type==='bench'){toggleInv(false);desk41(b)}};
+ $('mode41').onchange=()=>{$('near14').textContent=$('mode41').value==='toggle'?'Toggle mic':'Hold · Talk';silence14();$('mode41').blur()};
+ document.addEventListener('keydown',e=>{
+  if($('chat41').open||$('desk41').open){e.stopImmediatePropagation();return}
+  if(e.code==='KeyT'&&!e.repeat&&!e.target.matches('input,textarea,select')&&started&&peer&&!paused){e.preventDefault();e.stopImmediatePropagation();chat41()}
+ },true);
+ renderer.domElement.addEventListener('mousedown',e=>{if(e.button===0&&!paused)trigger41=true});
+ window.addEventListener('mouseup',()=>trigger41=false);window.addEventListener('blur',()=>{trigger41=false;silence14()});
+ $('trails41').onchange=e=>{$('events41').hidden=!e.target.checked};
+ $('motion41').onchange=e=>document.body.classList.toggle('still41',!e.target.checked)
+}
+
+init41();hand.visible=false;player.y=height(player.x,player.z)+1.8;updateUI();$('loading').hidden=true;function frame(){requestAnimationFrame(frame);let real21=clock.getDelta();scale21(real21);let dt=Math.min(real21,.05);if(!(started&&role==='solo'&&!$('menu').hidden))tick+=dt;update(dt,tick);frame41(dt);if(trial30){hand.visible=!view35;fly(dt)}gearPose29(dt);notice30();drawItem(dt);if(lite40?(!started||film37||!paused||performance.now()-paint21>125):(!touch||film37||started&&!paused||performance.now()-paint21>95)){paint21=performance.now();
  if(lite40){
   const eye=camera.position;
   for(let {g,reach} of static40)g.visible=eye.y>=-60&&eye.distanceToSquared(g.position)<(lowQuality?reach:780)**2;
