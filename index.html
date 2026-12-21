@@ -590,7 +590,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.1.1">v21.1.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.2">v21.2</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
@@ -664,7 +664,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v21.1.1" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v21.2" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 21</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -1177,7 +1177,7 @@ function pruneFlowers16(cx,cz){
 }
 
 
-function meadow(){
+function meadow(){if(camera.position.z< -6000)return;
  const cx=Math.floor(camera.position.x/22),cz=Math.floor(camera.position.z/22);if(meadow.x===cx&&meadow.z===cz)return;meadow.x=cx;meadow.z=cz;pruneFlowers16(cx,cz);
  for(let [key,o] of tiles)if(Math.abs(o.userData.x-cx)>2||Math.abs(o.userData.z-cz)>2){scene.remove(o);o.dispose();tiles.delete(key)}
  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
@@ -2750,35 +2750,51 @@ function titleView36(dt,elapsed){
  if(!vista36){
   let x=0,z=0,y=-100;
   for(let i=-960;i<980;i+=24)for(let j=40;j<970;j+=24){let h=height(i,j);if(h>y){x=i;z=j;y=h}}
-  let path=[],safe=-100;
-  for(let k=0;k<=90;k++){
-   let f=k/90,u=x-86+f*62,v=z-392+f*264,h=height(u,v);
-   path.push(h+(h<65?31:16))
+  // Pick a clear dolly track at the edge of a dense stand, once per menu.
+  let grove,score=-Infinity;
+  for(let i=-420;i<=420;i+=14)for(let j=-540;j<=-60;j+=15){
+   const h=height(i,j);
+   if(h>32||shoreDist(i,j)<46||Math.abs(height(i+6,j)-h)>1.4)continue;
+   let grade=0;
+   for(let r of nearby(i,j)){
+    let dx=r.x-i,dz=r.z-j;
+    if(dx> -6&&dx<11&&dz> -6&&dz<5){grade=-10000;break}
+    if(r.type==='tree'&&dz< -6&&dz> -21&&Math.abs(dx)<18)grade+=Math.abs(dx-3)<3?-2:1
+   }
+   if(grade>score){score=grade;grove=[i,j,h]}
   }
-  for(let k=90;k>=0;k--)safe=path[k]=Math.max(safe-3.1,path[k]);
-  for(let k=1;k<=90;k++)path[k]=Math.max(path[k-1]-1.7,path[k]);
-  for(let j=0;j<4;j++)path=path.map((h,k)=>(h*2+(path[k-1]??h)+(path[k+1]??h))*.25);
-  vista36={x,z,y,path}
+  vista36={x,z,y,grove:grove||[0,0,height(0,0)]}
  }
- menuClock36+=dt;
- let f=menuClock36/10,idx=Math.floor(f)%4,u=f%1;
- const {x,z,y,path}=vista36,s=sites33[1],portrait=innerWidth<innerHeight;
+ menuClock36+=Math.min(.15,clock.elapsedTime-(previous36<0?clock.elapsedTime:previous36));previous36=clock.elapsedTime;
+ let f=menuClock36/8,idx=Math.floor(f)%6,u=f%1;
+ const {x,z,y}=vista36,s=sites33[1],portrait=innerWidth<innerHeight;
  if(cut36!==idx){
-  cut36=idx;caption.textContent=['01    /    SKY DISH','02    /    ASCENT','03    /    FROST RIDGE','04    /    GLACIER LAKE'][idx];film.hidden=caption.hidden=false
+  cut36=idx;caption.textContent=['01    /    STILLWATER','02    /    WOODLANDS','03    /    SKY DISH','04    /    THE NARROWS','05    /    FROST RIDGE','06    /    OVER THE PINES'][idx];film.hidden=caption.hidden=false
  }
  film.style.opacity=String(Math.max(0,1-Math.min(u,1-u)*14));
  if(idx===0){
+  let [lx,lz,w,h]=lakes[1];
+  camera.position.set(lx+w*(-12+24*u),-.85+u*1.65,lz+h*15);
+  camera.lookAt(lx-24+u*12,4.4,lz-h*36)
+ }else if(idx===1){
+  let [gx,gz,gh]=vista36.grove;
+  camera.position.set(gx+6*u,gh+2.35+u*.44,gz);
+  camera.lookAt(gx+7-5*u,gh+4.3,gz-25)
+ }else if(idx===2){
   let a=.88+u*.44,rx=Math.cos(a),rz=Math.sin(a),r=portrait?135:107-13*u,k=portrait?0:Math.min(38,innerWidth/innerHeight*19);
   camera.position.set(s.x+r*rz,s.base+35+u*12,s.z+r*rx);camera.lookAt(s.x-k*rx,s.base+36,s.z+k*rz);s.lamp.visible=elapsed%2<.22
- }else if(idx===1){
-  let v=u*89,k=Math.floor(v),px=x-86+u*62,pz=z-392+u*264,h=path[k]+(v-k)*(path[k+1]-path[k]);
-  camera.position.set(px,h+6,pz);camera.lookAt(px+18,h+Math.min(28,(y-h)*.16)+2,pz+112)
- }else if(idx===2){
+ }else if(idx===3){
+  let [lx,lz,w,h]=lakes[2],a=1.96+u*.62;
+  camera.position.set(lx+w*20*Math.cos(a),15-10*u,lz+h*20*Math.sin(a));
+  camera.lookAt(lx+18,1,lz-24)
+ }else if(idx===4){
   let a=2.44+u*.54;
   camera.position.set(x+Math.cos(a)*125,y+39+u*21,z+Math.sin(a)*125);
   camera.lookAt(x+38,y-53,z-71)
  }else{
-  camera.position.set(45+u*21,2.4+u*3,-49);camera.lookAt(50,13,90)
+  let [gx,gz,gh]=vista36.grove;
+  camera.position.set(gx-22+u*36,gh+38+4*u,gz+12-u*28);
+  camera.lookAt(gx+43,gh+6,gz-68)
  }
  sun.position.set(camera.position.x-94.6,camera.position.y+sun.userData.alt,camera.position.z+220);
  sun.target.position.copy(camera.position);sun.target.updateMatrixWorld()
@@ -7200,10 +7216,22 @@ function billow37(){
 function prologue37(beach,preview=false){
  if(film37)return;
  scene37.last=clock.elapsedTime;
- const root=group(beach.x,-3.78,beach.z);root.rotation.y=beach.a;
+ // Isolate the wreck beyond the island's far clip plane. Reveal shore only under black.
+ const root=group(0,-3.78,-8500);
+ const sea=new T.Mesh(new T.PlaneGeometry(5100,5100),waterMat.clone());
+ sea.material.uniforms=waterMat.uniforms;
+ sea.material.transparent=false;sea.material.depthWrite=true;
+ sea.rotation.x=-Math.PI/2;sea.position.y=-.02;root.add(sea);
+ root.rotation.y=.32;
+ 
  if(preview)makeLog37(beach);
  const ship=vessel37(root),foam=new T.MeshBasicMaterial({color:'#d3eeea',transparent:true,opacity:.66,depthWrite:false}),vapor=billow37(),wake=[],pieces=[],glint=new T.PointLight('#ff8c30',0,35);
  root.add(glint);glint.position.set(0,3,32);
+ const surf=new T.MeshBasicMaterial({color:'#e4eef0',transparent:true,opacity:.48,depthWrite:false});
+ const ripple=new T.TorusGeometry(1,.048,5,64);
+ for(let i=0;i<3;i++){let ring=new T.Mesh(ripple,surf);ring.rotation.x=Math.PI/2;
+ ring.position.set(1,.035,27);ring.scale.set(4.1+i*.36,2.7+i*.26,1);root.add(ring)}
+ 
  for(let i=0;i<7;i++)stoneChunk(root,1.3+Math.sin(i*2.1)*3,-.03,27+Math.cos(i*3.1)*1.6,2.3,1.9+(i%3)*.74,2.21,stone,i);
  const bubble=new T.IcosahedronGeometry(1,1),shard=new T.BoxGeometry(.24,.17,.81);
  for(let i=0;i<60;i++){
@@ -7271,7 +7299,7 @@ function scene37(dt){
  else if(t<6.45){from=local(.34,4.42+lift,run-1.42);to=local(0,1.54,run-21)}
  else{from=local((-12.6-impact*1.86)*m,4.6+shake+impact,36+impact*1.5);to=local(0,2.5+impact,31.7)}
  if(t>=10.3){
-  let a=T.MathUtils.smoothstep(t,10.3,12.55);
+  root.visible=false;let a=T.MathUtils.smoothstep(t,10.3,12.55);
   from=new T.Vector3(beach.x,height(beach.x,beach.z)+.49+1.31*a,beach.z);
   to=new T.Vector3(beach.bx,height(beach.bx,beach.bz)+.14,beach.bz);
   if(!f.preview){player.yaw=Math.atan2(beach.x-beach.bx,beach.z-beach.bz);player.pitch=-.48}
