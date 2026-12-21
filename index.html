@@ -590,7 +590,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 23.2.0">v23.2.0</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 23.3.0">v23.3.0</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
@@ -664,7 +664,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v23.2.0" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v23.3.0" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 23</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -711,7 +711,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 #admin42,#skin42{width:min(690px,94vw)}.scroll42{overflow:auto;min-height:0;overscroll-behavior:contain}.d42 label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0}
 #skin42 section{display:grid;grid-template-columns:40% 1fr;min-height:0;gap:15px}#doll42{width:100%;height:100%;min-height:0;object-fit:contain;background:radial-gradient(#41544b,#102022);border-radius:14px}
 .d42 input[type=color]{height:32px;width:64px;padding:2px}.d42 footer{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-#opts42 article{border-top:1px solid #ffffff20;padding:9px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#climate45{padding:14px;background:#102829;border-radius:15px;margin-bottom:14px;line-height:1.55}#climate45 div{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:5px;margin:9px 0}#climate45 button[aria-pressed=true]{border:1px solid currentColor;background:#ffffff13}#climate45 small{color:#bed1ce;display:block}#opts42 article{border-top:1px solid #ffffff20;padding:9px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 #opts42 article strong{margin-right:auto}#ops42{line-height:2.9}#ops42 a{color:#ffcb86}
 @media(max-height:660px){#list42 button{min-height:171px}#inventory #outfit13{display:none!important}.d42 header small{display:none}}
 @media(max-width:600px){#skin42 section{grid-template-columns:32% 1fr}#skin42 label{flex-wrap:wrap}#skin42 input{max-width:112px}}
@@ -736,7 +736,7 @@ dialog.d42#skin42,dialog.d42#admin42{width:min(690px,95vw)!important;max-width:9
 @media(max-height:620px){#inventory #rank,#inventory #guideText,#inventory #storyBar37{display:none!important}#inventory .bag #outfit13{display:none!important}#inventory #quick{margin:2px 0}}
 </style><dialog id="servers42" class="d42"><header><div><small>NORTHBOUND &nbsp; / &nbsp; PUBLIC ISLANDS</small><h2>Servers</h2></div><button data-back42>Back ×</button></header><div id="list42"></div><p style="font-size:12px;margin:10px 0 0;color:#a8bebb">Player hosted · First player opens the island. Private worlds use room codes.</p></dialog>
 <dialog id="skin42" class="d42"><header><h2>Skin</h2><button data-back42>Cancel</button></header><section><canvas width="360" height="580" id="doll42"></canvas><div class="scroll42" id="looks42"></div></section><footer><button id="random42">Shuffle</button><button class="go42" id="save42">Save look</button></footer></dialog>
-<dialog class="d42" id="admin42"><header><h2>Island control</h2><button data-back42>Close</button></header><div class="scroll42"><form id="auth42"><label>Owner PIN <input type="password" maxlength="4" required inputmode="numeric" id="pin42"></label><label>Owner key <input id="key42" type="file" accept=".owner"></label><button class="go42">Unlock</button></form><div id="ops42" hidden><div id="opts42"></div><input id="name42" maxlength="20" placeholder="New island"><select id="type42"><option>PvP</option><option>Peaceful · PvE</option><option>Hardcore</option></select> <button id="add42">Create server</button><br><button class="go42" id="commit42">Apply & copy directory</button> <a target="_blank" rel="noopener" href="https://github.com/charlietomto/northbound/edit/main/servers.json">Publish on GitHub ↗</a><p style="line-height:1.5">Apply sends changes to online hosts. For all players, replace servers.json with the copied text and commit it on GitHub.</p><button id="god42">Toggle admin protection</button> <button id="power42">Toggle admin creative</button></div><p id="status42"></p></div></dialog>
+<dialog class="d42" id="admin42"><header><h2>Island control</h2><button data-back42>Close</button></header><div class="scroll42"><form id="auth42"><label>Owner PIN <input type="password" maxlength="4" required inputmode="numeric" id="pin42"></label><label>Owner key <input id="key42" type="file" accept=".owner"></label><button class="go42">Unlock</button></form><div id="ops42" hidden><div id="climate45"></div><div id="opts42"></div><input id="name42" maxlength="20" placeholder="New island"><select id="type42"><option>PvP</option><option>Peaceful · PvE</option><option>Hardcore</option></select> <button id="add42">Create server</button><br><button class="go42" id="commit42">Apply & copy directory</button> <a target="_blank" rel="noopener" href="https://github.com/charlietomto/northbound/edit/main/servers.json">Publish on GitHub ↗</a><p style="line-height:1.5">Apply sends changes to online hosts. For all players, replace servers.json with the copied text and commit it on GitHub.</p><button id="god42">Toggle admin protection</button> <button id="power42">Toggle admin creative</button></div><p id="status42"></p></div></dialog>
 <main id="menu" class="overlay">
 <div class="landmark"><svg width="60" height="60" viewBox="0 0 80 80" fill="none" stroke="currentColor"><circle cx="40" cy="40" r="32" stroke-dasharray="1 3.19" stroke-width="4"/><circle cx="40" cy="40" r="26"/><path d="M17 53 40 14 63 53 40 39Z" fill="currentColor" stroke="none"/><path d="M31 49 40 64 49 49 40 53Z" fill="currentColor"/></svg><div>NORTHERN TERRITORIES<small>FIELD SEASON &nbsp; / &nbsp; 23</small></div></div>
 <button id="music13" title="Main theme · First Light">Music · On</button><button id="steps12">Steps · Soft</button><button id="quality">Graphics · High</button><details id="credit14"><summary>Audio credits</summary>Propeller plane and birds singing · ezwa / PD Sounds (public domain). Human whistling · TwoWings / Wikimedia Commons (public domain). Signal to Noise, Intervention and The Things That Bind Us Here by <a href="https://www.scottbuckley.com.au/" target="_blank" rel="noopener">Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · playback fades. Fireplace Fire Crackling · SoundsForYou / Pixabay (fallback). <a href="https://freesound.org/people/dobroide/sounds/4211/">Small fire by dobroide</a> via Luanti, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · filtered and looped.</details>
@@ -817,9 +817,56 @@ const year44=[
  ['Summer','#ffe09c',14,0],['Autumn','#ffb374',8,.14],
  ['Winter','#b7e5ff',-6,.65],['Spring','#b2e898',11,.08]
 ];
+let shift45=0,stamp45=0;
+function valid45(n){return Number.isInteger(n)&&n>=0&&n<60}
+function syncSeason45(state){
+ if(!valid45(state.shift45))return;
+ shift45=state.shift45;
+ stamp45=Number.isSafeInteger(state.stamp45)?state.stamp45:0;
+}
+function setSeason45(index,stamp){
+ const day=Math.floor(playSeconds/day44+1e-10);
+ shift45=(index*15-day%60+60)%60;stamp45=stamp;
+ saveGame(false);
+ broadcast({t:'weather45',shift45,stamp45,clock:playSeconds});
+ seasonFeedback45(index)
+}
+function seasonFeedback45(index){
+ const name=year44[index][0];
+ toast(name+' · Day 1 of 15');
+ if($('admin42').open){$('status42').textContent=name+' selected.';seasonPanel45()}
+}
+async function requestSeason45(index){
+ if(!unlock42||!started||!active||roomClosed||!valid45(index)||index>3)return;
+ if(role!=='guest')return setSeason45(index,Math.max(Date.now(),stamp45+1));
+ const id=active.uid,host=conns[0];
+ $('status42').textContent='Waiting for host…';
+ try{
+ let packet=await sign42(JSON.stringify({kind:'season45',id,seed:mapSeed,index,when:Date.now()}));
+ if(!sendPacket(host,{t:'choose45',packet}))throw Error()
+ }catch{$('status42').textContent='Unable to reach host.'}
+}
+async function grantSeason45(packet,c){
+ if(!packet||typeof packet.msg!=='string'||packet.msg.length>300||typeof packet.sig!=='string'||packet.sig.length>120||!await verify42(packet))return;
+ const a=JSON.parse(packet.msg);
+ if(role!=='host'||!started||!conns.includes(c)||!c.ready||a.kind!=='season45'||a.id!==active?.uid||a.seed!==mapSeed||!valid45(a.index)||a.index>3||!Number.isSafeInteger(a.when)||a.when<=stamp45||Math.abs(Date.now()-a.when)>60000)return;
+ setSeason45(a.index,a.when)
+}
+function seasonPanel45(){
+ let zone=$('climate45');zone.replaceChildren();
+ if(!started||!active||roomClosed){zone.textContent='Enter a world to change its season.';return}
+ let cal=calendar44(playSeconds),label=document.createElement('b');
+ label.textContent='World season · '+year44[cal.index][0]+' · Day '+cal.number+'/15';zone.append(label);
+ let row=document.createElement('div');zone.append(row);
+ year44.forEach(([name,tint],i)=>{
+  let b=document.createElement('button');b.textContent=name;b.style.color=tint;b.setAttribute('aria-pressed',String(cal.index===i));
+  b.onclick=()=>requestSeason45(i);row.append(b)
+ });
+ let hint=document.createElement('small');hint.textContent='Applies immediately to everyone. Starts day 1 and keeps the time of day.';zone.append(hint)
+}
 function calendar44(seconds){
  const day=Math.floor(Math.max(0,seconds)/day44+1e-10);
- return {index:Math.floor(day/15)%4,number:day%15+1,day}
+ const shifted=day+shift45;return {index:Math.floor(shifted/15)%4,number:shifted%15+1,day:shifted,worldDay:day}
 }
 function createEnvironment(worldSeed=0,island=false,mobile=false){
 let seed=worldSeed||948572;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -4150,8 +4197,8 @@ const particles=[];const chipGeo=new T.BoxGeometry(.074,.042,.032);
 function hitParticles(r){for(let i=0;i<19;i++){let o=mesh(chipGeo,r.type==='tree'?wood:stone);o.scale.setScalar(1+rand()*2);o.rotation.set(rand()*6,rand()*6,rand()*6);o.position.set(r.x+(rand()-.5)*.8,hereY(r.x,r.z)+1+rand(),r.z+(rand()-.5)*.8);particles.push({o,v:new T.Vector3((rand()-.5)*3,rand()*3,(rand()-.5)*3),life:.7})}}
 function updateParticles(dt){for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;p.v.y-=9*dt;p.o.position.addScaledVector(p.v,dt);p.o.rotation.x+=dt*4;if(p.life<=0){scene.remove(p.o);particles.splice(i,1)}}}
 
-function snapshot(){return {regrow41:restock41,piles33:[...piles33.values()].map(v=>v.p),supply29:saveAir29(),rig29:rigState31(rig29),west31:rigState31(west31),fallen:[...bodies15.values()].map(o=>o.body),renew:resources.filter(r=>r.reopen).map(r=>[r.id,r.reopen]),containers,builds:builds.map(({obj,...b})=>({...b,open:!!obj.userData.open})),hits:resources.filter(r=>r.hit&&!removed.has(r.id)).map(r=>[r.id,r.hp]),removed:[...removed],animals:animals.map(a=>({id:a.id,x:a.x,z:a.z,hp:a.hp,dead:a.dead,angle:a.angle}))}}
-function applyWorld(s){Object.assign(restock41,s.regrow41||{});for(let id of piles33.keys())clear33(id);for(let p of s.piles33||[])place33(p,true);containers=s.containers||{};restoreRig31(rig29,s.rig29);restoreRig31(west31,s.west31);restoreAir29(s.supply29);for(let o of s.fallen||[])install15(o,containers[o.id]||{},true);for(const b of builds)scene.remove(b.obj);builds.length=0;fires.length=0;for(const r of resources)if(removed.has(r.id))r.mineral?r.obj.visible=true:showResource(r,true);removed.clear();for(let r of resources)if(r.clear36)removed.add(r.id);for(const id of s.removed||[])remove(id);for(let [id,t] of s.renew||[]){let r=resources.find(v=>v.mineral&&v.id===id);if(r)r.reopen=t}for(let [id,hp] of s.hits||[]){const r=resources.find(o=>o.id===id);if(r&&hp>0){r.hp=hp;r.hit=true}}for(const b of s.builds||[])addBuild(b);for(const a of s.animals||[]){const local=animals.find(x=>x.id===a.id);if(local){Object.assign(local,a);if(local.dead)scene.remove(local.obj)}}}
+function snapshot(){return {shift45,stamp45,regrow41:restock41,piles33:[...piles33.values()].map(v=>v.p),supply29:saveAir29(),rig29:rigState31(rig29),west31:rigState31(west31),fallen:[...bodies15.values()].map(o=>o.body),renew:resources.filter(r=>r.reopen).map(r=>[r.id,r.reopen]),containers,builds:builds.map(({obj,...b})=>({...b,open:!!obj.userData.open})),hits:resources.filter(r=>r.hit&&!removed.has(r.id)).map(r=>[r.id,r.hp]),removed:[...removed],animals:animals.map(a=>({id:a.id,x:a.x,z:a.z,hp:a.hp,dead:a.dead,angle:a.angle}))}}
+function applyWorld(s){syncSeason45(s);Object.assign(restock41,s.regrow41||{});for(let id of piles33.keys())clear33(id);for(let p of s.piles33||[])place33(p,true);containers=s.containers||{};restoreRig31(rig29,s.rig29);restoreRig31(west31,s.west31);restoreAir29(s.supply29);for(let o of s.fallen||[])install15(o,containers[o.id]||{},true);for(const b of builds)scene.remove(b.obj);builds.length=0;fires.length=0;for(const r of resources)if(removed.has(r.id))r.mineral?r.obj.visible=true:showResource(r,true);removed.clear();for(let r of resources)if(r.clear36)removed.add(r.id);for(const id of s.removed||[])remove(id);for(let [id,t] of s.renew||[]){let r=resources.find(v=>v.mineral&&v.id===id);if(r)r.reopen=t}for(let [id,hp] of s.hits||[]){const r=resources.find(o=>o.id===id);if(r&&hp>0){r.hp=hp;r.hit=true}}for(const b of s.builds||[])addBuild(b);for(const a of s.animals||[]){const local=animals.find(x=>x.id===a.id);if(local){Object.assign(local,a);if(local.dead)scene.remove(local.obj)}}}
 let active=null,sessionId='',joining=false;
 player.thirst=100;
 const readSave=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
@@ -4374,7 +4421,15 @@ if(['feed41','round41','say41'].includes(d.t))return packets41(d,c,server);if(d.
   if(server){d.id=id;d.p.owner=c.owner}
   avatar(id,d.p);if(server)broadcast(d,c);return
  }
+ if(d.t==='choose45'){if(server)grantSeason45(d.packet,c).catch(()=>{});return}
+ if(d.t==='weather45'){
+  if(!server&&c===conns[0]&&valid45(d.shift45)&&Number.isFinite(d.clock)&&d.clock>=0){
+   playSeconds=d.clock;syncSeason45(d);seasonFeedback45(calendar44(playSeconds).index);if(open41)saveGame(false)
+  }
+  return
+ }
  if(d.t==='animals'){
+ if(!server&&c===conns[0])syncSeason45(d);
  if(!server&&Number.isFinite(d.clock)&&Math.abs(d.clock-playSeconds)>1)playSeconds=d.clock;
   if(!server&&Array.isArray(d.a))for(const a of d.a.slice(0,animals.length)){
    if(!a||![a.x,a.z,a.angle].every(Number.isFinite))continue;
@@ -4537,7 +4592,7 @@ let now=performance.now(),t=now-116,q=r.samples;
  if(peer&&conns.length&&!roomClosed){
  networkClock+=dt;lastWorld+=dt;
  if(networkClock>=.05){networkClock%=.05;broadcast({t:'pos',id:peer.id,p:{look42:my42,stamp:performance.now(),x:player.x,y:player.y,z:player.z,yaw:player.yaw,pitch:player.pitch,work:swing,item:hand.visible?equipped:"",duck:!!low19(),...voiceState14(),pack:bagTier14(),armor:wearing13('aegis')?3:wearing13('plot')?2:wearing13('plate')?1:0,owner:exp.owner,alive:player.hp>0,riding:!!ride&&!seat12,seat:seat12,craft:ride?.id,rest:sleeping?.id}})}
- if(role==='host'&&lastWorld>.3){lastWorld=0;broadcast({t:'animals',clock:playSeconds,a:animals.filter(a=>!a.dead).map(a=>({id:a.id,x:a.x,z:a.z,angle:a.angle,speed:a.speed||0,rush:!!a.rush}))})}
+ if(role==='host'&&lastWorld>.3){lastWorld=0;broadcast({t:'animals',shift45,stamp45,clock:playSeconds,a:animals.filter(a=>!a.dead).map(a=>({id:a.id,x:a.x,z:a.z,angle:a.angle,speed:a.speed||0,rush:!!a.rush}))})}
  }
  guardFrame(dt)
 }
@@ -6138,7 +6193,7 @@ function winter(dt,t,h,warming){
  if(shown44!==cal.day){
   const hud=$('season44');hud.style.color=tint;
   hud.innerHTML=season+'<span>Day '+cal.number+'/15</span>';
-  hud.title='World day '+(cal.day+1)+' · Next season: '+year44[(cal.index+1)%4][0];
+  hud.title='World day '+(cal.worldDay+1)+' · Next season: '+year44[(cal.index+1)%4][0];
   if(shown44===cal.day-1&&cal.day>0&&cal.number===1)toast(season+' begins'+(cal.index===2?' · Stay warm near a fire':''));
   shown44=cal.day;
  }
@@ -7850,7 +7905,41 @@ function station41(g,k){
  }
 }
 const ink41=mat('#25414b');
-function model41(k){
+import library45 from './field-models45.js';
+const models45=new Map();
+function side45(k){
+ const [colors,parts]=library45;
+ if(!models45.has(k)){
+  const body=new T.Group(),palette=colors.map(c=>new T.Color('#'+c));
+  const finish=mat(0xffffff,{vertexColors:true,metalness:.36,roughness:.48,flatShading:true});
+  for(let [name,[n,b64]] of Object.entries(parts[k])){
+   const bytes=Uint8Array.from(atob(b64),q=>q.charCodeAt(0)),buf=new DataView(bytes.buffer);
+   const coords=[],color=[],index=[];
+   for(let i=0;i<7*n;i+=7){
+    coords.push(buf.getInt16(i,true)*.0001,buf.getInt16(i+2,true)*.0001,buf.getInt16(i+4,true)*.0001);
+    const c=palette[bytes[i+6]];color.push(c.r,c.g,c.b)
+   }
+   for(let i=n*7;i<bytes.length;i+=2)index.push(buf.getUint16(i,true));
+   const geo=new T.BufferGeometry();
+   geo.setAttribute('position',new T.Float32BufferAttribute(coords,3));
+   geo.setAttribute('color',new T.Float32BufferAttribute(color,3));
+   geo.setIndex(index);geo.computeVertexNormals();
+   const piece=mesh(geo,finish,body);piece.name=name
+  }
+  models45.set(k,body)
+ }
+ const g=models45.get(k).clone(),slide=g.getObjectByName('slide');
+ if(inv.dot){
+  part(slide,dark,0,.18,-.087,.092,.017,.103);
+  for(let side of [-1,1])part(slide,iron,side*.039,.209,-.08,.012,.06,.02);
+  part(slide,dark,0,.239,-.08,.09,.009,.02);
+  ellipsoid(slide,0,.211,-.08,.004,.004,.004,amber)
+ }
+ if(inv.mag)g.getObjectByName('magazine').scale.y=1.19;
+ for(let j=0;j<(exp.tune41?.[k]||0);j++)part(slide,j===2?gold:cream,0,.17,-.135-.013*j,.046,.006,.007);
+ return g
+}
+function model41(k){if(k==='junk41'||k==='hawk41')return side45(k);
  let {kind,tier,len}=guns41[k],g=new T.Group(),slide=new T.Group(),mag=new T.Group();
  slide.name='slide';mag.name='magazine';g.add(slide,mag);
  let pistol=kind==='p',smg=kind==='s',hunt=kind==='h',raw=!tier;
@@ -7993,7 +8082,7 @@ function object41(k){
  return g
 }
 function init41(){
- initGear41();forest41();for(let [k,d] of Object.entries(guns41))rank20.set(k,d.tier+1+(d.kind==='h'||d.kind==='a'?1:0));for(let k of prints41)rank20.set('bp41_'+k,Math.max(1,rankOf20(k)));rack30.push(...Object.keys(guns41));
+ initGear41();forest41();for(let [k,d] of Object.entries(guns41))rank20.set(k,d.tier+1+(d.kind==='h'||d.kind==='a'?1:0));for(let k of prints41)rank20.set('bp41_'+k,Math.max(1,rankOf20(k)));rack30.unshift('junk41','hawk41','gun');rack30.push(...Object.keys(guns41).filter(k=>guns41[k].kind!=='p'));
  $('guest41').onclick=()=>{playerName14='Guest '+Math.floor(1000+Math.random()*9000);sessionStorage.setItem('guest41',playerName14);$('name14').close();profile14()};
 
  $('tape41').innerHTML='<b></b>';
@@ -8158,7 +8247,7 @@ async function verify42({msg,sig}){
  let key=await crypto.subtle.importKey('jwk',public42,algorithm42,false,['verify']);
  return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,Uint8Array.from(atob(sig),s=>s.charCodeAt(0)),enc42.encode(msg))
 }
-function controls42(){
+function controls42(){seasonPanel45();
  let d=$('opts42');d.replaceChildren();
  edit42.forEach((s,i)=>{
  let row=document.createElement('article'),title=document.createElement('strong');title.textContent=s.name;row.append(title);
