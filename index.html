@@ -590,7 +590,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 23.0">v23.0</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 23.0.1">v23.0.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
@@ -664,7 +664,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v23.0" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v23.0.1" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 23</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -2417,7 +2417,7 @@ function portrait13(){
  let parts={},layer=k=>{let b=new T.Group();hero.add(b);return parts[k]=b};
  let coat=layer('coat'),hood=layer('hood'),gloves=layer('mitts'),legs=layer('leggings'),feet=layer('boots'),liner=layer('liner');
  const wool=mat('#d1bd98'),hide=mat('#985b34',{map:wood.map}),teal=mat('#496471'),slate=mat('#313843'),amber=mat('#d89548');
- rig.cloth.color.set('#66665d');
+ style42(hero,rig,my42);
  ellipsoid(hood,0,1.75,.035,.237,.241,.249,wool);
  ellipsoid(coat,0,1.157,0,.319,.386,.216,hide);ellipsoid(liner,0,1.44,0,.26,.124,.234,teal);
  part(coat,rim,0,1.16,-.223,.012,.51,.014);
@@ -7565,7 +7565,7 @@ function ready41(){
    if(restored.down){down41=true;player.hp=0;$('respawn').hidden=true;$('death').hidden=false;document.exitPointerLock?.()}
   }
   training42=Date.now()<round41;
-  if(training42){let b=huts42[0],a=b.rot+(Math.random()-.5)*1.25;let x=b.x+12*Math.sin(a),z=b.z+12*Math.cos(a);Object.assign(player,{x,z,y:height(x,z)+1.8,yaw:a});Object.assign(inv,{ammo:999,ash41:1,longRound:999});autoPin('ash41')}
+  if(training42){let b=huts42[0]||{x:0,z:0,rot:0},a=b.rot+(Math.random()-.5)*1.25;let x=b.x+12*Math.sin(a),z=b.z+12*Math.cos(a);Object.assign(player,{x,z,y:height(x,z)+1.8,yaw:a});Object.assign(inv,{ammo:999,ash41:1,longRound:999});autoPin('ash41')}
   equip(inv.gun?'gun':'');updateUI();delay29=38;
  }
  recovered41=null;
@@ -7965,7 +7965,7 @@ const vistas42=[],photos42=[];
 function places42(){
  // Construct timber refuges at real sites in this seed. Floor follows the highest corner.
  for(let i=0;i<5;i++){
-  let [lx,lz]=lakes[[0,2,1,3,4][i]],x=lx,z=lz,best=Infinity;
+  let [lx,lz]=(lakes[[0,2,1,3,4][i]]||[[-430,-310],[410,-360]][i-3]),x=lx,z=lz,best=Infinity;
   for(let a=0;a<48;a++)for(let d=20;d<150;d+=4){
    let u=lx+d*Math.cos(a*.131),v=lz+d*Math.sin(a*.131),y=height(u,v);
    if(y<.3||shoreDist(u,v)<14||nearby(u,v).some(r=>Math.hypot(u-r.x,v-r.z)<5)||builds.some(b=>Math.hypot(b.x-u,b.z-v)<7))continue;
@@ -8012,7 +8012,7 @@ function places42(){
  }
 }
 function snap42(){
- if(started||trial30||!vista36||photos42.length>=5||!$('servers42').open)return;
+ if(started||trial30||!vista36||photos42.length>=vistas42.length||!$('servers42').open)return;
  let i=photos42.length,[eye,at]=vistas42[i],s=sites33[1];
  if(i===1){eye=[s.x+35,s.base+29,s.z-46];at=[s.x,s.base+19,s.z];s.g.visible=true}
  if(i===4){let {x,y,z}=vista36;eye=[x+56,y+34,z+113];at=[x,y-6,z]}
@@ -8126,7 +8126,7 @@ async function publish42(){
  await accept42(pack,true)
 }
 function initialize42(){
- places42();
+ try{places42()}catch(e){console.warn('Refuge unavailable',e)}
  for(let b of document.querySelectorAll('[data-back42]'))b.onclick=()=>b.closest('dialog').close();
  $('enter42').onclick=()=>{cards42();$('servers42').showModal();fetch42()};
  $('buildTag').onclick=()=>{let now=Date.now();if(now-at42>2000)taps42=0;at42=now;if(++taps42>=5){taps42=0;openAdmin42()}};
