@@ -590,7 +590,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 23.0.1">v23.0.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 23.0.2">v23.0.2</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
@@ -664,7 +664,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v23.0.1" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v23.0.2" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 23</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -717,7 +717,24 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 @media(max-width:600px){#skin42 section{grid-template-columns:32% 1fr}#skin42 label{flex-wrap:wrap}#skin42 input{max-width:112px}}
 </style>
 <div id="loading"><svg viewBox="0 0 240 200"><defs><radialGradient id="t42" cx=".28" cy=".2" r=".8"><stop stop-color="#ff9957"/><stop offset=".6" stop-color="#ed4936"/><stop offset="1" stop-color="#962334"/></radialGradient></defs><ellipse cx="120" cy="184" rx="88" ry="9" fill="#071919"/><path d="M66 144L40 177H88L94 143M160 144L188 177H145L133 143" stroke="#291d19" stroke-width="10" stroke-linejoin="round" fill="#9c674b"/><path d="M113 46C34 8 4 120 62 154Q118 189 179 153C232 104 194 13 113 46" fill="url(#t42)" stroke="#421f1c" stroke-width="5"/><path fill="#71ad4e" stroke="#1b482d" stroke-width="4" d="M115 42Q111 21 135 8L142 17L126 39L170 30L137 51L151 67L111 51L71 67L93 45L61 29Z"/><g fill="#391d22"><ellipse cx="87" cy="96" rx="8" ry="12"/><ellipse cx="150" cy="96" rx="8" ry="12"/></g><path d="M102 113Q117 133 135 111" fill="none" stroke="#481e23" stroke-width="6" stroke-linecap="round"/><path d="M66 68L57 77" stroke="#ffcb89" stroke-width="8" stroke-linecap="round"/></svg>Why did the tomato fall behind?<br>It couldn’t ketchup.<small>LOADING THE ISLAND…</small></div>
-<dialog id="servers42" class="d42"><header><div><small>NORTHBOUND &nbsp; / &nbsp; PUBLIC ISLANDS</small><h2>Servers</h2></div><button data-back42>Back ×</button></header><div id="list42"></div><p style="font-size:12px;margin:10px 0 0;color:#a8bebb">Player hosted · First player opens the island. Private worlds use room codes.</p></dialog>
+<style>
+dialog.d42#servers42{width:min(1010px,96vw)!important;max-width:96vw!important}
+dialog.d42#skin42,dialog.d42#admin42{width:min(690px,95vw)!important;max-width:95vw!important}
+.d42 header{margin:0!important;padding:0!important}.d42 h2{line-height:1!important}#list42 b{align-self:flex-start}
+#list42 button{min-height:clamp(164px,29vh,235px)}
+#inventory.panel:not([hidden]){display:flex!important;flex-direction:column;box-sizing:border-box;padding:clamp(9px,1.7vh,19px)!important;height:94dvh!important}
+#inventory.panel .workspace{flex:1 1 0;grid-template-rows:minmax(0,1fr);margin:7px 0!important}
+#inventory.panel .workspace>div{box-sizing:border-box;max-height:100%}
+#inventory .catalog{overflow:hidden}#inventory #recipes{max-height:calc(100% - 72px)}
+#inventory #outfit13{overflow:auto}#inventory #filter21{overflow:auto;max-height:45px;flex-shrink:0}
+#inventory .bag #resources{min-height:48px!important}
+#inventory.drag42 #resources,#inventory.drag42 #recipes{overflow-y:hidden!important}
+#inventory #guideText{margin:2px 0}#inventory .panelhead h2{margin:3px 0}
+#inventory .bag #gearUse{flex-shrink:0}#inventory .bag #resources button{touch-action:none}
+@media(min-width:951px){#list42:has(button:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}#list42:has(button:nth-child(5):last-child) button{grid-column:span 2}#list42:has(button:nth-child(5):last-child) button:nth-child(n+4){grid-column:span 3}}
+@media(max-width:950px){body:not(.touch) #inventory.panel .workspace{grid-template-rows:minmax(0,2fr) minmax(0,1fr)}body:not(.touch) #inventory.panel .catalog{overflow-y:auto!important}body:not(.touch) #inventory.panel .catalog #recipes{max-height:none}}
+@media(max-height:620px){#inventory #rank,#inventory #guideText,#inventory #storyBar37{display:none!important}#inventory .bag #outfit13{display:none!important}#inventory #quick{margin:2px 0}}
+</style><dialog id="servers42" class="d42"><header><div><small>NORTHBOUND &nbsp; / &nbsp; PUBLIC ISLANDS</small><h2>Servers</h2></div><button data-back42>Back ×</button></header><div id="list42"></div><p style="font-size:12px;margin:10px 0 0;color:#a8bebb">Player hosted · First player opens the island. Private worlds use room codes.</p></dialog>
 <dialog id="skin42" class="d42"><header><h2>Skin</h2><button data-back42>Cancel</button></header><section><canvas width="360" height="580" id="doll42"></canvas><div class="scroll42" id="looks42"></div></section><footer><button id="random42">Shuffle</button><button class="go42" id="save42">Save look</button></footer></dialog>
 <dialog class="d42" id="admin42"><header><h2>Island control</h2><button data-back42>Close</button></header><div class="scroll42"><form id="auth42"><label>Owner PIN <input type="password" maxlength="4" required inputmode="numeric" id="pin42"></label><label>Owner key <input id="key42" type="file" accept=".owner"></label><button class="go42">Unlock</button></form><div id="ops42" hidden><div id="opts42"></div><input id="name42" maxlength="20" placeholder="New island"><select id="type42"><option>PvP</option><option>Peaceful · PvE</option><option>Hardcore</option></select> <button id="add42">Create server</button><br><button class="go42" id="commit42">Apply & copy directory</button> <a target="_blank" rel="noopener" href="https://github.com/charlietomto/northbound/edit/main/servers.json">Publish on GitHub ↗</a><p style="line-height:1.5">Apply sends changes to online hosts. For all players, replace servers.json with the copied text and commit it on GitHub.</p><button id="god42">Toggle admin protection</button> <button id="power42">Toggle admin creative</button></div><p id="status42"></p></div></dialog>
 <main id="menu" class="overlay">
@@ -8016,10 +8033,16 @@ function snap42(){
  let i=photos42.length,[eye,at]=vistas42[i],s=sites33[1];
  if(i===1){eye=[s.x+35,s.base+29,s.z-46];at=[s.x,s.base+19,s.z];s.g.visible=true}
  if(i===4){let {x,y,z}=vista36;eye=[x+56,y+34,z+113];at=[x,y-6,z]}
+ if(i===1){eye=[rig29.x+10,rig29.y+6,rig29.z+12];at=[rig29.x,rig29.y+4,rig29.z];rig29.obj.visible=true}
+ if(i===3){eye=[s.x+84,s.base+54,s.z-104];at=[s.x,s.base+32,s.z];s.g.visible=true}
  let c=camera.clone();c.position.set(...eye);c.lookAt(...at);c.fov=52;c.aspect=1.5;c.updateProjectionMatrix();
  let rt=new T.WebGLRenderTarget(450,300);rt.texture.colorSpace=T.SRGBColorSpace;
  let data=new Uint8Array(450*300*4);
- renderer.setRenderTarget(rt);try{renderer.render(scene,c);renderer.readRenderTargetPixels(rt,0,0,450,300,data)}finally{renderer.setRenderTarget(null);rt.dispose()}
+ let home=camera.position.clone(),oldSky=sky.position.clone(),swaps=[];
+ camera.position.copy(c.position);landscape21();sky.position.copy(c.position);
+ for(let item of clusters){swaps.push([item.inst,item.inst.visible]);item.inst.visible=Math.hypot(c.position.x-item.x,c.position.z-item.z)<item.limit}
+ for(let h of huts42){swaps.push([h.g,h.g.visible]);h.g.visible=true}
+ renderer.setRenderTarget(rt);try{renderer.render(scene,c);renderer.readRenderTargetPixels(rt,0,0,450,300,data)}finally{renderer.setRenderTarget(null);rt.dispose();camera.position.copy(home);sky.position.copy(oldSky);landscape21();for(let [o,v] of swaps)o.visible=v}
  let cv=document.createElement('canvas');cv.width=450;cv.height=300;let ctx=cv.getContext('2d'),img=ctx.createImageData(450,300);
  for(let j=0;j<300;j++)img.data.set(data.subarray(j*1800,j*1800+1800),(299-j)*1800);
  ctx.putImageData(img,0,0);photos42.push(cv.toDataURL('image/jpeg',.84));for(let el of document.querySelectorAll('[data-photo="'+i+'"]'))el.src=photos42[i]
@@ -8164,7 +8187,7 @@ init41();initialize42();hand.visible=false;player.y=height(player.x,player.z)+1.
   for(let s of sites33)if(!started)s.g.visible=camera.position.distanceToSquared(s.g.position)<(s.dish?680:250)**2;
   if(lowQuality&&!underground&&camera.position.y>=-60)scene.fog.density=Math.max(scene.fog.density,started?.0046:.0032);
  }
- snap42();renderer.render(scene,camera);
+ for(let o of huts42)o.g.visible=camera.position.y>-60&&o.g.position.distanceToSquared(camera.position)<(lite40?300:640)**2;snap42();renderer.render(scene,camera);
  if(meter40){
   n40++;
   if(paint21-at40>=1250){meter40.textContent=(lite40?'Lite · ':'')+Math.round(n40*1000/(paint21-at40))+' FPS · '+renderer.domElement.width+'×'+renderer.domElement.height+' · '+renderer.info.render.calls+' draws';n40=0;at40=paint21}
