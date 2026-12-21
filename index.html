@@ -590,7 +590,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.3">v21.3</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.3.1">v21.3.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
@@ -664,7 +664,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v21.3" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v21.3.1" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 21</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -1612,6 +1612,10 @@ const gear=['axe','pike','pick','gun','hammer',null];
 const iron=mat('#55616a',{roughness:.36,metalness:.46}),dark=mat('#23282a'),rust=mat('#a35c35',{map:stone.map}),gold=mat('#edb653',{roughness:.4,metalness:.32}),linen=mat('#bfb394');
 function part(g,m,x,y,z,w,h,d){let o=box(w,h,d,m,g);o.position.set(x,y,z);return o}
 function rod(g,m,a,b,r,r2=r){const v=new T.Vector3(...a),d=new T.Vector3(...b).sub(v),o=mesh(new T.CylinderGeometry(r2,r,d.length(),9),m,g);o.position.copy(v).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
+const static40=[];
+function landmark40(x,y,z,reach=330){
+ const g=group(x,y,z);if(lite40){static40.push({g,reach});visibleOnly36(g)}return g
+}
 function group(x,y,z){const g=new T.Group();scene.add(g);g.position.set(x,y,z);return g}
 const ruins=[[-12,23,'Sawmill'],[108,-48,'Pump station'],[-118,-62,'Mine'],[50,148,'Hunting lodge'],[-201,103,'Watchtower'],[201,61,'Depot'],[-44,-218,'Outpost'],[327,-231,'Hill village'],[-332,317,'Fort']];
 const finds=[],walls=[];
@@ -1633,7 +1637,7 @@ function twig(x,z,id){
 for(let i=0;i<8;i++)twig(-5+Math.sin(i*2.4)*i*.67,-2.9+i*.95,'start'+i);
 for(let i=0;i<240;i++){let x=Math.sin(47*i)*((i%40)*5+8),z=Math.cos(i*13)*((i%29)*6+10);if(Math.hypot(x-55,z+40)>44)twig(x,z,'stick'+i)}
 for(const [i,[x,z]] of ruins.entries()){
- const y=height(x,z),g=group(x,y,z);
+ const y=height(x,z),g=landmark40(x,y,z);
  function wall(dx,dz,w,d,h,m=stone){
  part(g,m,dx,h/2-.65,dz,w,h+1.3,d);walls.push({x:x+dx,z:z+dz,w,d})}
  wall(0,3,7,.5,2.4);wall(-3,0,.5,6,1.4);wall(3,1,.5,4,.9);
@@ -2949,7 +2953,7 @@ function excursions33(){
 }
 function explore33(dt){
  for(let s of sites33){
-  s.g.visible=!underground&&dist(s)<(s.dish?(touch?600:1050):(touch?245:480));
+  s.g.visible=!underground&&dist(s)<(s.dish?(touch||lite40?600:1050):(touch||lite40?245:480));
   if(s.g.visible&&s.dish){s.dish.rotation.y=.23*Math.sin(playSeconds*.032);s.lamp.visible=playSeconds%2<.24}if(s.g.visible&&s.hub)s.hub.rotation.z+=dt*.32;
   if(!underground&&player.hp>0&&dist(s)<12){
    let seen=exp.visits33??={};if(seen[s.id])continue;
@@ -4558,7 +4562,7 @@ for(const [idx,x0] of [0,-142,142,-292,292].entries()){
  if(idx===1||idx===2){for(let j=218;j<392;j+=2)if(height(x0,j)>height(x0,z))z=j}
  let x=x0;for(let i=0;i<30;i++){let px=x0+(i%2?1:-1)*Math.ceil(i/2)*2;if((idx!==1&&idx!==2||height(px,z)>=115)&&!nearby(px,z).some(r=>Math.hypot(r.x-px,r.z-z)<4)){x=px;break}}
 if(idx===1||idx===2){for(let u=x0-86;u<x0+86;u+=3)for(let v=252;v<410;v+=3)if(height(u,v)>height(x,z)&&!nearby(u,v).some(r=>Math.hypot(u-r.x,v-r.z)<4)){x=u;z=v}}
- const y=height(x,z),g=group(x,y,z),tunnel=group(x,0,z),nodes=[],c={high:(idx===1||idx===2)&&y>=115,idx,x,z,y,g,tunnel,nodes};shafts.push(c);tunnel.visible=false;
+ const y=height(x,z),g=landmark40(x,y,z,248),tunnel=group(x,0,z),nodes=[],c={high:(idx===1||idx===2)&&y>=115,idx,x,z,y,g,tunnel,nodes};shafts.push(c);tunnel.visible=false;
 // A connected set of chambers, with a second route through a few ridges.
  // Broken rock shelf with a dark opening and a scree apron.
  const void13=new T.MeshBasicMaterial({color:'#05090a'});
@@ -5803,7 +5807,7 @@ function help21(){
 const signals=[[-25,48],[115,116]].map(([x,z],i)=>{
  // Keep the foot of the tower clear even where the forest is dense.
  for(let j=0;j<90&&nearby(x,z).some(r=>r.type!=='berry'&&Math.hypot(x-r.x,z-r.z)<r.rad+1.6);j++){x+=1.3*Math.sin(j*1.1);z+=1.2*Math.cos(j*.8)+.22}
- let y=height(x,z),g=group(x,y,z),h=i?26:31;
+ let y=height(x,z),g=landmark40(x,y,z,490),h=i?26:31;
 for(let side of [-1,1]){
  rod(g,iron,[0,-2,side*1.35],[0,h,0],.115,.05);
  for(let j=0;j<h;j+=2)for(let t of [-1,1])rod(g,j%4?oxide:iron,[0,j,side*1.35*(1-j/h)],[t*.68*(1-j/h),j+2,0],.036)
@@ -6572,7 +6576,7 @@ function rigState31(b){return {oil:b.oil,sun29:b.sun29,input29:b.input29}}
 function restoreRig31(b,v){b.oil=clamp(Number(v?.oil)||0,0,12);b.input29=v?.input29||null;b.sun29=v?.sun29||null}
 
 function yard29(){for(const rig29 of rigs31){let beam29=rig29.beam=new T.Group(),pumpRod29=rig29.piston=new T.Group();
- let g=group(rig29.x,rig29.y,rig29.z);rig29.obj=g;g.add(beam29,pumpRod29);beam29.position.y=5.1;
+ let g=landmark40(rig29.x,rig29.y,rig29.z,395);rig29.obj=g;g.add(beam29,pumpRod29);beam29.position.y=5.1;
  part(g,stone,0,-.36,0,9,.9,4);
  for(let z of [-1,1]){
   for(let x of [-1.6,1.6])rod(g,rust,[x,.1,z],[0,5,z*.52],.16);
@@ -6589,7 +6593,7 @@ function yard29(){for(const rig29 of rigs31){let beam29=rig29.beam=new T.Group()
  for(let i=0;i<3;i++){part(g,rust,1.2+i*.68,.48,1.53,.61,.94,.52);part(g,cream,1.2+i*.68,.59,1.8,.57,.13,.04)}}
  for(let [i,x,z] of [[1,-252,-113],[2,462,94],[3,657,-369]]){
   if(shoreDist(x,z)<44)continue;
-  let y=height(x,z),g=group(x,y,z);
+  let y=height(x,z),g=landmark40(x,y,z);
   for(let s of [-1,1])for(let t of [-1,1]){
    part(g,bark,s*2,3,t*2,.24,10,.24);
    for(let h of [0,2.5])rod(g,wood,[2*s,h,2*t],[-2*s,h+2.55,2*t],.089);
@@ -7432,9 +7436,12 @@ if(!island)$('preview37').hidden=$('tour37').hidden=true;
 excursions33();mineLoot36();scatter30();
 yard29();field36();dial29([]);
 hand.visible=false;player.y=height(player.x,player.z)+1.8;updateUI();$('loading').hidden=true;function frame(){requestAnimationFrame(frame);let real21=clock.getDelta();scale21(real21);let dt=Math.min(real21,.05);if(!(started&&role==='solo'&&!$('menu').hidden))tick+=dt;update(dt,tick);if(trial30){hand.visible=!view35;fly(dt)}gearPose29(dt);notice30();drawItem(dt);if(lite40?(!started||film37||!paused||performance.now()-paint21>125):(!touch||film37||started&&!paused||performance.now()-paint21>95)){paint21=performance.now();
- if(lite40&&lowQuality){
+ if(lite40){
+  const eye=camera.position;
+  for(let {g,reach} of static40)g.visible=eye.y>=-60&&eye.distanceToSquared(g.position)<(lowQuality?reach:780)**2;
+  if(!started)for(let a of animals)a.obj.visible=eye.distanceToSquared(a.obj.position)<105**2;
   for(let s of sites33)if(!started)s.g.visible=camera.position.distanceToSquared(s.g.position)<(s.dish?680:250)**2;
-  if(!underground&&camera.position.y>=-60)scene.fog.density=Math.max(scene.fog.density,started?.0046:.0032);
+  if(lowQuality&&!underground&&camera.position.y>=-60)scene.fog.density=Math.max(scene.fog.density,started?.0046:.0032);
  }
  renderer.render(scene,camera);
  if(meter40){
