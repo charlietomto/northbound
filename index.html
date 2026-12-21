@@ -590,12 +590,12 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 
 
 
-<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.2.1">v21.2.1</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
+<div id="risk35" hidden role="alert"></div><div id="buildTag" aria-label="Game version 21.2.2">v21.2.2</div><style>#rack30,#sky30{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;font:600 14px system-ui;color:#fff4d7;background:#101d20e0;padding:10px 15px;border-radius:20px;text-align:center;max-width:95vw;width:max-content}#rack30 button{touch-action:none;padding:9px 14px;border-radius:14px;margin:3px}#look30{display:block;letter-spacing:1px;margin:2px 0 6px}#sky30{top:13%;font-size:12px;pointer-events:none}#rack30[hidden],#sky30[hidden]{display:none!important}</style>
 <style>
 #fade36{position:fixed;inset:0;pointer-events:none;background:#071015;z-index:2}
 #vista36{position:fixed;z-index:6;pointer-events:none;right:4vw;bottom:6vh;color:#fff4db;text-shadow:0 2px 6px #000;letter-spacing:.23em;font:600 11px 'DM Sans',sans-serif}
 #vista36::before{content:'';display:inline-block;width:38px;height:2px;vertical-align:middle;background:#ffc478;margin-right:13px}
-#range36{position:fixed;pointer-events:none;left:50%;transform:translateX(-50%);top:14%;padding:7px 15px;border:1px solid #ffc68462;border-radius:20px;white-space:pre;background:#0c1a21e6;color:#ffcf87;z-index:4;font:700 12px 'DM Sans',sans-serif;letter-spacing:.1em}
+
 #name14,#inventory.panel,dialog.panel14,#meal,#journal,#forgePlan{background:linear-gradient(134deg,#1d3033f7,#0b171bf7 70%);border:1px solid #ddebe537;box-shadow:0 18px 72px #020e1361,inset 0 1px #fff1;border-radius:21px;color:#faf3e6}
 #name14{width:min(394px,93vw);padding:clamp(18px,3vw,32px);background:linear-gradient(150deg,#1c3033f5,#0b171bf5)}
 #name14::backdrop{background:linear-gradient(90deg,#03131899,transparent 83%)}
@@ -615,7 +615,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 #inventory #cargo button b{color:#fbd09a}
 @media(hover:hover){#menu button:hover,#inventory button:hover,dialog button:hover,#login14 #test30:hover{filter:brightness(1.16);border-color:#f3c48899}}
 @media(max-width:850px),(max-height:610px){#vista36{display:none}#name14 h2{font-size:26px}#name14{padding:18px}}
-</style><div id="fade36" hidden></div><div id="vista36" hidden></div><div id="range36" hidden></div><style>
+</style><div id="fade36" hidden></div><div id="vista36" hidden></div><style>
 #reel37{position:fixed;inset:0;pointer-events:none;z-index:65;background:linear-gradient(#050c10 0 7%,transparent 7.1% 92.9%,#050c10 93%);color:#fff4d7}
 #reel37 b{position:absolute;bottom:12%;left:6%;letter-spacing:.18em;font:600 clamp(12px,2vw,20px) 'DM Sans',system-ui;text-shadow:0 2px 6px #000;white-space:pre-line}
 #fade37{position:absolute;inset:0;background:#010405}
@@ -664,7 +664,7 @@ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/license
 <small>NB   /   PERSONAL LOCATOR</small>
 <div class="pad37"><label>EAST<input id="east37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>NORTH<input id="north37" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="----"></label><label>ALT<input id="alt37" required inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="---"></label></div>
 <output id="reply37" role="status"></output><button type="submit" class="primary">Locate</button><button type="button" id="read37">Logbook</button><button type="button" id="exit37">Close</button></form></dialog><div id="sky30" hidden></div><div hidden id="rack30"><strong id="look30"></strong><button id="prev30">‹</button><button id="hit30">Shoot</button><button id="next30">›</button><button id="exit30">Back</button></div>
-<dialog data-build="v21.2.1" id="name14" class="panel14"><form id="login14">
+<dialog data-build="v21.2.2" id="name14" class="panel14"><form id="login14">
 <small>NORTHBOUND &nbsp; / &nbsp; FIELD SEASON 21</small>
 <h2>Choose your call sign</h2><p>Use a nickname. Other players will see it in your world.</p>
 <input required autofocus maxlength="18" minlength="2" autocomplete="off" placeholder="Player name" aria-label="Player name" id="nick14">
@@ -2605,7 +2605,7 @@ function age33(){
 
 const sites33=[];
 // North service ladder, gallery, and timed marksmanship range.
-let climb36=null,limit36=0,win36=0;
+let climb36=null;
 function deck36(x,z){
  const s=sites33[1];return !!s&&Math.abs(x-s.x)<=6.12&&z-s.z>=-8.12&&z-s.z<=-2.6
 }
@@ -2661,35 +2661,11 @@ function onRungs36(dt){
  hand.visible=false;
  if(c.h===23||c.h===s.climbBase){
   climb36=null;player.pitch=-.1;player.yaw=c.h===23?0:Math.PI;
-  if(c.h===23){player.z=s.z-5.62;toast('Sky range  ·  Loot both lockers and shoot the 3 orange plates')}
+  if(c.h===23){player.z=s.z-5.62;toast('Sky gallery  ·  Check both lockers')}
   else player.z=s.z-9.16;
   releaseControls();equip(equipped);saveGame(false)
  }
  camera.position.set(player.x+.045*Math.sin(c.h*6.2),player.y+.036*Math.cos(c.h*11),player.z);camera.rotation.set(player.pitch,player.yaw,0)
-}
-function resetRange36(){
- limit36=0;
- for(let a of sites33[1].targets){a.hit=false;a.face.material=a.lit;a.plate.rotation.x=0}
-}
-function shoot36(p,s){
- if(!s.gun||s.arrow||s.rocket||!high36()||climb36||playSeconds<win36)return false;
- let site=sites33[1];if(Math.abs(p.z-site.z+24)>1)return false;
- for(let a of site.targets){
-  if((p.x-a.x)**2+(p.y-a.y)**2+(p.z-a.z)**2>1.16)continue;
-  if(a.hit)return true;
-  success();fx12('ore',.64);a.hit=true;a.face.material=a.done;a.plate.rotation.x=-.44;
-  if(!limit36)limit36=playSeconds+14;
-  let n=site.targets.filter(o=>o.hit).length;
-  if(n===3){
-   limit36=0;win36=playSeconds+6;
-   if(!exp.range36){
-    exp.range36=true;gain14('longRound',6);gain14('metal',4);gain14('ammo',8);updateUI();saveGame(false);
-    toast('Range clear  ·  +6 rifle rounds, +4 iron, +8 pistol rounds')
-   }else toast('Range clear  ·  3 / 3  ·  Practice')
-  }
-  return true
- }
- return false
 }
 function info36(){
  if(climb36)return (climb36.dir>0?'↑  Climbing':'↓  Descending')+'  ·  F to reverse';
@@ -2697,25 +2673,9 @@ function info36(){
  if(dir)return dir>0?'F • Climb to the gallery':'F • Climb down';
  if(underground){let o=cache36();return o?'F • '+o.label36:''}
  if(high36()){
-  let o=local();return o?.level36!=null?'F • '+o.label36:'Sky range  ·  Shoot all 3 orange plates in 14s'
+  let o=local();return o?.level36!=null?'F • '+o.label36:'Sky gallery'
  }
  let s=sites33[1];return !ride&&!mode&&dist(s)<17&&player.y<s.base+8?'Service ladder  ·  North side of tower':''
-}
-function rangeTick36(dt){
- if(climb36&&(player.hp<=0||ride||sleeping||underground))climb36=null;
- if(limit36||win36){
-  if(!high36()||limit36&&playSeconds>=limit36||win36&&playSeconds>=win36){
-   if(limit36&&high36())toast('Time up  ·  Plates reset');
-   resetRange36();win36=0
-  }else for(let a of sites33[1].targets)a.plate.rotation.x*=Math.exp(-dt*5)
- }
- let el=$('range36'),on=high36()&&!paused&&!climb36&&player.hp>0;
- el.hidden=!on;
- if(on){
-  let n=sites33[1].targets.filter(o=>o.hit).length;
-  let t=(exp.range36&&!win36?'PRACTICE':'SKY RANGE')+'   '+[0,1,2].map(j=>j<n?'●':'○').join(' ')+'   '+(win36?'CLEAR':limit36?Math.ceil(limit36-playSeconds)+'s':'14s');
-  if(el.textContent!==t)el.textContent=t
- }
 }
 function cache36(){
  if(!underground)return null;
@@ -2862,7 +2822,7 @@ function excursions33(){
    // Cable gallery and elevation yoke, in local metres. The north side stays clear of the moving reflector.
    const white=mat('#d4d7cc',{roughness:.65,metalness:.18}),paint=mat('#e19944'),slate=mat('#3b494d'),al=mat('#a3b0af',{metalness:.32,roughness:.44});
    const Y=site.base=y,foot=height(x,z-9)-Y;
-   site.climbBase=foot;site.targets=[];
+   site.climbBase=foot;
    for(let a of [-1,1])for(let b of [-1,1]){
     let dx=a*6,dz=b*4,base=height(x+dx,z+dz)-y;
     P(stone,dx,base-1,dz,3.8,4,3.5);
@@ -2906,27 +2866,9 @@ function excursions33(){
    }
    for(let h=23;h>foot-.52;h-=.38)beam(g,[-.62,h,-8.22],[.62,h,-8.22],.049,al);
    for(let h of [1,11,22])P(paint,0,h,-8.22,1.25,.1,.11);
-   // Three hanging range plates viewed from the gallery.
-   let lit=new T.MeshBasicMaterial({color:'#ff692d'}),done=new T.MeshBasicMaterial({color:'#6df3c4'});
-   for(let side of [-1,1]){
-    let bh=height(x+side*7,z-24)-y;
-    beam(g,[side*7,bh-.6,-24],[side*7,28,-24],.132);
-    beam(g,[side*7,23,-24],[side*4,28,-24],.09);
-    beam(g,[side*7,bh,-24],[side*7,7,-24],.28)
-   }
-   beam(g,[-7.2,28,-24],[7.2,28,-24],.15);
-   for(let j of [-1,0,1]){
-    let dx=4.46*j,h=j?24:26;
-    let plate=new T.Group();plate.position.set(dx,h,-24);g.add(plate);
-    for(let a of [-1,1])beam(g,[dx+a*.31,h+.67,-24],[dx+a*.31,28,-24],.033);
-    rod(plate,slate,[0,0,-.08],[0,0,.08],.99);
-    let face=rod(plate,lit,[0,0,.081],[0,0,.12],.886);
-    rod(plate,white,[0,0,.13],[0,0,.15],.54);rod(plate,slate,[0,0,.16],[0,0,.19],.292);
-    site.targets.push({x:x+dx,y:y+h,z:z-24,plate,face,lit,done,hit:false})
-   }
    for(let side of [-1,1]){
     let o=pickup('chest',x+side*4.35,z-4.85,side<0?'gallery36':'service36',group(x+side*4.35,y+23,z-4.85));storageModel(o);
-    Object.assign(finds.at(-1),{level36:y+23,loot36:side<0?{gun:1,ammo:10,bandage:2}:{wire:4,parts:5,metal:4,bolt29:6},label36:side<0?'Range locker':'Service supplies'});
+    Object.assign(finds.at(-1),{level36:y+23,loot36:side<0?{gun:1,ammo:10,bandage:2}:{wire:4,parts:5,metal:4,bolt29:6},label36:side<0?'Gallery locker':'Service supplies'});
     part(o,paint,0,.45,.491,.7,.14,.02)
    }
    let pos=[],colors=[],N=48,point=(r,j,off=0)=>[r*Math.cos(j*2*Math.PI/N),r*r/122+off,r*Math.sin(j*2*Math.PI/N)];
@@ -3652,7 +3594,7 @@ for(let j=trail13.length-1;j>=0;j--){let a=trail13[j];a.life-=dt*1.56;a.f.positi
  for(let j=0;j<10&&!stop;j++){
  s.v.y-=s.rocket?dt*.34:s.gun&&!s.arrow?0:dt*.981;p.addScaledVector(s.v,dt/10*(s.arrow?.37+.63*sm30(s.age,0,.115):1));
  stop=p.y<=hereY(p.x,p.z)+.09||stoppedByWall(p)||s.age>6||walls.some(w=>Math.abs(p.x-w.x)<w.w/2&&Math.abs(p.z-w.z)<w.d/2&&p.y<height(w.x,w.z)+2.5);
-if(!stop&&shoot36(p,s))stop=true;if(!stop)for(let [id,r] of remotePlayers)if(r.alive&&Math.abs(p.y-r.goal.y-.92)<.98&&Math.hypot(p.x-r.goal.x,p.z-r.goal.z)<.43){stop=true;if(!s.rocket)impact15(id,s.k);break}
+if(!stop)for(let [id,r] of remotePlayers)if(r.alive&&Math.abs(p.y-r.goal.y-.92)<.98&&Math.hypot(p.x-r.goal.x,p.z-r.goal.z)<.43){stop=true;if(!s.rocket)impact15(id,s.k);break}
  if(!trial30&&!stop)for(let a of animals)if(!a.dead&&Math.hypot(a.x-p.x,a.z-p.z)<.84&&Math.abs(p.y-height(a.x,a.z)-1.12)<.94){if(!s.rocket)strikeDeer(a,p,s);stop=true;break}
 
  }
@@ -5188,7 +5130,7 @@ if(selected===-1&&!inv[equipped])hand.visible=false;
 
 
 
-rockfall35(dt);if(!god29&&!underground&&!ride&&fires.some(f=>f.b?.type==='fire'&&lit33(f.b)&&dist(f.b)<.79&&Math.abs(player.y-1.8-f.b.y)<.78)){player.hp=Math.max(0,player.hp-18*dt);if(Math.floor(elapsed)!==Math.floor(elapsed-dt))toast('Burning · Step away!')}const alt=underground?30:height(player.x,player.z),nearFire=!underground&&fires.some(f=>lit33(f.b)&&Math.hypot(f.g.position.x-player.x,f.g.position.z-player.z)<7);player.hunger=clamp(player.hunger-dt*(keys.ShiftLeft?.119:.078),0,100);winter(dt,elapsed,alt,nearFire||!!sleeping||!underground&&builds.some(b=>(b.type==='hearth18'?dist(b)<5:['tent','awning','bed'].includes(b.type)&&dist(b)<1.85)));if(player.thirst<=0||player.hunger<=0||player.warm<=0)player.hp=god29?100:Math.max(0,player.hp-dt*(player.warm<=0?2.45:1.3));else if(player.hunger>65&&nearFire)player.hp=clamp(player.hp+dt*.5,0,100);if(player.hp<=0){climb36=null;$('log37').close();$('receiver37').close();$('range36').hidden=true;if(ride)leaveRide(true);for(let id of ['meal','forgePlan','journal'])if($(id).open)$(id).close();crafting=null;$('inventory').hidden=$('menu').hidden=true;$('death').hidden=false;exp.step=0;document.exitPointerLock?.();saveGame(false)}
+rockfall35(dt);if(!god29&&!underground&&!ride&&fires.some(f=>f.b?.type==='fire'&&lit33(f.b)&&dist(f.b)<.79&&Math.abs(player.y-1.8-f.b.y)<.78)){player.hp=Math.max(0,player.hp-18*dt);if(Math.floor(elapsed)!==Math.floor(elapsed-dt))toast('Burning · Step away!')}const alt=underground?30:height(player.x,player.z),nearFire=!underground&&fires.some(f=>lit33(f.b)&&Math.hypot(f.g.position.x-player.x,f.g.position.z-player.z)<7);player.hunger=clamp(player.hunger-dt*(keys.ShiftLeft?.119:.078),0,100);winter(dt,elapsed,alt,nearFire||!!sleeping||!underground&&builds.some(b=>(b.type==='hearth18'?dist(b)<5:['tent','awning','bed'].includes(b.type)&&dist(b)<1.85)));if(player.thirst<=0||player.hunger<=0||player.warm<=0)player.hp=god29?100:Math.max(0,player.hp-dt*(player.warm<=0?2.45:1.3));else if(player.hunger>65&&nearFire)player.hp=clamp(player.hp+dt*.5,0,100);if(player.hp<=0){climb36=null;$('log37').close();$('receiver37').close();if(ride)leaveRide(true);for(let id of ['meal','forgePlan','journal'])if($(id).open)$(id).close();crafting=null;$('inventory').hidden=$('menu').hidden=true;$('death').hidden=false;exp.step=0;document.exitPointerLock?.();saveGame(false)}
 if(!ride){target=nearest();let hint=target?{tree:(labels[target.wood17]||'Tree')+' · Click to chop',rock:target.summit?labels[target.summit]+' · Pickaxe':target.mineral?labels[target.mineral]+' • Pickaxe':target.vein?'Copper vein • Pickaxe':'Rock • Pickaxe',berry:'Berries · F gather',deer:target.wolf?'Wolf • Throw or shoot':'Deer • Throw or shoot'}[target.type]:nearFire?'F cook · G eat':'';let ground33=near33();hint=ground33?'F • Take '+labels[ground33.k]+' ×'+ground33.n:corpse15()?"F • Loot fallen pack":discover()||hint||(shoreDist(player.x,player.z)<39?'F • Unsafe water · drinking hurts':'');ghost.visible=!!mode&&!paused;if(mode&&!paused){const d=new T.Vector3();camera.getWorldDirection(d);let distance=4;let x=Math.round((player.x+d.x*distance)/4)*4,z=Math.round((player.z+d.z*distance)/4)*4,y=height(x,z);if(['door','wall','roof'].includes(baseType(mode))){const f=builds.filter(b=>b.type==='foundation').sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];if(f&&Math.hypot(f.x-x,f.z-z)<6){if(baseType(mode)==='roof'){x=f.x;z=f.z}else if(Math.abs(Math.cos(rotation))>.5){x=f.x;z=f.z+(player.z<f.z?-2:2)}else{x=f.x+(player.x<f.x?-2:2);z=f.z}y=f.y+.3}}if(['door','wall','roof'].includes(baseType(mode))){const f=builds.find(b=>b.type==='foundation'&&Math.abs(b.x-x)<=2.2&&Math.abs(b.z-z)<=2.2);if(f){y=f.y+.3;if(baseType(mode)==='roof'){x=f.x;z=f.z}}}let free=!['foundation','wall','door','roof'].includes(baseType(mode))&&mode!=='lockDoor';
 if(free){x=player.x+d.x*3.1;z=player.z+d.z*3.1;y=height(x,z);for(const b of builds)if(b.type==='foundation'&&Math.abs(x-b.x)<2&&Math.abs(z-b.z)<2)y=Math.max(y,b.y+.27)}
 let valid=(!free||Math.hypot(x-player.x,z-player.z)>1.3&&!builds.some(b=>b.type!=='foundation'&&Math.hypot(b.x-x,b.z-z)<1.5))&&!builds.some(b=>b.type===mode&&Math.hypot(b.x-x,b.z-z)<.7&&Math.abs(b.rot-rotation)<.1);if(['door','wall','roof'].includes(mode)&&!builds.some(b=>b.type==='foundation'&&Math.hypot(b.x-x,b.z-z)<3))valid=false;if(mode==='foundation'&&Math.abs(height(x+2,z+2)-height(x-2,z-2))>2)valid=false;const shore=shoreDist(x,z);if(shore<34||['pump','dryer'].includes(mode)&&shore>42||nearby(x,z).some(r=>!removed.has(r.id)&&r.type!=='berry'&&Math.hypot(x-r.x,z-r.z)<r.rad+(free?.8:mode==='foundation'?2:.22)))valid=false;if(vehicleKinds.includes(mode)&&(wallAt(x,z)||!at(recipes[mode].at)||Math.abs(height(x-1,z)-height(x+1,z))>1.3))valid=false;
@@ -5226,7 +5168,7 @@ for(const a of animals){
 
 for(const f of fires){f.flame.scale.set(1+Math.sin(elapsed*12)*.15,1+Math.sin(elapsed*18)*.2,1);f.light.intensity=lit33(f.b)?15+Math.sin(elapsed*13)*3:0}
 guide(nearFire);let heading36=`${['N','NW','W','SW','S','SE','E','NE'][Math.round(((player.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI/4))%8]} <b>${Math.round(((-player.yaw*180/Math.PI)%360+360)%360)}°</b>`;if(update.heading36!==heading36){update.heading36=heading36;$('compass').innerHTML=heading36}for(const [id,key,label]of [['health','hp','hpv'],['hunger','hunger','foodv'],['warmth','warm','warmv']]){$(id).value=player[key];$(label).textContent=Math.ceil(player[key]);$(id).parentElement.classList.toggle('low',player[key]<21)}waypoint(elapsed);if(player.warm<24&&!nearFire){$('objective').textContent='Freezing  /  Find warmth';$('progress').textContent='Campfire   •   2 sticks and 4 wood'};
-rangeTick36(dt);if(climb36)hand.visible=false;if(sleeping)$('hint').textContent='Resting  •  F to get up';
+if(climb36&&(player.hp<=0||ride||sleeping||underground))climb36=null;if(climb36)hand.visible=false;if(sleeping)$('hint').textContent='Resting  •  F to get up';
 if(touch)for(let id of ['hint','progress']){let el=$(id),s=el.textContent,v=controlText(s);if(v!==s)el.textContent=v}
 }
 window.addEventListener('keydown',e=>{if(settings28.open||$('name14').open||$('comms14').open||$('journal').open||$('forgePlan').open||$('meal').open)return;if(e.target instanceof HTMLInputElement&&e.target.id!=='batch')return;if(['Tab','Space','KeyF','KeyR','KeyQ','ControlLeft'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.repeat)return;if(!started||player.hp<=0)return;if(flyTime||!$('ending').hidden)return;if(e.code==='KeyL'&&inv.torch)consume('torch');if(e.code==='Escape'){if($('inventory').classList.contains('viewing')){inspectView(false);return}if(!$('inventory').hidden)toggleInv(false);else if($('menu').hidden)pauseWorld();return}if((e.code==='KeyE'||e.code==='Tab')&&$('menu').hidden&&!ride){toggleInv();return}if(paused)return;if(e.code==='KeyZ'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)return toggle34();if(e.code==='KeyF')interact();if(ride&&!seat12)return;if(e.code==='KeyG')eat();if(e.code==='KeyR'){if(mode)rotate12();else reloadWeapon()}if(e.code==='KeyQ')equip(inv.hammer?'hammer':'axe');if(/^Digit[1-6]$/.test(e.code))equip(exp.belt[+e.code.slice(-1)-1])});window.addEventListener('keyup',e=>keys[e.code]=false);window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));document.addEventListener('mousemove',e=>{if(ride&&!seat12&&!paused&&document.pointerLockElement===renderer.domElement){orbitYaw-=e.movementX*.002;orbitPitch=clamp(orbitPitch+e.movementY*.002,-.27,.86)}else if((!ride||seat12)&&document.pointerLockElement===renderer.domElement&&!paused){player.yaw-=e.movementX*.002;player.pitch=clamp(player.pitch-e.movementY*.002,-1.45,1.45)}});renderer.domElement.addEventListener('mousedown',e=>{if(e.button===0&&!touch)action()});document.addEventListener('pointerlockchange',()=>{if(started&&!document.pointerLockElement&&!paused&&player.hp>0)$('hint').textContent='Click in the world to continue'});$('pause').onclick=pauseWorld;$('closeinv').onclick=()=>toggleInv(false);$('save').onclick=()=>saveGame();$('respawn').onclick=respawn;window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});window.addEventListener('beforeunload',guard19);setInterval(()=>{if(started&&player.hp>0)saveGame(false)},6000);
@@ -7007,7 +6949,7 @@ $('exit30').onclick=()=>{
 $('next30').onclick=()=>try30(trialIndex30+1);$('prev30').onclick=()=>try30(trialIndex30-1);
 $('hit30').onpointerdown=e=>{
  e.currentTarget.setPointerCapture(e.pointerId);
- if(view35){angle35++;if(view35==='sky35')$('look30').textContent=['Sky Dish · 72 m','Elevation mount','Reflector truss','North ladder · F to climb','Sky range · 3 plates in 14s'][angle35%5];return}if(equipped==='map30'||bows29.includes(equipped)||melee29.includes(equipped))use29();
+ if(view35){angle35++;if(view35==='sky35')$('look30').textContent=['Sky Dish · 72 m','Elevation mount','Reflector truss','North ladder · F to climb','Gallery · North view'][angle35%5];return}if(equipped==='map30'||bows29.includes(equipped)||melee29.includes(equipped))use29();
  else if(equipped==='broken29')inspect30=tick;else carry15.rotation.y+=.62
 };
 $('hit30').onpointerup=loose30;
