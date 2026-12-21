@@ -1,0 +1,45 @@
+{
+  "version": 0,
+  "list": [
+    {
+      "name": "Northwatch",
+      "mode": "PvP",
+      "seed": 410571,
+      "pic": 0,
+      "rev": 0,
+      "on": true
+    },
+    {
+      "name": "Iron Coast",
+      "mode": "PvP",
+      "seed": 410629,
+      "pic": 1,
+      "rev": 0,
+      "on": true
+    },
+    {
+      "name": "Willow Bay",
+      "mode": "Peaceful · PvE",
+      "seed": 410973,
+      "pic": 2,
+      "rev": 0,
+      "on": true
+    },
+    {
+      "name": "Last Tide",
+      "mode": "Quick Match · 12 min",
+      "seed": 410865,
+      "pic": 3,
+      "rev": 0,
+      "on": true
+    },
+    {
+      "name": "Frostbite",
+      "mode": "Hardcore",
+      "seed": 410989,
+      "pic": 4,
+      "rev": 0,
+      "on": true
+    }
+  ]
+}
